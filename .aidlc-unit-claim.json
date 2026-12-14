@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "owner": "team",
+  "space": "default",
+  "intent_uuid": "01a271f7-46a4-7921-974f-fd33f2f4ab4f",
+  "intent_id8": "f2f4ab4f",
+  "unit": "u1-home-consultoria",
+  "generation": 1,
+  "nonce": "1023bd80-2a8e-4b20-b51f-cdce4dee27dd",
+  "base_oid": "1b1441858d747f21cf61c901b413817247f15b00",
+  "integration_ref": "refs/remotes/origin/master",
+  "claim_ref": "refs/heads/claim/f2f4ab4f/u1-home-consultoria",
+  "predecessor_oid": null,
+  "gate_rhythm": "per-stage",
+  "audit_shard": "mmbnn6xxh1xg3br-local-1023bd802a8e.md"
+}
