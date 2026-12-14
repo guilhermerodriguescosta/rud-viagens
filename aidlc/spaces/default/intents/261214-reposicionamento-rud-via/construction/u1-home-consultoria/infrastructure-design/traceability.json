@@ -1,0 +1,56 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-home-consultoria",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR3.2",
+    "NFR3.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Playwright em prévia de loopback verifica a largura das duas páginas nos três perfis"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "Servidor local e suíte Playwright verificam teclado, foco e toque"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "N/A",
+      "target": "Uso do escudo e preservação da sua proporção são decisões de apresentação já verificadas na prévia"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "Carregamento sob demanda e contingência de foto são comportamentos da página"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "Prévia estática e GitHub Pages servem rotas e fragmentos no formato existente"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "Prévia local serve os recursos da jornada e sustenta a checagem móvel final na U4"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "HTTPS da hospedagem existente e interceptação do destino de contato na suíte"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "Playwright bloqueia o script de contato em prévia isolada e verifica a contingência"
+    }
+  ]
+}

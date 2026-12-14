@@ -1,0 +1,49 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-home-consultoria",
+  "version": 1,
+  "writes": [
+    {
+      "path": ".gitignore"
+    },
+    {
+      "path": "package.json"
+    },
+    {
+      "path": "package-lock.json"
+    },
+    {
+      "path": "playwright.config.mjs"
+    },
+    {
+      "path": "tests/support/serve-static.mjs"
+    },
+    {
+      "path": "contato-whatsapp.js"
+    },
+    {
+      "path": "script.js"
+    },
+    {
+      "path": "index.html"
+    },
+    {
+      "path": "styles.css"
+    },
+    {
+      "path": "roteiros/consultoria-milhas.html"
+    },
+    {
+      "path": "tests/u1-home-consultoria/contact.spec.mjs"
+    },
+    {
+      "path": "tests/u1-home-consultoria/home-menu.spec.mjs"
+    },
+    {
+      "path": "tests/u1-home-consultoria/consultoria.spec.mjs"
+    },
+    {
+      "path": "tests/u1-home-consultoria/journey.spec.mjs"
+    }
+  ]
+}

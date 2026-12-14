@@ -9,7 +9,7 @@
 - **Start Date**: 2026-12-14T00:32:40Z
 - **Question Id**: 1d4d758d
 - **State Version**: 8
-- **Active Agent**: aidlc-architect-agent
+- **Active Agent**: aidlc-developer-agent
 - **Worktree Path**:
 - **Bolt Refs**:
 - **Practices Affirmed Timestamp**: 2026-12-14T01:11:27Z
@@ -36,7 +36,7 @@
 ## Execution Plan Summary
 - **Total Stages**: 18
 - **Completed**: 12
-- **In Progress**: functional-design
+- **In Progress**: code-generation
 
 ## Runtime State
 - **Revision Count**: 2
@@ -50,6 +50,21 @@
 - **Unit Ownership**: team
 
 - **Skeleton Stance**: on
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
@@ -89,11 +104,11 @@
 - [x] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [ ] functional-design — EXECUTE
-- [ ] nfr-requirements — EXECUTE
-- [ ] nfr-design — EXECUTE
-- [ ] infrastructure-design — EXECUTE
-- [ ] code-generation — EXECUTE
+- [-] functional-design — EXECUTE
+- [-] nfr-requirements — EXECUTE
+- [-] nfr-design — EXECUTE
+- [-] infrastructure-design — EXECUTE
+- [-] code-generation — EXECUTE
 - [ ] build-and-test — EXECUTE
 - [ ] ci-pipeline — SKIP
 
@@ -110,17 +125,17 @@
 <!-- Derived, engine-owned projection; routing ignores hand edits. -->
 | unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| u1-home-consultoria | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u1-home-consultoria | team | [x] | [x] | [x] | [x] | [x] | [x] |
 | u2-cruzeiros | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u3-passagens-experiencia | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u4-aventuras-catalogo | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: functional-design
+- **Current Stage**: code-generation
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-14T21:33:40Z
+- **Last Updated**: 2026-12-14T22:31:03Z
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning
