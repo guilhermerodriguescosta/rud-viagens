@@ -1,0 +1,61 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": [
+    "US1.1",
+    "US1.2",
+    "US2.1",
+    "US2.2",
+    "US2.3",
+    "US2.4",
+    "US2.5",
+    "US3.1",
+    "US3.2"
+  ],
+  "coverage": [
+    {
+      "id": "US1.1",
+      "status": "OK",
+      "target": "ApresentacaoComercial, Midia"
+    },
+    {
+      "id": "US1.2",
+      "status": "OK",
+      "target": "Navegacao, ApresentacaoComercial"
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "ApresentacaoComercial"
+    },
+    {
+      "id": "US2.2",
+      "status": "OK",
+      "target": "ApresentacaoComercial, ContatoWhatsApp"
+    },
+    {
+      "id": "US2.3",
+      "status": "OK",
+      "target": "ApresentacaoComercial, Catalogo, ContatoWhatsApp, Midia"
+    },
+    {
+      "id": "US2.4",
+      "status": "OK",
+      "target": "ApresentacaoComercial, Navegacao, Catalogo"
+    },
+    {
+      "id": "US2.5",
+      "status": "OK",
+      "target": "Catalogo, ApresentacaoComercial, Navegacao, Midia"
+    },
+    {
+      "id": "US3.1",
+      "status": "OK",
+      "target": "ApresentacaoComercial, ContatoWhatsApp"
+    },
+    {
+      "id": "US3.2",
+      "status": "OK",
+      "target": "ApresentacaoComercial, ContatoWhatsApp"
+    }
+  ]
+}

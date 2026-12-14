@@ -1,0 +1,13 @@
+# Evidências da descoberta de práticas
+
+O levantamento foi feito por leitura do repositório local e do material da engenharia reversa. As escolhas foram registradas na [entrevista de práticas](practices-discovery-questions.md).
+
+| Origem consultada | Evidência | Decisão ou tratamento |
+| --- | --- | --- |
+| `git branch -a`, `git log -18` e `git log --all --merges` | `master` e `origin/master` apontam ao mesmo commit na cópia local, com `origin/HEAD` em `origin/master` e a tag `v1.0.0` no mesmo ponto. Os 18 commits recentes abrangem principalmente alterações em conteúdo, galerias e componentes compartilhados. A pesquisa de merges nas referências locais não retornou resultados. | Q1, opção B. Trabalho sequencial com integração direta local em `master` após a revisão de cada unidade. |
+| `CNAME`, `.nojekyll`, commits `5b0797c` e `8d43ce5`; `architecture.md` e `technology-stack.md` da engenharia reversa | Evidência convergente de site estático com GitHub Pages e domínio configurado `rudviagens.com`. Commits de aplicação aparecem em grupos na amostra, sem indicar calendário de publicação. | Q4, opção A. Revisão em prévia local e decisão separada para publicação pública. Verificar a origem e o gatilho do Pages antes de qualquer envio que possa publicar. |
+| `code-quality-assessment.md`, `code-structure.md` e `dependencies.md` da engenharia reversa, inventário dos arquivos locais | A inspeção não encontrou configuração de testes, cobertura, lint ou CI para o site. O menu tem comportamento em JavaScript e os CTAs são preenchidos em execução. Roteiros e cruzeiros usam scripts e dados locais. | Q3, opção B. Implementar primeiro e executar verificações manuais e automatizadas dos fluxos alterados antes da revisão. Adotar a formatação e as convenções já observáveis nos arquivos editados. |
+| `business-overview.md` e `code-structure.md` da engenharia reversa; `project-description.json` da intenção | Home, catálogo, detalhes de viagem e links de atendimento oferecem um percurso completo que pode servir de primeira validação. A pessoa pediu proposta de home e menu antes de implementar e planejamento de revisão por unidade. | Q2, opção A. Usar a primeira unidade para validar um percurso da home até uma página existente e dali ao botão de WhatsApp. |
+| `memory/team.md` e `memory/project.md` do espaço | Durante a inspeção inicial, as seções de práticas continham apenas os modelos iniciais. | As respostas Q1–Q4 forneceram as decisões desta descoberta. |
+
+A fonte e o gatilho efetivos do GitHub Pages seguem pendentes de verificação. A seleção da ferramenta de testes fica para o planejamento da implementação. O levantamento consistiu em inspeção estática, sem execução de testes ou publicação.
