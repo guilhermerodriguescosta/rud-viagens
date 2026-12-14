@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "stage": "functional-design",
+  "unit": "u1-home-consultoria",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:c33970a54d8124965d757e36f567e60f",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:ffc9afc727ec90c06440d0aa5e4a21751662e11b2f6c060f8d2c84df40798b53",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u1-home-consultoria/functional-design/functional-spec.md > Fluxo 3 — Navegar e encontrar o contato geral e Verificações de aceite da U1",
+      "finding": "AC1.2.2 exige que o conteúdo caiba sem rolagem horizontal, mas o desenho só pede para testar a rolagem. AC1.1.3 exige que o escudo mantenha sua proporção, mas o desenho só pede para preservar a marca. A verificação atual poderia aprovar a home mesmo com esses problemas visuais.",
+      "required_action": "Acrescentar à verificação da U1 que o conteúdo da home e da consultoria deve caber sem rolagem horizontal em celular, tablet e desktop e que o escudo mantém a proporção original.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u1-home-consultoria/functional-design/functional-spec.md > Fluxo 3 — Navegar e encontrar o contato geral e Verificações de aceite da U1",
+      "finding": "AC1.2.2 exige que o conteúdo caiba sem rolagem horizontal, mas o desenho só pede para testar a rolagem. AC1.1.3 exige que o escudo mantenha sua proporção, mas o desenho só pede para preservar a marca. A verificação atual poderia aprovar a home mesmo com esses problemas visuais.",
+      "required_action": "Acrescentar à verificação da U1 que o conteúdo da home e da consultoria deve caber sem rolagem horizontal em celular, tablet e desktop e que o escudo mantém a proporção original.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-14T21:49:51Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u1-home-consultoria/functional-design/functional-spec.md > Fluxo 3 — Navegar e encontrar o contato geral e Verificações de aceite da U1 | AC1.2.2 exige que o conteúdo caiba sem rolagem horizontal, mas o desenho só pede para testar a rolagem. AC1.1.3 exige que o escudo mantenha sua proporção, mas o desenho só pede para preservar a marca. A verificação atual poderia aprovar a home mesmo com esses problemas visuais. | Acrescentar à verificação da U1 que o conteúdo da home e da consultoria deve caber sem rolagem horizontal em celular, tablet e desktop e que o escudo mantém a proporção original. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| sensor-traceability | PASS | 16 critérios registrados, com 11 vínculos locais e 5 encaminhamentos válidos a U3 ou U4. |\n| sensor-required-sections | PASS | A especificação funcional tem as seções necessárias. |\n| sensor-upstream-coverage | PASS | Plano das unidades, requisitos e componentes estão referenciados nos entregáveis. |\n| Linter e verificação de tipos | Não aplicáveis | Não há saídas JavaScript ou TypeScript nesta revisão de desenho. |\n\n### Summary\n\nA jornada da home até o WhatsApp está especificada com as contingências do contrato C6. O desenho distingue o canal de contato da modalidade do encontro e mantém com U3 e U4 os critérios das ofertas e da integração que essas unidades entregam.\n",
+  "recorded_at": "2026-12-14T21:51:13Z"
+}
