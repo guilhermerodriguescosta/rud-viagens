@@ -11,7 +11,9 @@
   "base_oid": "1b1441858d747f21cf61c901b413817247f15b00",
   "integration_ref": "refs/remotes/origin/master",
   "claim_ref": "refs/heads/claim/f2f4ab4f/u1-home-consultoria",
-  "predecessor_oid": null,
+  "predecessor_oid": "f0f41498efd954f1c50306705af19913127fa074",
   "gate_rhythm": "per-stage",
-  "audit_shard": "mmbnn6xxh1xg3br-local-1023bd802a8e.md"
+  "audit_shard": "mmbnn6xxh1xg3br-local-1023bd802a8e.md",
+  "candidate_tree_oid": "ebbc2667ff7158ca4c14bd55296a45b66b1adb5b",
+  "candidate_head_oid": "9b08c2bcd4ef74e94bd59954a8c467d79fe359e1"
 }

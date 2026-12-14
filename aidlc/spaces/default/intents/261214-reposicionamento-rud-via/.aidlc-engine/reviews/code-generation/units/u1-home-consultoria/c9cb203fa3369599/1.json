@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "stage": "code-generation",
+  "unit": "u1-home-consultoria",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:badcd810d033703a3661170f2343503c",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:f6c745df9e743f56ba4c95d57f7118ebdb5552e318dd4b7c1aef9f8bebc35aa6",
+  "source_fingerprint": "8cca67f503eca1a4725fcaf9f7f9729064d4adc4e728a90e8301593786ffe3b5",
+  "unit_source_fingerprint": "sha256:22f5670793d28dc14157ecf3c792105e91b478f983167c9714453478c2e87046",
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "script.js > whatsapp, no processamento de `[data-whatsapp]` nas páginas da U1",
+      "finding": "Quando o script de contato está presente e o destinatário de C6 se torna inválido, os novos botões mostram indisponibilidade, mas os contatos de Experiências, Serviços e rodapé da mesma home ainda recebem um endereço usando um segundo número declarado em `script.js`. Uma troca futura do número pode fazer os botões da mesma página apontarem para destinatários diferentes. O teste de falha cobre o arquivo ausente, mas não essa divergência com o arquivo presente.",
+      "required_action": "Fazer os contatos legados existentes nas páginas da U1 usarem o mesmo destinatário validado, mantendo os rótulos e as mensagens dessas chamadas. Preservar a integração das páginas que ainda não carregam C6 e testar a home com o compositor presente e destinatário inválido.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u1-home-consultoria/code-generation/traceability.json > NFR4.1",
+      "finding": "O alvo de rastreabilidade é `journey.spec.mjs`, que verifica a navegação e o endereço do contato, mas não alerta sobre falhas nominais em imagens, estilos ou outros scripts. O resumo registra 76 respostas locais verificadas na inspeção. Uma nova execução apenas da suíte pode passar mesmo com um recurso necessário retornando erro.",
+      "required_action": "Incluir no percurso nominal uma asserção sobre falhas de requisições ou respostas HTTP com erro nos recursos locais necessários das duas páginas. Registrar a verificação sob NFR4.1 e conservar a checagem da home integrada prevista para U4.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "script.js > whatsapp, no processamento de `[data-whatsapp]` nas páginas da U1",
+      "finding": "Quando o script de contato está presente e o destinatário de C6 se torna inválido, os novos botões mostram indisponibilidade, mas os contatos de Experiências, Serviços e rodapé da mesma home ainda recebem um endereço usando um segundo número declarado em `script.js`. Uma troca futura do número pode fazer os botões da mesma página apontarem para destinatários diferentes. O teste de falha cobre o arquivo ausente, mas não essa divergência com o arquivo presente.",
+      "required_action": "Fazer os contatos legados existentes nas páginas da U1 usarem o mesmo destinatário validado, mantendo os rótulos e as mensagens dessas chamadas. Preservar a integração das páginas que ainda não carregam C6 e testar a home com o compositor presente e destinatário inválido.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u1-home-consultoria/code-generation/traceability.json > NFR4.1",
+      "finding": "O alvo de rastreabilidade é `journey.spec.mjs`, que verifica a navegação e o endereço do contato, mas não alerta sobre falhas nominais em imagens, estilos ou outros scripts. O resumo registra 76 respostas locais verificadas na inspeção. Uma nova execução apenas da suíte pode passar mesmo com um recurso necessário retornando erro.",
+      "required_action": "Incluir no percurso nominal uma asserção sobre falhas de requisições ou respostas HTTP com erro nos recursos locais necessários das duas páginas. Registrar a verificação sob NFR4.1 e conservar a checagem da home integrada prevista para U4.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-14T22:28:35Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Minor | script.js > whatsapp, no processamento de `[data-whatsapp]` nas páginas da U1 | Quando o script de contato está presente e o destinatário de C6 se torna inválido, os novos botões mostram indisponibilidade, mas os contatos de Experiências, Serviços e rodapé da mesma home ainda recebem um endereço usando um segundo número declarado em `script.js`. Uma troca futura do número pode fazer os botões da mesma página apontarem para destinatários diferentes. O teste de falha cobre o arquivo ausente, mas não essa divergência com o arquivo presente. | Fazer os contatos legados existentes nas páginas da U1 usarem o mesmo destinatário validado, mantendo os rótulos e as mensagens dessas chamadas. Preservar a integração das páginas que ainda não carregam C6 e testar a home com o compositor presente e destinatário inválido. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u1-home-consultoria/code-generation/traceability.json > NFR4.1 | O alvo de rastreabilidade é `journey.spec.mjs`, que verifica a navegação e o endereço do contato, mas não alerta sobre falhas nominais em imagens, estilos ou outros scripts. O resumo registra 76 respostas locais verificadas na inspeção. Uma nova execução apenas da suíte pode passar mesmo com um recurso necessário retornando erro. | Incluir no percurso nominal uma asserção sobre falhas de requisições ou respostas HTTP com erro nos recursos locais necessários das duas páginas. Registrar a verificação sob NFR4.1 e conservar a checagem da home integrada prevista para U4. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| `npx --no-install playwright test tests/u1-home-consultoria/` | PASS — 20 testes em 2,6 s | A execução independente cobriu a jornada, a falha simulada do script, a navegação e os três perfis de tela. |\n| `aidlc engine sensor-traceability` | PASS — zero achados | Os critérios e requisitos declarados têm alvos válidos. A adequação da evidência específica de NFR4.1 é observada acima. |\n| `aidlc engine sensor-required-sections` | PASS — plano e resumo | As verificações não apontaram seções obrigatórias faltantes. |\n| `git diff --check` | PASS | Nenhum erro de espaços no diff. |\n\n### Summary\n\nA jornada de milhas, o retorno à home e a contingência por bloqueio do script passaram na verificação independente. Os itens abertos abrangem a consistência do destinatário em futuras mudanças de configuração e a repetição automatizada da inspeção dos recursos da página.\n",
+  "recorded_at": "2026-12-14T22:30:06Z"
+}
