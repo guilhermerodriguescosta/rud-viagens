@@ -1,0 +1,56 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-home-consultoria",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR3.2",
+    "NFR3.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Contêineres fluidos e comparação da largura rolável e visível nas duas páginas e em três perfis"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "Menu compacto com controles nativos, Escape e teste de foco"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "Proporção do escudo conferida contra o ativo original em cada perfil"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "Imagens com espaço proporcional e conteúdo legível sob falha de foto"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "Links HTML, âncoras preservadas e teste de metadados e retorno"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "Checagem de recursos necessários na U1 e checagem móvel formal final em U4"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "Composição HTTPS conforme C6 e interceptação de destinatário e mensagem"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "Estado estático indisponível e teste com script de contato bloqueado e navegação interna ativa"
+    }
+  ]
+}
