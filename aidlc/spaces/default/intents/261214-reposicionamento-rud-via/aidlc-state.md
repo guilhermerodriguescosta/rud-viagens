@@ -89,11 +89,11 @@
 - [x] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [ ] functional-design — EXECUTE
-- [ ] nfr-requirements — EXECUTE
-- [ ] nfr-design — EXECUTE
-- [ ] infrastructure-design — EXECUTE
-- [ ] code-generation — EXECUTE
+- [-] functional-design — EXECUTE
+- [-] nfr-requirements — EXECUTE
+- [-] nfr-design — EXECUTE
+- [-] infrastructure-design — EXECUTE
+- [-] code-generation — EXECUTE
 - [ ] build-and-test — EXECUTE
 - [ ] ci-pipeline — SKIP
 
@@ -108,12 +108,12 @@
 
 ## Unit Progress
 <!-- Derived, engine-owned projection; routing ignores hand edits. -->
-| unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| u1-home-consultoria | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u2-cruzeiros | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u3-passagens-experiencia | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u4-aventuras-catalogo | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate | merged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| u1-home-consultoria | team | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| u2-cruzeiros | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u3-passagens-experiencia | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u4-aventuras-catalogo | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION

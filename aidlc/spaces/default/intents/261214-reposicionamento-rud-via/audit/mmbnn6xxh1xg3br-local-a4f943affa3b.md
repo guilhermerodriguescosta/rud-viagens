@@ -44,3 +44,14 @@
 **User Input**: Aprovo integrar a U1 ao master local.
 
 ---
+
+## Unit Merged
+**Timestamp**: 2026-12-14T22:42:36Z
+**Event**: UNIT_MERGED
+**Unit**: u1-home-consultoria
+**Owner**: team
+**Pinned OID**: ad256fd3af3d21901251f984972b9040391651d4
+**Merge commit OID**: b87f96d3998b4a6af399ca307188c05df6c9d970
+**Attempt Generation**: 1
+
+---
