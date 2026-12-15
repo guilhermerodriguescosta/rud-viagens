@@ -145,3 +145,26 @@
 **Attempt Generation**: 1
 
 ---
+
+## Question Shown
+**Timestamp**: 2026-12-15T17:13:03Z
+**Event**: QUESTION_SHOWN
+**Question Id**: f68dbb07
+**Question Type**: team-handover
+**Question Chat**: 01a27aaf-e135-78b0-a1fe-cd343649200b
+**Question Shows**: sha256:181286b285407ba196d54ef906b8e9f36df8dd76aa8e34fdfb68e4ac22d8bd86
+**Stage**: functional-design
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-15T17:13:10Z
+**Event**: HUMAN_TURN
+**Session**: 01a27aaf-e135-78b0-a1fe-cd343649200b
+**Origin**: person
+**Source**: typed
+**Open Question**: team-handover
+**Message Id**: 047a0a96
+**Open Questions**: f68dbb07
+
+---
