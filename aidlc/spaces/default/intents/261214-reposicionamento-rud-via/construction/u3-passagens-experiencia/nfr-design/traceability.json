@@ -1,0 +1,68 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-passagens-experiencia",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR4.1",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Layout responsivo verificado nas três larguras"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "Controle nativo, foco e estado do menu"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "Inspeção do acervo, proporção, alternativas e créditos"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "Dimensões, carga sob demanda e falha isolada de imagem"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "Metadados próprios e nome coerente da oferta"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "Rotas e âncoras HTML e teste com e sem JavaScript"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "Perfil local 360 × 800 e captura da primeira tela e dos recursos"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "CTA C6 e interceptação da navegação HTTPS"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "Renderização dos estados C6 e contingência sem link"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "Mensagem editorial, sem coleta ou envio automático"
+    }
+  ]
+}

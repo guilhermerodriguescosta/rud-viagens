@@ -1,0 +1,43 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-passagens-experiencia",
+  "version": 1,
+  "writes": [
+    {
+      "path": "catalog.js"
+    },
+    {
+      "path": "destinos.html"
+    },
+    {
+      "path": "index.html"
+    },
+    {
+      "path": "roteiros/sao-sebastiao.html"
+    },
+    {
+      "path": "script.js"
+    },
+    {
+      "path": "styles.css"
+    },
+    {
+      "path": "tests/u1-home-consultoria/home-menu.spec.mjs"
+    },
+    {
+      "path": "tests/u2-cruzeiros/home-cruzeiros.spec.mjs"
+    },
+    {
+      "path": "tests/u3-passagens-experiencia/catalogo-roteiro.spec.mjs"
+    },
+    {
+      "path": "tests/u3-passagens-experiencia/contato.spec.mjs"
+    },
+    {
+      "path": "tests/u3-passagens-experiencia/home.spec.mjs"
+    },
+    {
+      "path": "tests/u3-passagens-experiencia/qualidade.spec.mjs"
+    }
+  ]
+}

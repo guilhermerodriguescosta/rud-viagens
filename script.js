@@ -25,11 +25,17 @@ function whatsapp(scope = document) {
 
   scope.querySelectorAll('[data-contato-assunto]').forEach(action => {
     const { contatoAssunto: assunto, contatoMensagem: mensagem, contatoRotulo: rotuloDaOferta } = action.dataset;
-    if (!contato && assunto !== 'cruzeiros') return;
-    const { href, rotulo } = contato?.compor({ assunto, mensagem, rotulo: rotuloDaOferta })
-      ?? { href: null, rotulo: 'Atendimento indisponível' };
+    const alternaLink = ['cruzeiros', 'passagens', 'roteiro_sao_sebastiao'].includes(assunto);
+    if (!contato && !alternaLink) return;
+    let resposta;
+    try {
+      resposta = contato?.compor({ assunto, mensagem, rotulo: rotuloDaOferta });
+    } catch (error) {
+      console.warn('Não foi possível preparar o atendimento pelo WhatsApp.', error);
+    }
+    const { href, rotulo } = resposta ?? { href: null, rotulo: 'Atendimento indisponível' };
     let link = action;
-    if (assunto === 'cruzeiros') {
+    if (alternaLink) {
       const tag = href ? 'a' : 'span';
       if (action.localName !== tag) {
         link = document.createElement(tag);
