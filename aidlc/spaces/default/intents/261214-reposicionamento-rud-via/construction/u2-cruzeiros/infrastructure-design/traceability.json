@@ -1,0 +1,44 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-cruzeiros",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR2.1",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR3.2",
+    "NFR3.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "N/A",
+      "target": "Comportamento de interface exercitado na prévia existente, sem recurso de hospedagem específico."
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md — arquivos públicos e acervo em prévia e hospedagem estática"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "infrastructure-specification.md — publicação por caminhos relativos e preservação das rotas"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "monitoring-design.md — evidência de erros de recursos locais no percurso nominal"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "infrastructure-specification.md — HTTPS para atendimento externo e interceptação na prévia"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "N/A",
+      "target": "Os estados de contingência são renderizados no navegador e verificados na prévia existente."
+    }
+  ]
+}

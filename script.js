@@ -23,13 +23,22 @@ function whatsapp(scope = document) {
     link.rel = 'noopener noreferrer';
   });
 
-  if (!contato) return;
-  scope.querySelectorAll('[data-contato-assunto]').forEach(link => {
-    const { href, rotulo } = contato.compor({
-      assunto: link.dataset.contatoAssunto,
-      mensagem: link.dataset.contatoMensagem,
-      rotulo: link.dataset.contatoRotulo
-    });
+  scope.querySelectorAll('[data-contato-assunto]').forEach(action => {
+    const { contatoAssunto: assunto, contatoMensagem: mensagem, contatoRotulo: rotuloDaOferta } = action.dataset;
+    if (!contato && assunto !== 'cruzeiros') return;
+    const { href, rotulo } = contato?.compor({ assunto, mensagem, rotulo: rotuloDaOferta })
+      ?? { href: null, rotulo: 'Atendimento indisponível' };
+    let link = action;
+    if (assunto === 'cruzeiros') {
+      const tag = href ? 'a' : 'span';
+      if (action.localName !== tag) {
+        link = document.createElement(tag);
+        for (const name of action.getAttributeNames()) {
+          link.setAttribute(name, action.getAttribute(name));
+        }
+        action.replaceWith(link);
+      }
+    }
     link.textContent = rotulo;
     if (href) {
       link.href = href;
@@ -46,7 +55,7 @@ function card(item){return `<article class="experience-card"><img src="${item.im
 const featured=document.querySelector('[data-featured-experiences]');if(featured)featured.innerHTML=RUD_CATALOG.destinations.slice(0,6).map(card).join('');
 const allDestinations=document.querySelector('[data-all-destinations]');if(allDestinations)allDestinations.innerHTML=RUD_CATALOG.destinations.map(card).join('');
 const isRoutePage=location.pathname.includes('/roteiros/');
-if(isRoutePage){const destinationPages=['sao-sebastiao','chapada-diamantina','vale-do-pati','jalapao','lencois-maranhenses','cruzeiros','chapada-das-mesas','bonito','foz-do-iguacu','morro-de-sao-paulo'];const slug=location.pathname.split('/').pop().replace(/\.html$/,'');const isDestination=destinationPages.includes(slug);const backHref=isDestination?'../destinos.html':slug==='consultoria-milhas'?'../index.html#milhas':'../index.html#experiencias';const backLabel=isDestination?'Todos os destinos':slug==='consultoria-milhas'?'Milhas':'Experiências';const header=document.querySelector('header');if(header&&!document.body.classList.contains('consultoria-page')){header.className='route-header';header.innerHTML=`<a class="brand" href="../index.html" aria-label="Voltar para a página inicial da Rud Viagens"><img src="../assets/logo-rud-instagram.jpg" alt="Rud Viagens"><span>RUD <b>VIAGENS</b></span></a><div class="route-actions"><a class="route-back" href="${backHref}">← ${backLabel}</a><a class="route-plan" data-whatsapp data-message="Olá! Quero planejar uma viagem com a Rud Viagens.">Planejar viagem</a></div>`;}const routeStyle=document.createElement('style');routeStyle.textContent=`.route-header{min-height:74px;box-shadow:0 2px 15px #092a4012;background:#fffffff2!important}.route-actions{display:flex;align-items:center;gap:1.2rem}.route-back{font-size:.85rem;font-weight:800;color:#075caa}.route-plan{border-radius:999px;background:#f36c21;padding:.68rem 1rem;color:#fff;font-size:.8rem;font-weight:800}@media(max-width:760px){.route-header{min-height:64px;padding:.55rem 1rem}.route-header .brand img{width:38px;height:38px}.route-header .brand span{font-size:.75rem}.route-actions{gap:.65rem}.route-back{font-size:.75rem}.route-plan{padding:.55rem .7rem;font-size:.72rem}}`;document.head.append(routeStyle);}
+if(isRoutePage && !document.body.hasAttribute('data-cruise-page')){const destinationPages=['sao-sebastiao','chapada-diamantina','vale-do-pati','jalapao','lencois-maranhenses','cruzeiros','chapada-das-mesas','bonito','foz-do-iguacu','morro-de-sao-paulo'];const slug=location.pathname.split('/').pop().replace(/\.html$/,'');const isDestination=destinationPages.includes(slug);const backHref=isDestination?'../destinos.html':slug==='consultoria-milhas'?'../index.html#milhas':'../index.html#experiencias';const backLabel=isDestination?'Todos os destinos':slug==='consultoria-milhas'?'Milhas':'Experiências';const header=document.querySelector('header');if(header&&!document.body.classList.contains('consultoria-page')){header.className='route-header';header.innerHTML=`<a class="brand" href="../index.html" aria-label="Voltar para a página inicial da Rud Viagens"><img src="../assets/logo-rud-instagram.jpg" alt="Rud Viagens"><span>RUD <b>VIAGENS</b></span></a><div class="route-actions"><a class="route-back" href="${backHref}">← ${backLabel}</a><a class="route-plan" data-whatsapp data-message="Olá! Quero planejar uma viagem com a Rud Viagens.">Planejar viagem</a></div>`;}const routeStyle=document.createElement('style');routeStyle.textContent=`.route-header{min-height:74px;box-shadow:0 2px 15px #092a4012;background:#fffffff2!important}.route-actions{display:flex;align-items:center;gap:1.2rem}.route-back{font-size:.85rem;font-weight:800;color:#075caa}.route-plan{border-radius:999px;background:#f36c21;padding:.68rem 1rem;color:#fff;font-size:.8rem;font-weight:800}@media(max-width:760px){.route-header{min-height:64px;padding:.55rem 1rem}.route-header .brand img{width:38px;height:38px}.route-header .brand span{font-size:.75rem}.route-actions{gap:.65rem}.route-back{font-size:.75rem}.route-plan{padding:.55rem .7rem;font-size:.72rem}}`;document.head.append(routeStyle);}
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('#menu');
 if (menuButton && menu) {

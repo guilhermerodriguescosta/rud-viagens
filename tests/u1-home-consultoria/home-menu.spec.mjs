@@ -16,7 +16,7 @@ test('apresenta milhas como primeiro destaque e mantém os avisos do curso', asy
 test('preserva a ordem dos itens publicados e as âncoras legadas', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByTestId('menu-principal');
-  await expect(menu.getByRole('link')).toHaveText(['Início', 'Milhas aéreas', 'Contato']);
+  await expect(menu.getByRole('link')).toHaveText(['Início', 'Milhas aéreas', 'Cruzeiros', 'Contato']);
   for (const fragment of ['inicio', 'milhas', 'contato', 'experiencias', 'servicos', 'sobre', 'duvidas', 'diferenciais']) {
     await expect(page.locator(`#${fragment}`)).toHaveCount(1);
   }
