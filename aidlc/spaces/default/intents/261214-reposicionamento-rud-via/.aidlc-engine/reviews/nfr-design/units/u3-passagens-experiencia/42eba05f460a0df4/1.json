@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "stage": "nfr-design",
+  "unit": "u3-passagens-experiencia",
+  "workflow": null,
+  "attempt": "42eba05f460a0df4",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:44484e6a13b9b2a29215b98b21b5595c",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:5e7c4a4418d2c0de5af7fc26935c8a0120ef7678559e2caf03702c152ec6d541",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR3.2",
+      "finding": "A verificação cobre as âncoras selecionadas e o percurso do catálogo ao roteiro. O requisito também pede validar todos os links internos mapeados das páginas alteradas, inclusive os retornos e endereços legados aplicáveis. As checagens listadas podem passar com um link mapeado quebrado.",
+      "required_action": "Usar o mapa aprovado para montar a lista de links internos das três páginas alteradas. Conferir seus caminhos e âncoras em prévia, incluindo os links gerados no catálogo.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR1.2",
+      "finding": "A linha define toque, teclado e foco para o menu, enquanto o requisito aplica os três também às ações disponíveis. A verificação por interceptação da saída do WhatsApp confirma o destino e pode deixar passar uma ação que perdeu foco visível ou ativação por teclado.",
+      "required_action": "Incluir navegação por Tab, foco visível e ativação por teclado e toque nas ações disponíveis de passagens e do roteiro, com interceptação da navegação externa.",
+      "status": "New"
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR4.1",
+      "finding": "O perfil de 360 × 800 torna a captura reproduzível, mas “conferir a primeira tela” deixa implícito o critério de ausência de imagens redundantes introduzidas pela U3. Uma resposta bem-sucedida da imagem não comprova esse critério.",
+      "required_action": "Registrar explicitamente se alguma imagem redundante da U3 aparece ou é solicitada antes da rolagem, identificando o recurso se isso acontecer.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR3.2",
+      "finding": "A verificação cobre as âncoras selecionadas e o percurso do catálogo ao roteiro. O requisito também pede validar todos os links internos mapeados das páginas alteradas, inclusive os retornos e endereços legados aplicáveis. As checagens listadas podem passar com um link mapeado quebrado.",
+      "required_action": "Usar o mapa aprovado para montar a lista de links internos das três páginas alteradas. Conferir seus caminhos e âncoras em prévia, incluindo os links gerados no catálogo.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR1.2",
+      "finding": "A linha define toque, teclado e foco para o menu, enquanto o requisito aplica os três também às ações disponíveis. A verificação por interceptação da saída do WhatsApp confirma o destino e pode deixar passar uma ação que perdeu foco visível ou ativação por teclado.",
+      "required_action": "Incluir navegação por Tab, foco visível e ativação por teclado e toque nas ações disponíveis de passagens e do roteiro, com interceptação da navegação externa.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR4.1",
+      "finding": "O perfil de 360 × 800 torna a captura reproduzível, mas “conferir a primeira tela” deixa implícito o critério de ausência de imagens redundantes introduzidas pela U3. Uma resposta bem-sucedida da imagem não comprova esse critério.",
+      "required_action": "Registrar explicitamente se alguma imagem redundante da U3 aparece ou é solicitada antes da rolagem, identificando o recurso se isso acontecer.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T21:32:07Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Major | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR3.2 | A verificação cobre as âncoras selecionadas e o percurso do catálogo ao roteiro. O requisito também pede validar todos os links internos mapeados das páginas alteradas, inclusive os retornos e endereços legados aplicáveis. As checagens listadas podem passar com um link mapeado quebrado. | Usar o mapa aprovado para montar a lista de links internos das três páginas alteradas. Conferir seus caminhos e âncoras em prévia, incluindo os links gerados no catálogo. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR1.2 | A linha define toque, teclado e foco para o menu, enquanto o requisito aplica os três também às ações disponíveis. A verificação por interceptação da saída do WhatsApp confirma o destino e pode deixar passar uma ação que perdeu foco visível ou ativação por teclado. | Incluir navegação por Tab, foco visível e ativação por teclado e toque nas ações disponíveis de passagens e do roteiro, com interceptação da navegação externa. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-design/performance-design.md > NFR4.1 | O perfil de 360 × 800 torna a captura reproduzível, mas “conferir a primeira tela” deixa implícito o critério de ausência de imagens redundantes introduzidas pela U3. Uma resposta bem-sucedida da imagem não comprova esse critério. | Registrar explicitamente se alguma imagem redundante da U3 aparece ou é solicitada antes da rolagem, identificando o recurso se isso acontecer. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| aidlc engine sensor-traceability | PASS, 0 ocorrências | Todos os 10 requisitos detalhados aparecem na matriz. Os achados descrevem lacunas nos procedimentos associados a três linhas da matriz. |\n\n### Summary\n\nOs contratos de navegação, catálogo e WhatsApp sustentam os limites e os estados de falha do desenho. A verificação de compatibilidade precisa abranger o mapa de links das páginas alteradas.\n",
+  "recorded_at": "2026-12-15T21:33:32Z"
+}

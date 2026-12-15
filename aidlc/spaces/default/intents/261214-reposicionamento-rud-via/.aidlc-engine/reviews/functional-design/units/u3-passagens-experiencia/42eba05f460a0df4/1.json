@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "stage": "functional-design",
+  "unit": "u3-passagens-experiencia",
+  "workflow": null,
+  "attempt": "42eba05f460a0df4",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:37faeed67b6550d1399b2db881364fad",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:ddae51256a5b1f349ff350dcef5ce479c34b9e4adf93345ab5a04da65439992f",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/functional-design/functional-spec.md > Navegar para as ofertas, passo 3 e verificação de AC1.2.2",
+      "finding": "O percurso por teclado descreve o fechamento do menu ao escolher um item, mas deixa de registrar o fechamento por Escape, previsto no menu compartilhado. A verificação de teclado pode passar sem exercitar essa saída.",
+      "required_action": "Incluir na verificação da home o fechamento por Escape com foco em cada novo item e conferir que o controle volta a indicar o estado fechado.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/functional-design/functional-spec.md > Navegar para as ofertas, passo 3 e verificação de AC1.2.2",
+      "finding": "O percurso por teclado descreve o fechamento do menu ao escolher um item, mas deixa de registrar o fechamento por Escape, previsto no menu compartilhado. A verificação de teclado pode passar sem exercitar essa saída.",
+      "required_action": "Incluir na verificação da home o fechamento por Escape com foco em cada novo item e conferir que o controle volta a indicar o estado fechado.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T17:22:47Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/functional-design/functional-spec.md > Navegar para as ofertas, passo 3 e verificação de AC1.2.2 | O percurso por teclado descreve o fechamento do menu ao escolher um item, mas deixa de registrar o fechamento por Escape, previsto no menu compartilhado. A verificação de teclado pode passar sem exercitar essa saída. | Incluir na verificação da home o fechamento por Escape com foco em cada novo item e conferir que o controle volta a indicar o estado fechado. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| `python3 -m json.tool` | Formato JSON validado | Os 11 critérios mapeados constam no arquivo. A abertura de milhas está atribuída à U1, conforme o mapa. |\n\n### Summary\n\nO desenho define os destinos, os estados do WhatsApp e a distinção entre a experiência futura e o roteiro sob medida. A checagem do fechamento por Escape merece um passo explícito na prévia.\n",
+  "recorded_at": "2026-12-15T17:23:47Z"
+}

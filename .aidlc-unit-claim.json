@@ -11,7 +11,9 @@
   "base_oid": "f226b91732167818fdabd2e4a3e238ac581cc343",
   "integration_ref": "refs/remotes/origin/master",
   "claim_ref": "refs/heads/claim/f2f4ab4f/u3-passagens-experiencia",
-  "predecessor_oid": null,
+  "predecessor_oid": "b5c9fde79e24a55937d81edcd2a3af745a8166f6",
   "gate_rhythm": "per-stage",
-  "audit_shard": "mmbnn6xxh1xg3br-local-128ea3a175fa.md"
+  "audit_shard": "mmbnn6xxh1xg3br-local-128ea3a175fa.md",
+  "candidate_tree_oid": "829b8f88ffacec22dac49b59d7b73267a56a1369",
+  "candidate_head_oid": "9a2bb1645bfc78cb0b9527a1d0634ea297515f9b"
 }
