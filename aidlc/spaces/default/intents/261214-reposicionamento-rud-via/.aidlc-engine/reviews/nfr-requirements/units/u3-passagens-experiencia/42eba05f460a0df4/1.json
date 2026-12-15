@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "stage": "nfr-requirements",
+  "unit": "u3-passagens-experiencia",
+  "workflow": null,
+  "attempt": "42eba05f460a0df4",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:509a224e24a191b0d05ca40795499ccd",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:c6e40ba4c794a38435ed1386362328fc1b48793693feee16cb6e8a4a2537e19c",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-requirements/tech-stack-decisions.md > Navegação",
+      "finding": "A promessa de conteúdo disponível sem JavaScript deixa em aberto se vale também para o cartão de São Sebastião. O desenho funcional especifica o acesso direto, enquanto o catálogo usa dados fornecidos por JavaScript.",
+      "required_action": "Nomear as páginas e âncoras que precisam funcionar sem JavaScript e exercitar esses destinos em prévia com scripts desabilitados. Declarar a expectativa para o cartão nessa condição.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-requirements/performance-requirements.md > NFR4.1",
+      "finding": "A largura móvel de 360 CSS px não determina o recorte da primeira tela. Alturas diferentes podem mudar quais imagens entram na verificação de redundância.",
+      "required_action": "Registrar a altura da janela e iniciar a checagem no topo da home, usando essa configuração na evidência da U3.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-requirements/tech-stack-decisions.md > Navegação",
+      "finding": "A promessa de conteúdo disponível sem JavaScript deixa em aberto se vale também para o cartão de São Sebastião. O desenho funcional especifica o acesso direto, enquanto o catálogo usa dados fornecidos por JavaScript.",
+      "required_action": "Nomear as páginas e âncoras que precisam funcionar sem JavaScript e exercitar esses destinos em prévia com scripts desabilitados. Declarar a expectativa para o cartão nessa condição.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-requirements/performance-requirements.md > NFR4.1",
+      "finding": "A largura móvel de 360 CSS px não determina o recorte da primeira tela. Alturas diferentes podem mudar quais imagens entram na verificação de redundância.",
+      "required_action": "Registrar a altura da janela e iniciar a checagem no topo da home, usando essa configuração na evidência da U3.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T17:31:55Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-requirements/tech-stack-decisions.md > Navegação | A promessa de conteúdo disponível sem JavaScript deixa em aberto se vale também para o cartão de São Sebastião. O desenho funcional especifica o acesso direto, enquanto o catálogo usa dados fornecidos por JavaScript. | Nomear as páginas e âncoras que precisam funcionar sem JavaScript e exercitar esses destinos em prévia com scripts desabilitados. Declarar a expectativa para o cartão nessa condição. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u3-passagens-experiencia/nfr-requirements/performance-requirements.md > NFR4.1 | A largura móvel de 360 CSS px não determina o recorte da primeira tela. Alturas diferentes podem mudar quais imagens entram na verificação de redundância. | Registrar a altura da janela e iniciar a checagem no topo da home, usando essa configuração na evidência da U3. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| aidlc engine sensor-traceability | PASS | Os quatro NFRs têm cobertura e destinos válidos, com zero lacunas ou órfãos. |\n\n### Summary\n\nOs critérios preservam as rotas, a distinção entre a experiência em breve e o roteiro ativo, e o uso do destinatário oficial por ação explícita. A verificação móvel integrada continua com a U4.\n",
+  "recorded_at": "2026-12-15T17:32:58Z"
+}
