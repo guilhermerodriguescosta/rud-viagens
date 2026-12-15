@@ -1,0 +1,40 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-cruzeiros",
+  "version": 1,
+  "writes": [
+    {
+      "path": "index.html"
+    },
+    {
+      "path": "roteiros/cruzeiros.css"
+    },
+    {
+      "path": "roteiros/cruzeiros.html"
+    },
+    {
+      "path": "roteiros/cruzeiros.js"
+    },
+    {
+      "path": "script.js"
+    },
+    {
+      "path": "styles.css"
+    },
+    {
+      "path": "tests/u1-home-consultoria/home-menu.spec.mjs"
+    },
+    {
+      "path": "tests/u2-cruzeiros/contato-cruzeiros.spec.mjs"
+    },
+    {
+      "path": "tests/u2-cruzeiros/home-cruzeiros.spec.mjs"
+    },
+    {
+      "path": "tests/u2-cruzeiros/jornada-cruzeiros.spec.mjs"
+    },
+    {
+      "path": "tests/u2-cruzeiros/pagina-cruzeiros.spec.mjs"
+    }
+  ]
+}
