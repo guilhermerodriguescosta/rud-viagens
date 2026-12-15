@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "owner": "team",
+  "space": "default",
+  "intent_uuid": "01a271f7-46a4-7921-974f-fd33f2f4ab4f",
+  "intent_id8": "f2f4ab4f",
+  "unit": "u4-aventuras-catalogo",
+  "generation": 1,
+  "nonce": "48b22056-cb92-4862-8ae7-50e40cd9c42b",
+  "base_oid": "7976cb7555f8f395a74cd557fb08188d652cc942",
+  "integration_ref": "refs/remotes/origin/master",
+  "claim_ref": "refs/heads/claim/f2f4ab4f/u4-aventuras-catalogo",
+  "predecessor_oid": null,
+  "gate_rhythm": "per-stage",
+  "audit_shard": "mmbnn6xxh1xg3br-local-48b22056cb92.md"
+}
