@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "stage": "code-generation",
+  "unit": "u2-cruzeiros",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:a7520a9b0349da5c5e371d5e37fe695a",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:0fd9f1cffc0520286eb294222e6329888da9e19d821e27f0275b7e0089bae247",
+  "source_fingerprint": "af76f2dac418106ec53f04f2535c58d8a1100a90cc91d2c6902e3f7b070e3a35",
+  "unit_source_fingerprint": "sha256:4ccffce6f089d62121d9acb88c491fcb2907f28ac9be8b9482bc9725c13da0d0",
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "index.html > referência a `script.js?v=u1-home` e CTA `contato-cruzeiros-home`",
+      "finding": "O HTML novo mantém a URL da versão anterior do JavaScript. Se o navegador reutilizar essa versão em cache, o código atualiza o rótulo do CTA, mas mantém o elemento como `span` sem `href`. O botão principal de Cruzeiros parece disponível e não funciona. A execução isolada do código anterior com o CTA atual reproduziu esse estado.",
+      "required_action": "Atualizar a versão do script na home junto com o novo HTML e verificar que o CTA nominal tem semântica de link e abre o endereço oficial na atualização de versão.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Major",
+      "location": "script.js > inicialização de `[data-featured-experiences]` e chamada final a `whatsapp()`",
+      "finding": "Quando o catálogo local falha na home, a leitura de `RUD_CATALOG.destinations` lança um erro antes da inicialização do menu e do contato. O compositor continua disponível, mas o CTA de Cruzeiros fica inerte e o menu compacto perde seus controles. A execução isolada confirmou `RUD_CATALOG is not defined` e o texto de indisponibilidade. O teste de catálogo ausente abre apenas a página interna.",
+      "required_action": "Tratar a ausência do catálogo antes de renderizar os destaques e verificar, com o arquivo do catálogo bloqueado na home, que o menu compacto funciona e o CTA de Cruzeiros mantém o endereço oficial e a mensagem da oferta.",
+      "status": "New"
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "roteiros/cruzeiros.html > CTA `contato-cruzeiros-pagina`",
+      "finding": "Quando o catálogo inteiro falha, a página mantém o texto e a mensagem específicos da oferta. O cenário de contingência aprovado para NFR3.3 pede que o contato geral permaneça disponível, e o teste só confere se o endereço do CTA começa com `https://wa.me/`. A página ainda oferece atendimento válido.",
+      "required_action": "Expor o contato geral com seu rótulo e mensagem quando o catálogo inteiro estiver indisponível e verificar os dois valores no cenário de contingência.",
+      "status": "New"
+    },
+    {
+      "id": "R-04",
+      "severity": "Minor",
+      "location": "tests/u2-cruzeiros/pagina-cruzeiros.spec.mjs > testes de teclado e toque da galeria",
+      "finding": "Os testes abrem a galeria de navios e verificam seus controles, mas deixam sem evidência a legenda e o texto alternativo que o renderizador monta para fotos dos destinos. O percurso nominal também abre somente uma galeria de navio.",
+      "required_action": "Abrir uma galeria de destino na prévia, avançar uma foto e confirmar que a legenda e o texto alternativo acompanham a foto exibida.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "index.html > referência a `script.js?v=u1-home` e CTA `contato-cruzeiros-home`",
+      "finding": "O HTML novo mantém a URL da versão anterior do JavaScript. Se o navegador reutilizar essa versão em cache, o código atualiza o rótulo do CTA, mas mantém o elemento como `span` sem `href`. O botão principal de Cruzeiros parece disponível e não funciona. A execução isolada do código anterior com o CTA atual reproduziu esse estado.",
+      "required_action": "Atualizar a versão do script na home junto com o novo HTML e verificar que o CTA nominal tem semântica de link e abre o endereço oficial na atualização de versão.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Major",
+      "location": "script.js > inicialização de `[data-featured-experiences]` e chamada final a `whatsapp()`",
+      "finding": "Quando o catálogo local falha na home, a leitura de `RUD_CATALOG.destinations` lança um erro antes da inicialização do menu e do contato. O compositor continua disponível, mas o CTA de Cruzeiros fica inerte e o menu compacto perde seus controles. A execução isolada confirmou `RUD_CATALOG is not defined` e o texto de indisponibilidade. O teste de catálogo ausente abre apenas a página interna.",
+      "required_action": "Tratar a ausência do catálogo antes de renderizar os destaques e verificar, com o arquivo do catálogo bloqueado na home, que o menu compacto funciona e o CTA de Cruzeiros mantém o endereço oficial e a mensagem da oferta.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "roteiros/cruzeiros.html > CTA `contato-cruzeiros-pagina`",
+      "finding": "Quando o catálogo inteiro falha, a página mantém o texto e a mensagem específicos da oferta. O cenário de contingência aprovado para NFR3.3 pede que o contato geral permaneça disponível, e o teste só confere se o endereço do CTA começa com `https://wa.me/`. A página ainda oferece atendimento válido.",
+      "required_action": "Expor o contato geral com seu rótulo e mensagem quando o catálogo inteiro estiver indisponível e verificar os dois valores no cenário de contingência.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-04",
+      "severity": "Minor",
+      "location": "tests/u2-cruzeiros/pagina-cruzeiros.spec.mjs > testes de teclado e toque da galeria",
+      "finding": "Os testes abrem a galeria de navios e verificam seus controles, mas deixam sem evidência a legenda e o texto alternativo que o renderizador monta para fotos dos destinos. O percurso nominal também abre somente uma galeria de navio.",
+      "required_action": "Abrir uma galeria de destino na prévia, avançar uma foto e confirmar que a legenda e o texto alternativo acompanham a foto exibida.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T17:01:44Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Major | index.html > referência a `script.js?v=u1-home` e CTA `contato-cruzeiros-home` | O HTML novo mantém a URL da versão anterior do JavaScript. Se o navegador reutilizar essa versão em cache, o código atualiza o rótulo do CTA, mas mantém o elemento como `span` sem `href`. O botão principal de Cruzeiros parece disponível e não funciona. A execução isolada do código anterior com o CTA atual reproduziu esse estado. | Atualizar a versão do script na home junto com o novo HTML e verificar que o CTA nominal tem semântica de link e abre o endereço oficial na atualização de versão. |\n| Major | script.js > inicialização de `[data-featured-experiences]` e chamada final a `whatsapp()` | Quando o catálogo local falha na home, a leitura de `RUD_CATALOG.destinations` lança um erro antes da inicialização do menu e do contato. O compositor continua disponível, mas o CTA de Cruzeiros fica inerte e o menu compacto perde seus controles. A execução isolada confirmou `RUD_CATALOG is not defined` e o texto de indisponibilidade. O teste de catálogo ausente abre apenas a página interna. | Tratar a ausência do catálogo antes de renderizar os destaques e verificar, com o arquivo do catálogo bloqueado na home, que o menu compacto funciona e o CTA de Cruzeiros mantém o endereço oficial e a mensagem da oferta. |\n| Minor | roteiros/cruzeiros.html > CTA `contato-cruzeiros-pagina` | Quando o catálogo inteiro falha, a página mantém o texto e a mensagem específicos da oferta. O cenário de contingência aprovado para NFR3.3 pede que o contato geral permaneça disponível, e o teste só confere se o endereço do CTA começa com `https://wa.me/`. A página ainda oferece atendimento válido. | Expor o contato geral com seu rótulo e mensagem quando o catálogo inteiro estiver indisponível e verificar os dois valores no cenário de contingência. |\n| Minor | tests/u2-cruzeiros/pagina-cruzeiros.spec.mjs > testes de teclado e toque da galeria | Os testes abrem a galeria de navios e verificam seus controles, mas deixam sem evidência a legenda e o texto alternativo que o renderizador monta para fotos dos destinos. O percurso nominal também abre somente uma galeria de navio. | Abrir uma galeria de destino na prévia, avançar uma foto e confirmar que a legenda e o texto alternativo acompanham a foto exibida. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| `npx --no-install playwright test tests/u2-cruzeiros/` | `20 passed (4.3s)` | A suíte aprovada passou, incluindo os cenários nominais de C1, C4 e C6 e a falha simulada de abertura externa. |\n| `npx --no-install playwright test tests/u1-home-consultoria/` | `20 passed (2.2s)` | A regressão da U1 passou na versão atual. |\n| `aidlc engine sensor-traceability --stage code-generation --output-path aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/code-generation/traceability.json` | `pass: true`, `findings_count: 0` | A estrutura de rastreabilidade e os arquivos apontados foram validados. |\n| `required-sections` | Passou para o plano, as instruções de teste e o resumo. | Os três documentos contêm as seções esperadas. |\n| `git diff --check` nos caminhos do manifesto | Passou. | O diff não apresentou problemas de espaços em branco. |\n| Sondagem complementar da home | A execução isolada em Node confirmou o CTA inerte com o catálogo ausente ou com o script da U1. O lançamento direto do Chromium foi bloqueado pelo sandbox do macOS. | Os dois achados da home foram reproduzidos na inicialização isolada do código. As duas suítes Playwright acima rodaram normalmente. |\n\n### Summary\n\nAs suítes da U2 e da U1 passaram, e os percursos nominais preservam âncoras, créditos e atendimento por clique. Os dois achados principais afetam a ativação do botão de Cruzeiros na home durante uma atualização com arquivo em cache ou uma falha de carregamento do catálogo.\n",
+  "recorded_at": "2026-12-15T17:04:31Z"
+}

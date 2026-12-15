@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "stage": "infrastructure-design",
+  "unit": "u2-cruzeiros",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:9fb4587b3f1b6f71b5d3ac5f97368fe2",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:d5283a73a7d726112b8c2b654b5722a505b8e72a3708a8791dbfc3006143d8a9",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/infrastructure-design/monitoring-design.md > Métricas e evidências, Atendimento (NFR3.2, NFR3.3)",
+      "finding": "O critério de zero aberturas sem clique ainda permite duas tentativas após um único clique. Também deixa sem evidência explícita o estado da ação na inserção e na nova renderização do cartão. Os dois casos estão especificados no desenho de segurança da U2 e em C6.",
+      "required_action": "Fazer a verificação da U2 contar zero tentativas antes do clique e uma por clique, inclusive após falha externa simulada. Registrar o estado da ação na inserção e na nova renderização dos cartões.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/infrastructure-design/cicd-pipeline.md > Publicar quando decidido e Reverter publicação com regressão",
+      "finding": "A publicação usa um ramo compartilhado, mas o procedimento carece de um registro da revisão efetivamente servida e da última revisão pública validada. Com integrações locais posteriores, fica indefinido quais alterações a reversão deve desfazer e quais outras entregas precisam continuar intactas.",
+      "required_action": "Registrar a revisão aprovada, a última revisão pública validada e a revisão confirmada no GitHub Pages. Definir que o responsável pela publicação prepare a reversão das alterações que causaram a regressão sobre a origem confirmada, valide a versão resultante em prévia e mantenha a decisão separada para publicar a reversão.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/infrastructure-design/monitoring-design.md > Métricas e evidências, Atendimento (NFR3.2, NFR3.3)",
+      "finding": "O critério de zero aberturas sem clique ainda permite duas tentativas após um único clique. Também deixa sem evidência explícita o estado da ação na inserção e na nova renderização do cartão. Os dois casos estão especificados no desenho de segurança da U2 e em C6.",
+      "required_action": "Fazer a verificação da U2 contar zero tentativas antes do clique e uma por clique, inclusive após falha externa simulada. Registrar o estado da ação na inserção e na nova renderização dos cartões.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/infrastructure-design/cicd-pipeline.md > Publicar quando decidido e Reverter publicação com regressão",
+      "finding": "A publicação usa um ramo compartilhado, mas o procedimento carece de um registro da revisão efetivamente servida e da última revisão pública validada. Com integrações locais posteriores, fica indefinido quais alterações a reversão deve desfazer e quais outras entregas precisam continuar intactas.",
+      "required_action": "Registrar a revisão aprovada, a última revisão pública validada e a revisão confirmada no GitHub Pages. Definir que o responsável pela publicação prepare a reversão das alterações que causaram a regressão sobre a origem confirmada, valide a versão resultante em prévia e mantenha a decisão separada para publicar a reversão.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T16:46:29Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Major | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/infrastructure-design/monitoring-design.md > Métricas e evidências, Atendimento (NFR3.2, NFR3.3) | O critério de zero aberturas sem clique ainda permite duas tentativas após um único clique. Também deixa sem evidência explícita o estado da ação na inserção e na nova renderização do cartão. Os dois casos estão especificados no desenho de segurança da U2 e em C6. | Fazer a verificação da U2 contar zero tentativas antes do clique e uma por clique, inclusive após falha externa simulada. Registrar o estado da ação na inserção e na nova renderização dos cartões. |\n| Major | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/infrastructure-design/cicd-pipeline.md > Publicar quando decidido e Reverter publicação com regressão | A publicação usa um ramo compartilhado, mas o procedimento carece de um registro da revisão efetivamente servida e da última revisão pública validada. Com integrações locais posteriores, fica indefinido quais alterações a reversão deve desfazer e quais outras entregas precisam continuar intactas. | Registrar a revisão aprovada, a última revisão pública validada e a revisão confirmada no GitHub Pages. Definir que o responsável pela publicação prepare a reversão das alterações que causaram a regressão sobre a origem confirmada, valide a versão resultante em prévia e mantenha a decisão separada para publicar a reversão. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| `aidlc engine sensor-traceability --stage infrastructure-design --output-path <traceability.json>` | PASS, `findings_count: 0` | Os seis IDs estão cobertos na tabela de rastreabilidade. |\n| Servidor estático de prévia, requisições HTTP HEAD | HTTP 200 e tipos esperados nos 11 caminhos consultados, incluindo home, `/roteiros/cruzeiros.html`, `/roteiros/cruzeiros-creditos.html`, scripts, CSS e duas imagens | Confirma que a lista de caminhos públicos serve as rotas e os recursos amostrados. As interações e os cenários de contingência ainda dependem da execução dos testes da U2. |\n\n### Summary\n\nA hospedagem estática e a configuração de prévia existentes sustentam a rota e os arquivos amostrados. A integração em `master` local e a publicação têm decisões separadas. Os dois achados tratam da evidência do atendimento e da identificação das revisões para reversão.\n",
+  "recorded_at": "2026-12-15T16:48:11Z"
+}

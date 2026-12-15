@@ -3,36 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Navios, roteiros e destinos dos cruzeiros MSC e Costa com embarque em Santos na temporada 2026/27.">
-  <title>Cruzeiros 2026/27 com embarque em Santos | RUD Viagens</title>
-  <link rel="stylesheet" href="../styles.css?v=20261005-cache1">
-  <link rel="stylesheet" href="cruzeiros.css?v=20261006-destinos-turisticos">
+  <meta name="description" content="Compare cruzeiros nacionais e internacionais com orientação da Rud Viagens sobre navios, cabines, roteiros e contratação. Veja opções da MSC e da Costa.">
+  <title>Cruzeiros nacionais e internacionais | Rud Viagens</title>
+  <link rel="stylesheet" href="../styles.css?v=u2-cruzeiros">
+  <link rel="stylesheet" href="cruzeiros.css?v=u2-cruzeiros">
 </head>
-<body>
+<body data-cruise-page>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
   <header class="route-header">
-    <a class="brand" href="../index.html"><img src="../assets/logo-rud-instagram.jpg" alt=""><span>RUD <b>VIAGENS</b></span></a>
-    <a href="../index.html#experiencias">← Experiências</a>
+    <a class="brand" href="../index.html" aria-label="Voltar para a página inicial da Rud Viagens"><img src="../assets/logo-rud-instagram.jpg" width="43" height="43" alt=""><span>RUD <b>VIAGENS</b></span></a>
+    <div class="route-actions">
+      <a class="route-back" href="../index.html#cruzeiros" data-testid="voltar-cruzeiros-home">← Cruzeiros na home</a>
+      <a class="route-back" href="../destinos.html" data-testid="voltar-cruzeiros-catalogo">Todos os destinos</a>
+    </div>
   </header>
   <main id="conteudo">
     <section class="page-hero cruise-hero">
       <div class="container">
-        <p class="eyebrow">TEMPORADA 2026/27 · EMBARQUE EM SANTOS</p>
-        <h1>O mar leva você mais longe.</h1>
-        <p class="lead">Explore os navios e os caminhos da MSC e da Costa pelo Brasil, Argentina e Uruguai.</p>
+        <p class="eyebrow">CRUZEIROS NACIONAIS E INTERNACIONAIS</p>
+        <h1>Encontre um cruzeiro para o seu jeito de viajar.</h1>
+        <p class="lead">A Rud Viagens ajuda você a comparar navios, cabines, roteiros e tarifas conforme o destino, o período, o perfil e o orçamento. A gente explica o que está incluído e acompanha você na contratação.</p>
+        <span class="button button-primary cruise-contact" data-contato-assunto="cruzeiros" data-contato-mensagem="Olá! Quero orientação sobre cruzeiros nacionais e internacionais." data-contato-rotulo="Quero encontrar meu próximo cruzeiro" data-testid="contato-cruzeiros-pagina">Atendimento indisponível</span>
+        <p class="cruise-season">Veja exemplos da temporada 2026/27 da MSC e da Costa, com embarque em Santos.</p>
         <nav class="cruise-shortcuts" aria-label="Escolha a companhia">
-          <a href="#msc">Ver MSC Cruzeiros ↓</a>
-          <a href="#costa">Ver Costa Cruzeiros ↓</a>
+          <a href="#msc" data-testid="atalho-cruzeiros-msc">Ver MSC Cruzeiros ↓</a>
+          <a href="#costa" data-testid="atalho-cruzeiros-costa">Ver Costa Cruzeiros ↓</a>
         </nav>
       </div>
     </section>
-    <div data-cruise-companies></div>
-    <div class="container"><p class="notice cruise-notice">Os itinerários podem mudar conforme a saída. Consulte a RUD Viagens para confirmar datas e disponibilidade.</p></div>
+    <div data-cruise-companies>
+      <section class="cruise-company" id="msc" aria-labelledby="msc-title">
+        <div class="container">
+          <div class="cruise-company__heading"><h2 id="msc-title">MSC Cruzeiros</h2></div>
+          <div data-cruise-company-content><p>Opções desta companhia indisponíveis no momento.</p></div>
+        </div>
+      </section>
+      <section class="cruise-company" id="costa" aria-labelledby="costa-title">
+        <div class="container">
+          <div class="cruise-company__heading"><h2 id="costa-title">Costa Cruzeiros</h2></div>
+          <div data-cruise-company-content><p>Opções desta companhia indisponíveis no momento.</p></div>
+        </div>
+      </section>
+    </div>
+    <div class="container">
+      <p class="notice cruise-notice">Os itinerários podem mudar conforme a saída. Consulte a Rud Viagens para confirmar datas e disponibilidade.</p>
+      <p><a class="text-link" href="cruzeiros-creditos.html" data-testid="creditos-cruzeiros">Créditos das fotos de cruzeiros →</a></p>
+    </div>
   </main>
-  <script src="../catalog.js?v=20261006-destinos-turisticos"></script>
-  <script src="cruzeiros-fotos.js?v=20261006-destinos-turisticos"></script>
-  <script src="cruzeiros.js?v=20261006-destinos-turisticos"></script>
-  <script src="../script.js?v=20261022-destinos1"></script>
-  <script>document.querySelector('.route-plan')?.remove();</script>
+  <script src="../catalog.js?v=20261006-destinos-turisticos" defer></script>
+  <script src="cruzeiros-fotos.js?v=20261006-destinos-turisticos" defer></script>
+  <script src="../contato-whatsapp.js?v=u1-contato" defer></script>
+  <script src="cruzeiros.js?v=u2-cruzeiros" defer></script>
+  <script src="../script.js?v=u2-cruzeiros" defer></script>
 </body>
 </html>

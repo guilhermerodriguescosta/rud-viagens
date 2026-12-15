@@ -1,4 +1,34 @@
 .cruise-hero{background:linear-gradient(115deg,#e9f4f4,#fff5e9)}
+.cruise-hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
+[data-cruise-page] .route-header {
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+}
+[data-cruise-page] .route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+[data-cruise-page] .route-back {
+  color: var(--navy);
+  font-size: .85rem;
+  font-weight: 800;
+}
+.cruise-contact { background: var(--navy); text-align: center; }
+.cruise-contact:not([href]) {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--muted);
+  transform: none;
+}
+.cruise-photo-card--static { cursor: default; }
+.cruise-photo-card--static:hover { transform: none; box-shadow: none; }
+.cruise-season { margin-top: 2rem; color: var(--muted); }
+.cruise-company__availability { margin: 1rem 0; color: var(--muted); }
+.cruise-photo-card img[hidden],
+.cruise-carousel__stage img[hidden] { display: none; }
+.cruise-carousel__photo-status { padding: 0 3.5rem; color: var(--muted); text-align: center; }
+.cruise-carousel__credits { margin: .55rem 0 0; text-align: center; }
 .cruise-shortcuts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
 .cruise-shortcuts a{border:1px solid var(--blue);border-radius:999px;padding:.65rem 1rem;color:var(--blue);font-size:.85rem;font-weight:800}
 .cruise-company{padding:4.5rem 0;scroll-margin-top:1rem}

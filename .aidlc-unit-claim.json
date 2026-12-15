@@ -11,7 +11,9 @@
   "base_oid": "fed45d8d221b23d0d3af4a881111c199ddfd9fa0",
   "integration_ref": "refs/remotes/origin/master",
   "claim_ref": "refs/heads/claim/f2f4ab4f/u2-cruzeiros",
-  "predecessor_oid": null,
+  "predecessor_oid": "4c3576dd7c221938c0741720c53e500c7e12dff8",
   "gate_rhythm": "per-stage",
-  "audit_shard": "mmbnn6xxh1xg3br-local-01778b0ccd39.md"
+  "audit_shard": "mmbnn6xxh1xg3br-local-01778b0ccd39.md",
+  "candidate_tree_oid": "624852388f74726feea804956745b8d05d352f91",
+  "candidate_head_oid": "b6d5cf59df9bcfb065c891e2632971ebed5f95a0"
 }

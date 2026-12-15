@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "stage": "functional-design",
+  "unit": "u2-cruzeiros",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:719f808bc5b7472f5442f60d9e82ee81",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:3f1da81fc67a187b947eda286b78a24c51523baa2e5642ce4a906b70234f1ce9",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/functional-spec.md > Fluxo 2, passos 2 e 4; Verificações de aceite",
+      "finding": "O desenho preserva `#msc` e `#costa` e manda conferir o acesso direto, mas não diz se a abertura com fragmento deve posicionar o visitante na companhia quando a seção é montada depois ou quando os dados faltam. O teste pode encontrar o ID no documento e ainda deixar o visitante no topo.",
+      "required_action": "Tornar explícito o destino efetivo da abertura direta e do clique interno para ambas as âncoras. Testar que o navegador chega à seção da companhia ou ao aviso na mesma seção, inclusive quando os dados não carregam.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/functional-spec.md > Fluxo 2 e Verificações de aceite; aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/frontend-components.md > Galeria de fotos",
+      "finding": "AC1.1.3 é marcado como coberto, mas a verificação confere escudo, créditos e operação da galeria sem confirmar a identificação textual das imagens informativas. Créditos e rótulos de controles podem ficar corretos mesmo que o conteúdo visual não tenha equivalente textual.",
+      "required_action": "Incluir no aceite a verificação de texto alternativo para imagens informativas do destaque e da galeria, preservando rótulos próprios para os controles e créditos.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/functional-spec.md > Fluxo 2, passos 2 e 4; Verificações de aceite",
+      "finding": "O desenho preserva `#msc` e `#costa` e manda conferir o acesso direto, mas não diz se a abertura com fragmento deve posicionar o visitante na companhia quando a seção é montada depois ou quando os dados faltam. O teste pode encontrar o ID no documento e ainda deixar o visitante no topo.",
+      "required_action": "Tornar explícito o destino efetivo da abertura direta e do clique interno para ambas as âncoras. Testar que o navegador chega à seção da companhia ou ao aviso na mesma seção, inclusive quando os dados não carregam.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/functional-spec.md > Fluxo 2 e Verificações de aceite; aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/frontend-components.md > Galeria de fotos",
+      "finding": "AC1.1.3 é marcado como coberto, mas a verificação confere escudo, créditos e operação da galeria sem confirmar a identificação textual das imagens informativas. Créditos e rótulos de controles podem ficar corretos mesmo que o conteúdo visual não tenha equivalente textual.",
+      "required_action": "Incluir no aceite a verificação de texto alternativo para imagens informativas do destaque e da galeria, preservando rótulos próprios para os controles e créditos.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-14T22:51:46Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/functional-spec.md > Fluxo 2, passos 2 e 4; Verificações de aceite | O desenho preserva `#msc` e `#costa` e manda conferir o acesso direto, mas não diz se a abertura com fragmento deve posicionar o visitante na companhia quando a seção é montada depois ou quando os dados faltam. O teste pode encontrar o ID no documento e ainda deixar o visitante no topo. | Tornar explícito o destino efetivo da abertura direta e do clique interno para ambas as âncoras. Testar que o navegador chega à seção da companhia ou ao aviso na mesma seção, inclusive quando os dados não carregam. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/functional-spec.md > Fluxo 2 e Verificações de aceite; aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/functional-design/frontend-components.md > Galeria de fotos | AC1.1.3 é marcado como coberto, mas a verificação confere escudo, créditos e operação da galeria sem confirmar a identificação textual das imagens informativas. Créditos e rótulos de controles podem ficar corretos mesmo que o conteúdo visual não tenha equivalente textual. | Incluir no aceite a verificação de texto alternativo para imagens informativas do destaque e da galeria, preservando rótulos próprios para os controles e créditos. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| Rastreabilidade | PASS | 12 critérios declarados e cobertos no registro, incluindo 6 encaminhamentos válidos a outras unidades. Sem lacunas ou alvos inválidos. |\n| Seções obrigatórias | PASS | Especificação funcional e componentes da interface passam na verificação de estrutura. |\n| Cobertura de insumos | PASS | As três fontes obrigatórias são referenciadas. O desenho também cita histórias, mapa de histórias e contratos. |\n| Linter e verificação de tipos | N/A | A entrega contém Markdown e JSON. Não há saída JavaScript, TypeScript ou trechos executáveis a verificar nesta etapa. |\n\n### Summary\n\nO fluxo é implementável com o contrato compartilhado, cobre a condição de equivalência da tarifa e preserva o serviço e a navegação quando o contato ou os dados falham. Os dois pontos restantes tornam verificáveis o posicionamento por âncora e a acessibilidade das imagens informativas.\n",
+  "recorded_at": "2026-12-14T22:53:11Z"
+}

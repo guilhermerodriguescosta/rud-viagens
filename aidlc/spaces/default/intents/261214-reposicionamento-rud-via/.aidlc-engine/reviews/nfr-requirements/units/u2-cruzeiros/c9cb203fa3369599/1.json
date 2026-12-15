@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "stage": "nfr-requirements",
+  "unit": "u2-cruzeiros",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:63295f9c24e4b2ea7fab146bb17d3059",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:90376dfda2baef89eacc0460d9bbfffd54d0a047e5e81be91b0080be6a1e621c",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/performance-requirements.md > NFR3.1",
+      "finding": "A linha cobre os metadados da página de cruzeiros e permite navegar da home por qualquer acesso. É possível passar na verificação com o item de menu apontando para o destino errado ou com título e descrição da home ausentes, embora NFR3 cubra ambas as páginas alteradas e C1 fixe o destino do item Cruzeiros.",
+      "required_action": "Conferir na prévia o título e a descrição próprios de cada uma das duas páginas e percorrer explicitamente o item Cruzeiros → `index.html#cruzeiros` → `roteiros/cruzeiros.html` → retornos, mantendo os acessos diretos a `#msc` e `#costa`.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/performance-requirements.md > NFR1.1",
+      "finding": "O roteiro indica os testes de teclado, mas deixa os gestos de toque sem instrução explícita. Também permite aprovar a abertura e o fechamento do menu sem conferir se o controle anuncia o estado, previsto no aceite funcional e no componente Navegacao.",
+      "required_action": "Exercitar menu, CTA e galeria por toque na prévia móvel. No menu compacto, conferir o estado anunciado ao abrir e fechar, o fechamento por Escape e o fechamento ao selecionar Cruzeiros.",
+      "status": "New"
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/security-requirements.md > NFR3.2 e NFR3.3",
+      "finding": "A configuração inválida e a falta de mensagem específica têm cenários de teste. Falta distinguir o número oficial válido com mensagem geral ausente, situação em que C6 deixa o atendimento indisponível se o fallback geral for necessário. A interceptação descrita verifica o clique, mas não observa a ausência de navegação na abertura da página nem de nova tentativa após falha externa.",
+      "required_action": "Acrescentar o cenário com número válido e ambas as mensagens ausentes e verificar texto inerte. Observar as tentativas ao carregar e renderizar a página e ao simular uma falha externa. Esperar zero tentativas antes do clique e uma tentativa por clique, sem reenvio automático.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Major",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/performance-requirements.md > NFR3.1",
+      "finding": "A linha cobre os metadados da página de cruzeiros e permite navegar da home por qualquer acesso. É possível passar na verificação com o item de menu apontando para o destino errado ou com título e descrição da home ausentes, embora NFR3 cubra ambas as páginas alteradas e C1 fixe o destino do item Cruzeiros.",
+      "required_action": "Conferir na prévia o título e a descrição próprios de cada uma das duas páginas e percorrer explicitamente o item Cruzeiros → `index.html#cruzeiros` → `roteiros/cruzeiros.html` → retornos, mantendo os acessos diretos a `#msc` e `#costa`.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/performance-requirements.md > NFR1.1",
+      "finding": "O roteiro indica os testes de teclado, mas deixa os gestos de toque sem instrução explícita. Também permite aprovar a abertura e o fechamento do menu sem conferir se o controle anuncia o estado, previsto no aceite funcional e no componente Navegacao.",
+      "required_action": "Exercitar menu, CTA e galeria por toque na prévia móvel. No menu compacto, conferir o estado anunciado ao abrir e fechar, o fechamento por Escape e o fechamento ao selecionar Cruzeiros.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-03",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/security-requirements.md > NFR3.2 e NFR3.3",
+      "finding": "A configuração inválida e a falta de mensagem específica têm cenários de teste. Falta distinguir o número oficial válido com mensagem geral ausente, situação em que C6 deixa o atendimento indisponível se o fallback geral for necessário. A interceptação descrita verifica o clique, mas não observa a ausência de navegação na abertura da página nem de nova tentativa após falha externa.",
+      "required_action": "Acrescentar o cenário com número válido e ambas as mensagens ausentes e verificar texto inerte. Observar as tentativas ao carregar e renderizar a página e ao simular uma falha externa. Esperar zero tentativas antes do clique e uma tentativa por clique, sem reenvio automático.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T16:37:38Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Major | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/performance-requirements.md > NFR3.1 | A linha cobre os metadados da página de cruzeiros e permite navegar da home por qualquer acesso. É possível passar na verificação com o item de menu apontando para o destino errado ou com título e descrição da home ausentes, embora NFR3 cubra ambas as páginas alteradas e C1 fixe o destino do item Cruzeiros. | Conferir na prévia o título e a descrição próprios de cada uma das duas páginas e percorrer explicitamente o item Cruzeiros → `index.html#cruzeiros` → `roteiros/cruzeiros.html` → retornos, mantendo os acessos diretos a `#msc` e `#costa`. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/performance-requirements.md > NFR1.1 | O roteiro indica os testes de teclado, mas deixa os gestos de toque sem instrução explícita. Também permite aprovar a abertura e o fechamento do menu sem conferir se o controle anuncia o estado, previsto no aceite funcional e no componente Navegacao. | Exercitar menu, CTA e galeria por toque na prévia móvel. No menu compacto, conferir o estado anunciado ao abrir e fechar, o fechamento por Escape e o fechamento ao selecionar Cruzeiros. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u2-cruzeiros/nfr-requirements/security-requirements.md > NFR3.2 e NFR3.3 | A configuração inválida e a falta de mensagem específica têm cenários de teste. Falta distinguir o número oficial válido com mensagem geral ausente, situação em que C6 deixa o atendimento indisponível se o fallback geral for necessário. A interceptação descrita verifica o clique, mas não observa a ausência de navegação na abertura da página nem de nova tentativa após falha externa. | Acrescentar o cenário com número válido e ambas as mensagens ausentes e verificar texto inerte. Observar as tentativas ao carregar e renderizar a página e ao simular uma falha externa. Esperar zero tentativas antes do clique e uma tentativa por clique, sem reenvio automático. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| `aidlc engine sensor-traceability` | PASS. Zero lacunas, órfãos ou destinos inválidos no JSON. | NFR1–NFR4 têm mapeamento estrutural para requisitos da U2. O sensor não avalia a suficiência dos cenários de aceite. |\n\n### Summary\n\nA U2 pode ser implementada com o catálogo local, o compositor compartilhado e os estados de contingência descritos. A checagem nominal da U2 complementa a verificação móvel final registrada pela U4, conforme a decisão aprovada que retirou a comparação antes e depois.\n",
+  "recorded_at": "2026-12-15T16:39:02Z"
+}
