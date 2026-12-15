@@ -112,7 +112,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | u1-home-consultoria | team | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | u2-cruzeiros | team | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
-| u3-passagens-experiencia | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u3-passagens-experiencia | team | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | u4-aventuras-catalogo | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Current Status

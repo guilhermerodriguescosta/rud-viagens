@@ -6312,3 +6312,14 @@
 **User Input**: aprovo
 
 ---
+
+## Unit Merged
+**Timestamp**: 2026-12-15T22:14:21Z
+**Event**: UNIT_MERGED
+**Unit**: u3-passagens-experiencia
+**Owner**: team
+**Pinned OID**: f325a262c849ba95f01bb2e985d70bfafa4404fa
+**Merge commit OID**: b6b57a6c8d25fb6283455c88343ab9845c79b265
+**Attempt Generation**: 1
+
+---
