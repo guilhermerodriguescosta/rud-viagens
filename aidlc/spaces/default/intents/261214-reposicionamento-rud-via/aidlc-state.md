@@ -111,7 +111,7 @@
 | unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate | merged |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | u1-home-consultoria | team | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
-| u2-cruzeiros | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u2-cruzeiros | team | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
 | u3-passagens-experiencia | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u4-aventuras-catalogo | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
