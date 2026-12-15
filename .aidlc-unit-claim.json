@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "status": "claimed",
+  "owner": "team",
+  "space": "default",
+  "intent_uuid": "01a271f7-46a4-7921-974f-fd33f2f4ab4f",
+  "intent_id8": "f2f4ab4f",
+  "unit": "u3-passagens-experiencia",
+  "generation": 1,
+  "nonce": "128ea3a1-75fa-4857-8b19-8942093ac87d",
+  "base_oid": "f226b91732167818fdabd2e4a3e238ac581cc343",
+  "integration_ref": "refs/remotes/origin/master",
+  "claim_ref": "refs/heads/claim/f2f4ab4f/u3-passagens-experiencia",
+  "predecessor_oid": null,
+  "gate_rhythm": "per-stage",
+  "audit_shard": "mmbnn6xxh1xg3br-local-128ea3a175fa.md"
+}
