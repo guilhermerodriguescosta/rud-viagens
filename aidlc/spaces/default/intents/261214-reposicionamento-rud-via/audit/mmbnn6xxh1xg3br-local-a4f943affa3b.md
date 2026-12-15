@@ -81,3 +81,56 @@
 **Open Questions**: f68dbb07
 
 ---
+
+## Question Shown
+**Timestamp**: 2026-12-15T17:10:17Z
+**Event**: QUESTION_SHOWN
+**Question Id**: f68dbb07
+**Question Type**: team-handover
+**Question Chat**: 01a27a8d-d959-74e3-adbe-6e6229e7479d
+**Question Shows**: sha256:940125f0a94682f02ff25344706a4dd65eccae382829adbdd7fa44432c0513a4
+**Stage**: functional-design
+
+---
+
+## Session End
+**Timestamp**: 2026-12-15T17:11:55Z
+**Event**: SESSION_ENDED
+**Reason**: inferred - Codex has no SessionEnd event (D-4); reconciled at next SessionStart. Prior session 01a276b5-38b4-7261-b449-8a1d54f7559a last seen 2026-12-14T22:40:11.352Z.
+**Session**: 01a276b5-38b4-7261-b449-8a1d54f7559a
+
+---
+
+## Session Start
+**Timestamp**: 2026-12-15T17:11:55Z
+**Event**: SESSION_STARTED
+**Source**: startup
+**Session**: 01a27aaf-e135-78b0-a1fe-cd343649200b
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-15T17:11:55Z
+**Event**: HUMAN_TURN
+**Session**: 01a27aaf-e135-78b0-a1fe-cd343649200b
+**Origin**: person
+**Source**: typed
+**Open Question**: team-handover
+**Message Id**: 78640adb
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-15T17:12:15Z
+**Event**: GATE_APPROVED
+**Stage**: unit-merge
+**Unit**: u2-cruzeiros
+**Pinned OID**: f22caaa2a4962e1d4497ece311754b14270a9d04
+**Attempt Generation**: 1
+**Gate Scope**: unit-merge
+**Strategy**: merge
+**Target branch**: master
+**Outside the unit record tree**: index.html, roteiros/cruzeiros.css, roteiros/cruzeiros.html, roteiros/cruzeiros.js, script.js, styles.css, tests/u1-home-consultoria/home-menu.spec.mjs, tests/u2-cruzeiros/contato-cruzeiros.spec.mjs, tests/u2-cruzeiros/home-cruzeiros.spec.mjs, tests/u2-cruzeiros/jornada-cruzeiros.spec.mjs, tests/u2-cruzeiros/pagina-cruzeiros.spec.mjs
+**User Input**: Aprovo integrar a U2 Cruzeiros ao master local.
+
+---
