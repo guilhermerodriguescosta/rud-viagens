@@ -51,6 +51,49 @@ footer .footer-credentials{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5re
   background:var(--sand);
   color:var(--navy);
 }
+
+.offer-highlight { padding: clamp(3rem, 7vw, 6rem) 0; }
+.offer-highlight--flights { background: #eaf4ee; }
+.offer-highlight--experience { background: #fff; }
+.offer-highlight__content { max-width: 42rem; }
+.offer-highlight h2 {
+  margin: 0 0 .9rem;
+  color: var(--navy);
+  font: 700 clamp(2rem, 4.5vw, 4rem)/1.08 var(--serif);
+}
+.offer-highlight__content p { margin: 0 0 1.2rem; }
+.offer-highlight__content .button-primary { background: var(--navy); }
+.offer-highlight__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.offer-highlight__content .offer-highlight__status {
+  margin-bottom: .6rem;
+  color: var(--green);
+  font-weight: 800;
+}
+.offer-highlight__photo { margin: 0; }
+.offer-highlight__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.offer-highlight__photo figcaption { margin-top: .4rem; color: var(--muted); font-size: .8rem; }
+span.button:is([data-contato-assunto="passagens"], [data-contato-assunto="roteiro_sao_sebastiao"]) {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  transform: none;
+}
+@media (max-width: 760px) {
+  .offer-highlight__content { max-width: none; }
+  .offer-highlight__layout { grid-template-columns: minmax(0, 1fr); }
+}
 .miles-section--home .miles-section__layout{
   grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
   gap:clamp(2rem,5vw,5rem);

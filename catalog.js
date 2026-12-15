@@ -1,5 +1,5 @@
 const RUD_CATALOG = {destinations:[
-{name:'Litoral Norte — São Sebastião',category:'PRAIAS E NATUREZA',short:'Praias, surf, trilhas e natureza em uma experiência com a Rud Viagens.',href:'roteiros/sao-sebastiao.html',image:'assets/galerias/sao-sebastiao/capa.jpg',alt:'Praia de São Sebastião'},
+{name:'Roteiro sob medida — São Sebastião',category:'PRAIAS E NATUREZA',short:'Praias, surf e trilhas em uma proposta personalizada para o seu perfil e período de viagem.',href:'roteiros/sao-sebastiao.html',image:'assets/galerias/sao-sebastiao/capa.jpg',alt:'Praia de São Sebastião'},
 {name:'Chapada Diamantina',category:'ECOTURISMO E AVENTURA',short:'Trilhas, cachoeiras e paisagens que ficam na memória.',href:'roteiros/chapada-diamantina.html',image:'assets/galerias/chapada-diamantina/capa.jpg',alt:'Gruta de águas azuis na Chapada Diamantina'},
 {name:'Vale do Pati',category:'TREKKING E NATUREZA',short:'Caminhadas, vales e noites em meio à Chapada Diamantina.',href:'roteiros/vale-do-pati.html',image:'assets/galerias/vale-do-pati/capa.jpg',alt:'Paisagem do Vale do Pati, na Chapada Diamantina'},
 {name:'Jalapão',category:'EXPEDIÇÃO PELO CERRADO',short:'Fervedouros, dunas e aventura em um cenário fora do óbvio.',href:'roteiros/jalapao.html',image:'assets/galerias/jalapao/foto-1.jpg',alt:'Paisagem do Jalapão'},

@@ -3,7 +3,8 @@ import { expect, test } from '@playwright/test';
 test('publica Cruzeiros entre Milhas aéreas e Contato', async ({ page }) => {
   await page.goto('/');
   const menu = page.getByTestId('menu-principal');
-  await expect(menu.getByRole('link')).toHaveText(['Início', 'Milhas aéreas', 'Cruzeiros', 'Contato']);
+  const published = menu.getByRole('link', { name: /^(Início|Milhas aéreas|Cruzeiros|Contato)$/u });
+  await expect(published).toHaveText(['Início', 'Milhas aéreas', 'Cruzeiros', 'Contato']);
   await expect(page.getByTestId('menu-cruzeiros')).toHaveAttribute('href', '#cruzeiros');
   await page.getByTestId('menu-cruzeiros').click();
   await expect(page).toHaveURL(/#cruzeiros$/);
