@@ -25,7 +25,7 @@ function whatsapp(scope = document) {
 
   scope.querySelectorAll('[data-contato-assunto]').forEach(action => {
     const { contatoAssunto: assunto, contatoMensagem: mensagem, contatoRotulo: rotuloDaOferta } = action.dataset;
-    const alternaLink = ['cruzeiros', 'passagens', 'roteiro_sao_sebastiao'].includes(assunto);
+    const alternaLink = ['cruzeiros', 'passagens', 'aventuras', 'roteiro_sao_sebastiao', 'geral'].includes(assunto);
     if (!contato && !alternaLink) return;
     let resposta;
     try {
@@ -33,7 +33,9 @@ function whatsapp(scope = document) {
     } catch (error) {
       console.warn('Não foi possível preparar o atendimento pelo WhatsApp.', error);
     }
-    const { href, rotulo } = resposta ?? { href: null, rotulo: 'Atendimento indisponível' };
+    const { href, rotulo } = resposta && resposta.estado !== 'indisponivel'
+      ? resposta
+      : { href: null, rotulo: 'Atendimento indisponível' };
     let link = action;
     if (alternaLink) {
       const tag = href ? 'a' : 'span';
@@ -57,11 +59,125 @@ function whatsapp(scope = document) {
     }
   });
 }
-function card(item){return `<article class="experience-card"><img src="${item.image}" alt="${item.alt}" loading="lazy"><div class="experience-card__body"><p class="tag">${item.category}</p><h3>${item.name}</h3><p>${item.short}</p><a href="${item.href}">Conhecer experiência <span>→</span></a></div></article>`;}
-const featured=document.querySelector('[data-featured-experiences]');if(featured)featured.innerHTML=RUD_CATALOG.destinations.slice(0,6).map(card).join('');
-const allDestinations=document.querySelector('[data-all-destinations]');if(allDestinations)allDestinations.innerHTML=RUD_CATALOG.destinations.map(card).join('');
+const featuredDestinations = document.querySelector('[data-featured-experiences]');
+const allDestinations = document.querySelector('[data-all-destinations]');
+const featuredKeys = ['chapada-diamantina', 'lencois-maranhenses', 'jalapao'];
+const coverDimensions = {
+  'chapada-diamantina/capa.jpg': [1200, 1600],
+  'vale-do-pati/capa.jpg': [1200, 1600],
+  'lencois-maranhenses/capa.jpg': [1200, 1600],
+  'jalapao/foto-1.jpg': [1200, 1600],
+  'costa-diadema/capa.png': [1280, 848],
+  'chapada-das-mesas/foto-1.jpg': [1280, 1912],
+  'bonito/capa.jpg': [1600, 1067],
+  'foz-do-iguacu/capa.jpg': [1600, 1067],
+  'morro-de-sao-paulo/capa.jpg': [1200, 900],
+  'sao-sebastiao/capa.jpg': [2200, 1236]
+};
+
+function hasText(value) {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function readDestinations() {
+  const destinations = new Map();
+  let entries;
+  try {
+    entries = typeof RUD_CATALOG === 'undefined' ? undefined : RUD_CATALOG?.destinations;
+  } catch (error) {
+    console.warn('Não foi possível ler o catálogo de destinos.', error);
+    return destinations;
+  }
+
+  if (!Array.isArray(entries)) {
+    console.warn('A lista do catálogo de destinos está indisponível.');
+    return destinations;
+  }
+
+  for (const [index, item] of entries.entries()) {
+    const route = typeof item?.href === 'string'
+      ? /^roteiros\/([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/u.exec(item.href.trim())
+      : null;
+    if (!route || ![item.name, item.category, item.short].every(hasText)) {
+      console.warn('Entrada inválida no catálogo de destinos.', index + 1);
+      continue;
+    }
+
+    const key = route[1];
+    if (destinations.has(key)) {
+      console.warn('Entrada duplicada no catálogo de destinos.', key);
+      continue;
+    }
+    destinations.set(key, item);
+  }
+  return destinations;
+}
+
+function destinationCard(item, key) {
+  const article = document.createElement('article');
+  article.className = 'experience-card';
+  const path = typeof item.image === 'string'
+    ? /^assets\/galerias\/([a-z0-9-]+\/[a-z0-9-]+\.(?:jpg|jpeg|png|webp))$/u.exec(item.image)
+    : null;
+  if (path) {
+    const image = document.createElement('img');
+    image.src = item.image;
+    image.alt = hasText(item.alt) ? item.alt.trim() : item.name.trim();
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    const dimensions = coverDimensions[path[1]];
+    if (dimensions) [image.width, image.height] = dimensions;
+    article.append(image);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'experience-card__body';
+  const category = document.createElement('p');
+  category.className = 'tag';
+  category.textContent = item.category.trim();
+  const title = document.createElement('h3');
+  title.textContent = item.name.trim();
+  const description = document.createElement('p');
+  description.textContent = item.short.trim();
+  const link = document.createElement('a');
+  link.href = item.href.trim();
+  link.dataset.testid = `destino-${key}`;
+  link.textContent = 'Conhecer experiência →';
+  body.append(category, title, description, link);
+  article.append(body);
+  return article;
+}
+
+if (featuredDestinations || allDestinations) {
+  const destinations = readDestinations();
+  if (featuredDestinations) {
+    for (const key of featuredKeys) {
+      const item = destinations.get(key);
+      if (item) featuredDestinations.append(destinationCard(item, key));
+    }
+  }
+
+  if (allDestinations) {
+    for (const [key, item] of destinations) {
+      allDestinations.append(destinationCard(item, key));
+    }
+    document.querySelector('[data-catalog-empty]').hidden = destinations.size > 0;
+    document.querySelector('[data-catalog-contact]').hidden = destinations.size === 0;
+  }
+}
 const isRoutePage=location.pathname.includes('/roteiros/');
 if(isRoutePage && !document.body.hasAttribute('data-cruise-page')){const destinationPages=['sao-sebastiao','chapada-diamantina','vale-do-pati','jalapao','lencois-maranhenses','cruzeiros','chapada-das-mesas','bonito','foz-do-iguacu','morro-de-sao-paulo'];const slug=location.pathname.split('/').pop().replace(/\.html$/,'');const isDestination=destinationPages.includes(slug);const backHref=isDestination?'../destinos.html':slug==='consultoria-milhas'?'../index.html#milhas':'../index.html#experiencias';const backLabel=isDestination?'Todos os destinos':slug==='consultoria-milhas'?'Milhas':'Experiências';const header=document.querySelector('header');if(header&&!document.body.classList.contains('consultoria-page')){header.className='route-header';header.innerHTML=`<a class="brand" href="../index.html" aria-label="Voltar para a página inicial da Rud Viagens"><img src="../assets/logo-rud-instagram.jpg" alt="Rud Viagens"><span>RUD <b>VIAGENS</b></span></a><div class="route-actions"><a class="route-back" href="${backHref}">← ${backLabel}</a><a class="route-plan" data-whatsapp data-message="Olá! Quero planejar uma viagem com a Rud Viagens.">Planejar viagem</a></div>`;}const routeStyle=document.createElement('style');routeStyle.textContent=`.route-header{min-height:74px;box-shadow:0 2px 15px #092a4012;background:#fffffff2!important}.route-actions{display:flex;align-items:center;gap:1.2rem}.route-back{font-size:.85rem;font-weight:800;color:#075caa}.route-plan{border-radius:999px;background:#f36c21;padding:.68rem 1rem;color:#fff;font-size:.8rem;font-weight:800}@media(max-width:760px){.route-header{min-height:64px;padding:.55rem 1rem}.route-header .brand img{width:38px;height:38px}.route-header .brand span{font-size:.75rem}.route-actions{gap:.65rem}.route-back{font-size:.75rem}.route-plan{padding:.55rem .7rem;font-size:.72rem}}`;document.head.append(routeStyle);}
+const adventureOffer = document.querySelector('main [data-contato-assunto="aventuras"]');
+const routePlan = document.querySelector('.route-plan[data-whatsapp]');
+if (adventureOffer && routePlan) {
+  routePlan.removeAttribute('data-whatsapp');
+  routePlan.removeAttribute('data-message');
+  routePlan.dataset.contatoAssunto = 'aventuras';
+  routePlan.dataset.contatoMensagem = adventureOffer.dataset.contatoMensagem;
+  routePlan.dataset.contatoRotulo = 'Planejar viagem';
+  routePlan.dataset.testid = 'contato-aventura-cabecalho';
+}
+
 const menuButton = document.querySelector('.menu-button');
 const menu = document.querySelector('#menu');
 if (menuButton && menu) {

@@ -79,7 +79,7 @@ test('recursos locais da jornada carregam depois de percorrer as seções', asyn
   await photo.scrollIntoViewIfNeeded();
   await expect.poll(() => photo.evaluate(image => image.naturalWidth)).toBe(960);
   await expect(photo).toHaveAttribute('src', imagePath.slice(1));
-  await page.locator('#experiencias').getByRole('link', { name: /Conhecer todos os destinos/u }).click();
+  await page.locator('#experiencias').getByRole('link', { name: /Conhecer mais destinos/u }).click();
   const card = page.getByRole('article').filter({ hasText: 'Roteiro sob medida — São Sebastião' });
   await card.getByRole('link').click();
   const lastPhoto = page.locator('[data-gallery] img').last();

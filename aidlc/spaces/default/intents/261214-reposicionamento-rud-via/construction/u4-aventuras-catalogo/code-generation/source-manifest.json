@@ -1,0 +1,61 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-aventuras-catalogo",
+  "version": 1,
+  "writes": [
+    {
+      "path": "destinos.html"
+    },
+    {
+      "path": "index.html"
+    },
+    {
+      "path": "roteiros/bonito.html"
+    },
+    {
+      "path": "roteiros/chapada-das-mesas.html"
+    },
+    {
+      "path": "roteiros/chapada-diamantina.html"
+    },
+    {
+      "path": "roteiros/foz-do-iguacu.html"
+    },
+    {
+      "path": "roteiros/jalapao.html"
+    },
+    {
+      "path": "roteiros/lencois-maranhenses.html"
+    },
+    {
+      "path": "roteiros/morro-de-sao-paulo.html"
+    },
+    {
+      "path": "roteiros/vale-do-pati.html"
+    },
+    {
+      "path": "script.js"
+    },
+    {
+      "path": "styles.css"
+    },
+    {
+      "path": "tests/u3-passagens-experiencia/qualidade.spec.mjs"
+    },
+    {
+      "path": "tests/u4-aventuras-catalogo/atendimento.spec.mjs"
+    },
+    {
+      "path": "tests/u4-aventuras-catalogo/catalogo.spec.mjs"
+    },
+    {
+      "path": "tests/u4-aventuras-catalogo/home.spec.mjs"
+    },
+    {
+      "path": "tests/u4-aventuras-catalogo/qualidade.spec.mjs"
+    },
+    {
+      "path": "tests/u4-aventuras-catalogo/rede.spec.mjs"
+    }
+  ]
+}

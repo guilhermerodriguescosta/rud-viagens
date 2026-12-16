@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Conheça todos os destinos da Rud Viagens: praias, chapadas, natureza, cruzeiros e viagens personalizadas.">
   <title>Todos os destinos | Rud Viagens</title>
-  <link rel="stylesheet" href="styles.css?v=20261022-cadastur1">
+  <link rel="stylesheet" href="styles.css?v=u4-aventuras">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -23,12 +23,18 @@
     </section>
     <section class="experiences" aria-label="Catálogo de destinos">
       <div class="experience-grid container" data-all-destinations></div>
+      <div class="container" data-catalog-empty data-testid="catalogo-indisponivel" hidden>
+        <h2>Catálogo temporariamente indisponível</h2>
+        <p>Entre em contato para conhecer as opções de viagem.</p>
+        <span class="button button-primary" data-contato-assunto="geral" data-testid="catalogo-contato-geral">Atendimento indisponível</span>
+      </div>
+      <p class="container destination-credits"><a href="roteiros/creditos-fotos.html">Créditos das imagens de aventura</a></p>
     </section>
-    <section class="contact">
+    <section class="contact" data-catalog-contact>
       <div class="container">
         <p class="eyebrow">FALE COM A RUD VIAGENS</p>
         <h2>Já escolheu seu próximo destino?</h2>
-        <a class="button button-light" data-whatsapp data-message="Olá! Quero planejar uma viagem com a Rud Viagens.">Planejar minha viagem →</a>
+        <span class="button button-light" data-contato-assunto="aventuras" data-contato-mensagem="Olá! Quero planejar uma viagem a partir do catálogo de destinos da Rud Viagens." data-contato-rotulo="Planejar minha viagem" data-testid="catalogo-contato">Atendimento indisponível</span>
       </div>
     </section>
   </main>
@@ -40,6 +46,7 @@
     <small>© <span id="year"></span> Rud Viagens. Todos os direitos reservados.</small>
   </footer>
   <script src="catalog.js?v=u3-passagens-experiencia"></script>
-  <script src="script.js?v=20261028-morro1"></script>
+  <script src="contato-whatsapp.js?v=u1-home"></script>
+  <script src="script.js?v=u4-aventuras"></script>
 </body>
 </html>
