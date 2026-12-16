@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "stage": "nfr-requirements",
+  "unit": "u4-aventuras-catalogo",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:6f1b0e7d6f14a9e20542f148f3a9c41b",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:a5e85fe6b835432ff978f635349323993904ee53dd03cfe1fa13257c5238da44",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/nfr-requirements/performance-requirements.md > NFR2.1 e NFR2.2",
+      "finding": "A verificação de mídia cobre acervo, texto alternativo, créditos e carregamento, mas omite a largura e a altura das imagens quando aplicáveis, previstas no contrato C3.",
+      "required_action": "Incluir a verificação das dimensões dos ativos quando conhecidas, junto à conferência de mídia.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/nfr-requirements/performance-requirements.md > NFR4.1",
+      "finding": "A captura de rede sozinha não identifica quais imagens aparecem de fato na primeira tela. O navegador pode solicitar imagens fora da área visível antes da rolagem.",
+      "required_action": "Na captura inicial, cruzar as requisições com as imagens renderizadas dentro da área visível. Após rolar, registrar separadamente o comportamento dos ativos abaixo da primeira tela.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/nfr-requirements/performance-requirements.md > NFR2.1 e NFR2.2",
+      "finding": "A verificação de mídia cobre acervo, texto alternativo, créditos e carregamento, mas omite a largura e a altura das imagens quando aplicáveis, previstas no contrato C3.",
+      "required_action": "Incluir a verificação das dimensões dos ativos quando conhecidas, junto à conferência de mídia.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/nfr-requirements/performance-requirements.md > NFR4.1",
+      "finding": "A captura de rede sozinha não identifica quais imagens aparecem de fato na primeira tela. O navegador pode solicitar imagens fora da área visível antes da rolagem.",
+      "required_action": "Na captura inicial, cruzar as requisições com as imagens renderizadas dentro da área visível. Após rolar, registrar separadamente o comportamento dos ativos abaixo da primeira tela.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T22:22:53Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/nfr-requirements/performance-requirements.md > NFR2.1 e NFR2.2 | A verificação de mídia cobre acervo, texto alternativo, créditos e carregamento, mas omite a largura e a altura das imagens quando aplicáveis, previstas no contrato C3. | Incluir a verificação das dimensões dos ativos quando conhecidas, junto à conferência de mídia. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/nfr-requirements/performance-requirements.md > NFR4.1 | A captura de rede sozinha não identifica quais imagens aparecem de fato na primeira tela. O navegador pode solicitar imagens fora da área visível antes da rolagem. | Na captura inicial, cruzar as requisições com as imagens renderizadas dentro da área visível. Após rolar, registrar separadamente o comportamento dos ativos abaixo da primeira tela. |\n\n### Validation Tool Results\n\n| Ferramenta | Resultado | Interpretação |\n|---|---|---|\n| traceability | PASS | Os quatro requisitos de origem têm destinos válidos e não há lacunas ou órfãos. |\n| required-sections e upstream-coverage | PASS | Os três artefatos Markdown passaram nas verificações aplicáveis. |\n| linter e type-check | N/A | Os filtros desses sensores excluem os arquivos Markdown da etapa. |\n| Conferência de links locais | PASS | As 13 referências resolvem para arquivos existentes. |\n\n### Summary\n\nOs requisitos sustentam o desenho técnico da U4. O perfil de verificação móvel respeita a decisão de medir a versão final em prévia, e os cenários de atendimento preservam a decisão do visitante sobre enviar a mensagem.\n",
+  "recorded_at": "2026-12-15T22:24:01Z"
+}

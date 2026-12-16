@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "stage": "functional-design",
+  "unit": "u4-aventuras-catalogo",
+  "workflow": null,
+  "attempt": "c9cb203fa3369599",
+  "iteration": 1,
+  "reviewer": "aidlc-architecture-reviewer-agent",
+  "verdict": "READY",
+  "request_id": "review:9cc6eed71a566948c891c59ddacf9690",
+  "request_challenge": null,
+  "artifact_fingerprint": "sha256:46dc0140c4b1394323c091271d0b23f8d8fb3ae1f93b499b7eb572b50ea83c96",
+  "source_fingerprint": null,
+  "unit_source_fingerprint": null,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/functional-design/functional-spec.md > Verificação integrada",
+      "finding": "A checagem dos sete itens e dos links do catálogo não explicita o percurso do destaque de Cruzeiros até a página de cruzeiros, as âncoras das companhias e os botões de atendimento gerados na página. O mapa destina o item do menu à seção da home e o teste geral de mensagens pode passar sem percorrer os controles de cada companhia.",
+      "required_action": "Incluir na verificação integrada o percurso da home até a página de cruzeiros, seus retornos, as âncoras publicadas das companhias e a mensagem específica dos botões gerados.",
+      "status": "New"
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/functional-design/functional-spec.md > Resolver a lista de roteiros",
+      "finding": "Uma entrada com capa ausente ainda passa pela regra dos quatro campos obrigatórios do catálogo. Para os três destaques da home, o aceite exige imagem do acervo junto de nome, descrição e link. A descrição da verificação não distingue uma capa ausente nos dados da falha de carregamento de uma capa configurada.",
+      "required_action": "Conferir em prévia que cada um dos três destaques nominais possui capa do acervo e texto alternativo informativo. Manter nome, descrição e link se a capa falhar no navegador.",
+      "status": "New"
+    }
+  ],
+  "derived_findings": [
+    {
+      "id": "R-01",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/functional-design/functional-spec.md > Verificação integrada",
+      "finding": "A checagem dos sete itens e dos links do catálogo não explicita o percurso do destaque de Cruzeiros até a página de cruzeiros, as âncoras das companhias e os botões de atendimento gerados na página. O mapa destina o item do menu à seção da home e o teste geral de mensagens pode passar sem percorrer os controles de cada companhia.",
+      "required_action": "Incluir na verificação integrada o percurso da home até a página de cruzeiros, seus retornos, as âncoras publicadas das companhias e a mensagem específica dos botões gerados.",
+      "status": "New",
+      "introduced_in_review": true
+    },
+    {
+      "id": "R-02",
+      "severity": "Minor",
+      "location": "aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/functional-design/functional-spec.md > Resolver a lista de roteiros",
+      "finding": "Uma entrada com capa ausente ainda passa pela regra dos quatro campos obrigatórios do catálogo. Para os três destaques da home, o aceite exige imagem do acervo junto de nome, descrição e link. A descrição da verificação não distingue uma capa ausente nos dados da falha de carregamento de uma capa configurada.",
+      "required_action": "Conferir em prévia que cada um dos três destaques nominais possui capa do acervo e texto alternativo informativo. Manter nome, descrição e link se a capa falhar no navegador.",
+      "status": "New",
+      "introduced_in_review": true
+    }
+  ],
+  "body": "## Review\n\n**Verdict:** READY\n**Reviewer:** aidlc-architecture-reviewer-agent\n**Date:** 2026-12-15T22:19:44Z\n**Iteration:** 1\n**Verdict Dictated:** no\n\n### Findings\n\n**Prior findings**\n\n| ID | Now | Severity | Note |\n|---|---|---|---|\n\n**New findings**\n\n| Severity | Location | Finding | Required action |\n|---|---|---|---|\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/functional-design/functional-spec.md > Verificação integrada | A checagem dos sete itens e dos links do catálogo não explicita o percurso do destaque de Cruzeiros até a página de cruzeiros, as âncoras das companhias e os botões de atendimento gerados na página. O mapa destina o item do menu à seção da home e o teste geral de mensagens pode passar sem percorrer os controles de cada companhia. | Incluir na verificação integrada o percurso da home até a página de cruzeiros, seus retornos, as âncoras publicadas das companhias e a mensagem específica dos botões gerados. |\n| Minor | aidlc/spaces/default/intents/261214-reposicionamento-rud-via/construction/u4-aventuras-catalogo/functional-design/functional-spec.md > Resolver a lista de roteiros | Uma entrada com capa ausente ainda passa pela regra dos quatro campos obrigatórios do catálogo. Para os três destaques da home, o aceite exige imagem do acervo junto de nome, descrição e link. A descrição da verificação não distingue uma capa ausente nos dados da falha de carregamento de uma capa configurada. | Conferir em prévia que cada um dos três destaques nominais possui capa do acervo e texto alternativo informativo. Manter nome, descrição e link se a capa falhar no navegador. |\n\n### Validation Tool Results\n\n| Tool | Result | Interpretation |\n|---|---|---|\n| Rastreabilidade do desenho funcional | PASS | Os 12 critérios mapeados estão cobertos ou atribuídos à unidade responsável. Nenhum destino inválido foi encontrado. |\n| Resolução de referências Markdown | PASS | As nove referências de arquivo dos dois documentos de desenho apontam para arquivos existentes. |\n\n### Summary\n\nA seleção por chave, os estados do catálogo e o atendimento definem o comportamento da U4. Os pontos de revisão refinam a verificação dos fluxos de Cruzeiros e das capas dos destaques.\n",
+  "recorded_at": "2026-12-15T22:20:48Z"
+}
