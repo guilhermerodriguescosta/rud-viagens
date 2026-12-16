@@ -213,3 +213,18 @@ span.button:is([data-contato-assunto="passagens"], [data-contato-assunto="roteir
 @media(max-width:440px){
   .miles-section__offers{grid-template-columns:minmax(0,1fr)}
 }
+
+.experience-card {
+  display: grid;
+  align-items: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.experience-card__body {
+  position: relative;
+}
+
+.destination-credits {
+  margin-top: 1rem;
+}
