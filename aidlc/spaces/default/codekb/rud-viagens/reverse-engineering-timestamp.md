@@ -2,27 +2,28 @@
 
 ## Run Record
 
-- Date: 2026-12-14T00:34:08Z
-- Commit: 1eb2464ff47741c3a274490feb33a7cc72b71467
+- Date: 2026-12-16T21:38:31Z
+- Commit: e1cfaa11788831b144f8c12e63ef0bd4389d1bed
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
-kind: full
-intent: reposicionamento-rud-via
-fingerprint: e90144d01e5bfe6fc1f345ea6a5878822a025138
+kind: partial
+intent: propostas-secao-milhas
+fingerprint: 6574d84865ab95ea1ec1a71723040cfd1ed2258c
 analyzed:
   paths:
-    - ./
+    - index.html
+    - styles.css
+    - script.js
+    - package.json
   components:
-    - Home e catálogo
-    - Páginas de roteiro
-    - Catálogo de dados
+    - Seção de milhas da home
     - Script compartilhado
-    - Cruzeiros
-    - Estilos e acervo
+    - Ferramentas de teste
 shallow:
   paths:
+    - ./
     - assets/
 ```

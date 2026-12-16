@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare cinco propostas da seção de milhas aéreas da Rud Viagens.">
+  <meta name="robots" content="noindex">
+  <title>Propostas da seção de milhas | Rud Viagens</title>
+  <link rel="stylesheet" href="proposta.css">
+  <script src="proposta.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" data-testid="propostas-voltar" aria-label="Rud Viagens, voltar à home">RUD <strong>VIAGENS</strong></a>
+      <span>Prévia para avaliação</span>
+    </div>
+  </header>
+  <main class="shell comparison">
+    <header class="intro">
+      <h1>Propostas para a seção de milhas</h1>
+      <p>Compare as cinco versões. As chamadas para ação são demonstrativas.</p>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Propostas da seção de milhas" data-testid="propostas-abas" hidden>
+      <button type="button" role="tab" id="tab-editorial" aria-controls="editorial" aria-selected="true" data-testid="propostas-aba-editorial">Editorial</button>
+      <button type="button" role="tab" id="tab-percurso" aria-controls="percurso" aria-selected="false" tabindex="-1" data-testid="propostas-aba-percurso">Passo a passo</button>
+      <button type="button" role="tab" id="tab-escolha" aria-controls="escolha" aria-selected="false" tabindex="-1" data-testid="propostas-aba-escolha">Dois caminhos</button>
+      <button type="button" role="tab" id="tab-embarque" aria-controls="embarque" aria-selected="false" tabindex="-1" data-testid="propostas-aba-embarque">Embarque</button>
+      <button type="button" role="tab" id="tab-conversa" aria-controls="conversa" aria-selected="false" tabindex="-1" data-testid="propostas-aba-conversa">Conversa direta</button>
+    </div>
+
+    <section class="proposal editorial" id="editorial" aria-labelledby="tab-editorial">
+      <div class="editorial-story">
+        <p class="category">Milhas aéreas</p>
+        <h2>Use suas milhas para viajar mais.</h2>
+        <p class="lead">Transforme os gastos do dia a dia em pontos e aprenda a usá-los para planejar sua próxima viagem.</p>
+      </div>
+      <div class="editorial-offers">
+        <article>
+          <h3>Consultoria individual</h3>
+          <p>Uma estratégia para o seu perfil, com acompanhamento até a primeira emissão.</p>
+          <button class="cta" type="button" data-demo data-testid="editorial-consultoria">Conhecer a consultoria</button>
+        </article>
+        <article>
+          <p class="offer-status">Em breve</p>
+          <h3>Rota das Milhas</h3>
+          <p>Treinamento prático para acumular e usar pontos com mais autonomia.</p>
+          <button class="cta cta-text" type="button" data-demo data-testid="editorial-treinamento">Tenho interesse <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+      <p class="feedback" role="status"></p>
+    </section>
+
+    <section class="proposal percurso" id="percurso" aria-labelledby="tab-percurso">
+      <header>
+        <p class="category">Milhas na prática</p>
+        <h2>Dos seus gastos à primeira emissão.</h2>
+        <p class="lead">Entenda o caminho que seus pontos podem percorrer até a próxima passagem.</p>
+      </header>
+      <ol class="journey">
+        <li><h3>Acumule</h3><p>Identifique como gerar pontos nas compras que você já faz.</p></li>
+        <li><h3>Transfira</h3><p>Compare quando vale levar os pontos para um programa de milhas.</p></li>
+        <li><h3>Emita</h3><p>Avalie as opções e use o saldo na viagem que você está planejando.</p></li>
+      </ol>
+      <div class="journey-actions">
+        <button class="cta" type="button" data-demo data-testid="percurso-consultoria">Quero orientação individual</button>
+        <button class="cta cta-text" type="button" data-demo data-testid="percurso-treinamento">Rota das Milhas · em breve</button>
+      </div>
+      <p class="feedback" role="status"></p>
+    </section>
+
+    <section class="proposal escolha" id="escolha" aria-labelledby="tab-escolha">
+      <header>
+        <p class="category">Milhas aéreas</p>
+        <h2>Como você prefere aprender?</h2>
+      </header>
+      <div class="paths">
+        <article>
+          <p class="category">Com acompanhamento</p>
+          <h3>Consultoria individual</h3>
+          <p>Monte uma estratégia de acúmulo e emissão com orientação para o seu perfil.</p>
+          <button class="cta" type="button" data-demo data-testid="escolha-consultoria">Explorar a consultoria</button>
+        </article>
+        <article>
+          <p class="category">No seu ritmo</p>
+          <h3>Rota das Milhas</h3>
+          <p>Aprenda a tomar suas próprias decisões de acúmulo e emissão em um treinamento prático. Disponível em breve.</p>
+          <button class="cta cta-outline" type="button" data-demo data-testid="escolha-treinamento">Tenho interesse no treinamento</button>
+        </article>
+      </div>
+      <p class="feedback" role="status"></p>
+    </section>
+
+    <section class="proposal embarque" id="embarque" aria-labelledby="tab-embarque">
+      <div class="boarding-copy">
+        <p class="category">Planejamento com milhas</p>
+        <h2>Sua próxima passagem pode começar nos pontos que você já tem.</h2>
+        <p class="lead">Veja como usar seu saldo, escolher o momento de transferir e avaliar uma emissão para o destino que tem em mente.</p>
+        <button class="cta" type="button" data-demo data-testid="embarque-consultoria">Planejar com a consultoria</button>
+      </div>
+      <aside class="boarding-pass" aria-label="Rota das Milhas">
+        <p class="category">Treinamento · Em breve</p>
+        <h3>Rota das Milhas</h3>
+        <div class="flight-line" aria-hidden="true"><span>✈</span></div>
+        <p>Um curso prático para sair do acúmulo e chegar à emissão com autonomia.</p>
+        <button class="cta cta-text" type="button" data-demo data-testid="embarque-treinamento">Tenho interesse</button>
+      </aside>
+      <p class="feedback" role="status"></p>
+    </section>
+
+    <section class="proposal conversa" id="conversa" aria-labelledby="tab-conversa">
+      <header>
+        <p class="category">Consultoria de milhas</p>
+        <h2>Tem pontos e não sabe por onde começar?</h2>
+        <p class="lead">A gente olha para os seus hábitos, seu saldo e seus planos de viagem para definir o próximo passo com você.</p>
+        <button class="cta" type="button" data-demo data-testid="conversa-consultoria">Quero ajuda com meus pontos</button>
+      </header>
+      <div class="conversation-footer">
+        <p><strong>Prefere aprender por conta própria?</strong> O treinamento Rota das Milhas chega em breve.</p>
+        <button class="cta cta-outline" type="button" data-demo data-testid="conversa-treinamento">Tenho interesse</button>
+      </div>
+      <p class="feedback" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

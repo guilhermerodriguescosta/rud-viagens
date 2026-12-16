@@ -27,7 +27,7 @@ Alternativa textual. Home e catálogo consultam os dados locais. Roteiros e cruz
 
 ### Data Flow
 
-Em home e catálogo, `catalog.js` define `RUD_CATALOG` antes de `script.js`, que preenche as grades. Em cruzeiros, os scripts de catálogo e fotos precedem `cruzeiros.js`, que insere as companhias antes de o script compartilhado configurar os CTAs.
+Em home e catálogo, `catalog.js` define `RUD_CATALOG` antes de `script.js`, que preenche as grades. A home carrega também `contato-whatsapp.js` antes do script compartilhado, que usa o compositor `RUD_CONTATO` nas chamadas por assunto. Em cruzeiros, os scripts de catálogo e fotos precedem `cruzeiros.js`, que insere as companhias antes de o script compartilhado configurar os CTAs.
 
 ### Key Design Decisions
 
@@ -35,7 +35,7 @@ O catálogo centraliza textos resumidos, rotas e imagens dos cartões. Páginas 
 
 ### Improvement Opportunities
 
-Ao redesenhar o menu, levar em conta os cabeçalhos estáticos e a substituição de cabeçalho em `script.js`. A ordem de carregamento e as âncoras públicas devem ser verificadas quando as seções mudarem.
+Ao redesenhar o menu, levar em conta os cabeçalhos estáticos e a substituição de cabeçalho em `script.js`. A ordem de carregamento e as âncoras públicas devem ser verificadas quando as seções mudarem. A seção inicial da home tem conteúdo estático, uma figura e um link de consultoria. O script compartilhado resolve a chamada do treinamento e também pode alterar outras partes da página. Uma página de comparação pode usar comportamento próprio para as abas e separar as variantes dos efeitos globais do site.
 
 ## Interaction Diagrams
 
