@@ -1,0 +1,62 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-aventuras-catalogo",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "performance-design.md — NFR1.1"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "performance-design.md — NFR1.2"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "performance-design.md — NFR2.1"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "performance-design.md — NFR2.2"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "performance-design.md — NFR3.1"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "performance-design.md — NFR4.1"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "security-design.md — NFR3.2"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "security-design.md — NFR3.3"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "security-design.md — NFR3.4"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-aventuras-catalogo",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "Prévia Playwright em 360, 768 e 1280 px"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "Interações por teclado e toque na prévia Playwright"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "Mídia versionada e conferência de créditos na prévia"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "Hospedagem estática da mídia e teste de falha controlada"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "GitHub Pages com caminhos públicos preservados e teste de rotas na prévia"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "Captura de rede no Chromium local em 360 × 800 CSS px"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "Playwright com dados de teste interceptados localmente"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "Compositor C6 no navegador e interceptação da navegação externa nos testes"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "Playwright com dados vazios e simulação de falha do compositor"
+    }
+  ]
+}
