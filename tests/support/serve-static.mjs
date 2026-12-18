@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = await realpath(fileURLToPath(new URL('../..', import.meta.url)));
 const publicFiles = new Set([
-  '/index.html', '/destinos.html', '/styles.css', '/catalog.js',
+  '/index.html', '/destinos.html', '/styles.css', '/milhas.css', '/catalog.js',
   '/script.js', '/contato-whatsapp.js',
   '/proposta/proposta.html', '/proposta/proposta.css', '/proposta/proposta.js'
 ]);

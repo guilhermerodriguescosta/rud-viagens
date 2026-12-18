@@ -1,87 +1,66 @@
-import { expect, test } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 const route = '/proposta/proposta.html';
-const options = ['Editorial', 'Passo a passo', 'Dois caminhos', 'Embarque', 'Conversa direta'];
+const variants = ['atual', 'inspire', 'essencial', 'parada', 'decolagem', 'destino', 'saldo', 'voar'];
 
-test('a rota abre no Editorial e contém cinco versões sem fotos', async ({ page }) => {
-  const response = await page.goto(route);
-  expect(response.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Propostas para a seção de milhas');
-  await expect(page.getByRole('tab')).toHaveText(options);
-  await expect(page.getByRole('tab', { name: 'Editorial' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('tabpanel')).toHaveCount(1);
-  await expect(page.locator('main img')).toHaveCount(0);
-  await expect(page.locator('script[src]')).toHaveAttribute('src', 'proposta.js');
+test('a prévia inclui a home inteira e a versão atual', async ({ page }) => {
+  await page.goto('/');
+  const original = await page.locator('#inicio h1').innerText();
+  const sections = await page.locator('main > section').evaluateAll(items => items.map(item => item.id));
+  await page.goto(route);
+  await expect(page.getByRole('tab')).toHaveCount(8);
+  await page.locator('#tab-inspire').click();
+  await expect(page.locator('#inicio h1:visible')).toHaveText(original);
+  await expect(page.locator('.site-header')).toBeVisible();
+  await expect(page.locator('footer')).toBeVisible();
+  expect(await page.locator('main > section').evaluateAll(items => items.map(item => item.id))).toEqual(sections);
 });
 
-test('cada aba apresenta uma composição e um título distintos', async ({ page }) => {
+test('sete mensagens distintas com consultoria e treinamento funcionais', async ({ page }) => {
   await page.goto(route);
   const titles = new Set();
-  for (const name of options) {
-    const tab = page.getByRole('tab', { name });
+  for (const variant of variants.slice(1)) {
+    await page.locator('#tab-' + variant).click();
+    await expect(page.locator('[role=tab][aria-selected=true]')).toHaveCount(1);
+    titles.add(await page.locator('#inicio h1:visible').innerText());
+    await expect(page.locator('#inicio a[href*="consultoria-milhas.html"]:visible')).toHaveCount(1);
+    await expect(page.locator('#inicio a[data-contato-assunto="treinamento"]:visible')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+  }
+  expect(titles.size).toBe(7);
+  await expect(page.locator('#saldo h1 strong, #voar h1 strong')).toHaveText(['Milhas', 'Milhas']);
+});
+
+test('setas, Home e End alternam as abas pelo teclado', async ({ page }) => {
+  await page.goto(route);
+  await page.locator('#tab-atual').focus();
+  for (const [key, id] of [['End', 'voar'], ['ArrowRight', 'atual'], ['ArrowRight', 'inspire'], ['Home', 'atual']]) {
+    await page.keyboard.press(key);
+    await expect(page.locator('#tab-' + id)).toBeFocused();
+    await expect(page.locator('#tab-' + id)).toHaveAttribute('aria-selected', 'true');
+  }
+});
+
+test('a barra permanece acessível e a troca preserva a rolagem', async ({ page }) => {
+  await page.goto(route);
+  await page.evaluate(() => window.scrollTo({ top: 350, behavior: 'instant' }));
+  for (const variant of variants) {
+    const tab = page.locator('#tab-' + variant);
+    await expect(tab).toBeInViewport();
     await tab.click();
-    await expect(tab).toHaveAttribute('aria-selected', 'true');
-    const panel = page.getByRole('tabpanel', { name });
-    await expect(panel).toBeVisible();
-    await expect(page.getByRole('tabpanel')).toHaveCount(1);
-    titles.add(await panel.getByRole('heading', { level: 2 }).innerText());
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(350);
   }
-  expect(titles.size).toBe(options.length);
 });
 
-test('setas, Home, End e Tab percorrem as opções e seu conteúdo', async ({ page }) => {
-  await page.goto(route);
-  const editorial = page.getByRole('tab', { name: 'Editorial' });
-  const conversa = page.getByRole('tab', { name: 'Conversa direta' });
-  await editorial.focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(conversa).toBeFocused();
-  await expect(conversa).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('Home');
-  await expect(editorial).toBeFocused();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab', { name: 'Passo a passo' })).toBeFocused();
-  await page.keyboard.press('End');
-  await expect(conversa).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('tabpanel', { name: 'Conversa direta' })).toBeFocused();
-});
-
-test('as chamadas demonstram a ação sem iniciar navegação ou abrir atendimento', async ({ page, context }) => {
-  await page.goto(route);
-  for (const name of options) {
-    await page.getByRole('tab', { name }).click();
-    const panel = page.getByRole('tabpanel', { name });
-    const buttons = panel.getByRole('button');
-    await expect(buttons).toHaveCount(2);
-    for (const button of await buttons.all()) {
-      await button.click();
-      await expect(panel.getByRole('status')).toHaveText(/Nenhum atendimento foi iniciado/);
-      await expect(page).toHaveURL(/\/proposta\/proposta\.html$/);
-    }
-  }
-  expect(context.pages()).toHaveLength(1);
-});
-
-test('no celular, as cinco abas funcionam por toque sem rolagem horizontal', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({
-    baseURL,
-    viewport: { width: 360, height: 800 },
-    hasTouch: true,
-    isMobile: true
-  });
-  try {
-    const page = await context.newPage();
+test.describe('celular', () => {
+  test.use({ viewport: { width: 360, height: 780 }, hasTouch: true });
+  test('todas as abas funcionam por toque sem alargar a página', async ({ page }) => {
     await page.goto(route);
-    for (const name of options) {
-      await page.getByRole('tab', { name }).tap();
-      await expect(page.getByRole('tabpanel', { name })).toBeVisible();
-      const hasHorizontalOverflow = await page.evaluate(() =>
-        document.documentElement.scrollWidth > document.documentElement.clientWidth
-      );
-      expect(hasHorizontalOverflow, name).toBe(false);
+    for (const variant of variants) {
+      const tab = page.locator('#tab-' + variant);
+      await tab.tap();
+      await expect(tab).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('#inicio h1:visible')).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     }
-  } finally {
-    await context.close();
-  }
+  });
 });

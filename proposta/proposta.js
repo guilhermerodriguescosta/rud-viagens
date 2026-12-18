@@ -1,42 +1,45 @@
-const tabList = document.querySelector('[role="tablist"]');
-const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
-const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+(() => {
+  const bar = document.querySelector('.compare');
+  const tabs = [...bar.querySelectorAll('[role="tab"]')];
+  const nextSection = document.getElementById('cruzeiros');
+  const header = document.querySelector('.site-header');
 
-function selectTab(index) {
-  tabs.forEach((tab, position) => {
-    const selected = position === index;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    panels[position].hidden = !selected;
+  function select(tab) {
+    const position = window.scrollY;
+    const previousTop = nextSection.getBoundingClientRect().top;
+    const readingBelow = previousTop <= header.getBoundingClientRect().bottom;
+    for (const item of tabs) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
+    }
+    tab.focus({ preventScroll: true });
+    const list = tab.parentElement;
+    const bounds = tab.getBoundingClientRect();
+    if (bounds.left < 0) list.scrollLeft += bounds.left;
+    if (bounds.right > list.clientWidth) list.scrollLeft += bounds.right - list.clientWidth;
+
+    // Preserve the visible section when the new hero has a different height.
+    const offset = readingBelow ? nextSection.getBoundingClientRect().top - previousTop : 0;
+    window.scrollTo({ top: position + offset, behavior: 'instant' });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      const targets = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      select(tabs[targets[event.key]]);
+    });
   });
-}
 
-tabs.forEach((tab, index) => {
-  panels[index].setAttribute('role', 'tabpanel');
-  panels[index].tabIndex = 0;
-  tab.addEventListener('click', () => selectTab(index));
-  tab.addEventListener('keydown', event => {
-    const positions = {
-      ArrowLeft: (index + tabs.length - 1) % tabs.length,
-      ArrowRight: (index + 1) % tabs.length,
-      Home: 0,
-      End: tabs.length - 1
-    };
-    if (!Object.hasOwn(positions, event.key)) return;
-
-    event.preventDefault();
-    const next = positions[event.key];
-    selectTab(next);
-    tabs[next].focus();
-  });
-});
-
-document.querySelectorAll('[data-demo]').forEach(button => {
-  button.addEventListener('click', () => {
-    const message = button.closest('.proposal').querySelector('[role="status"]');
-    message.textContent = 'Esta chamada é demonstrativa. Nenhum atendimento foi iniciado.';
-  });
-});
-
-selectTab(0);
-tabList.hidden = false;
+  bar.hidden = false;
+  document.documentElement.classList.add('comparing');
+})();

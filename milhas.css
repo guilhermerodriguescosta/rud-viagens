@@ -1,0 +1,58 @@
+.concept {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--sand);
+  color: var(--navy);
+}
+.concept-grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 5%;
+  min-height: clamp(535px, 72vh, 740px);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.concept h1 {
+  font: 500 clamp(3rem, 5vw, 4.7rem)/1.02 var(--serif);
+  letter-spacing: -.045em;
+  margin: 1rem 0;
+  text-wrap: balance;
+  color: inherit;
+}
+.concept-copy > p:not(.eyebrow) {
+  max-width: 54ch;
+  font-size: 1.13rem;
+  line-height: 1.55;
+}
+.concept-actions {
+  display: flex;
+  gap: .7rem;
+  flex-wrap: wrap;
+  margin: 1.7rem 0 .65rem;
+}
+.concept .button {
+  font-size: .91rem;
+  text-align: center;
+  white-space: normal;
+}
+.concept .button-primary { background: #a53b09; color: white; }
+.concept .button-ghost { color: inherit; border: 1px solid; }
+.concept-art img { width: 100%; height: 100%; object-fit: cover; }
+.inspire { color: white; background: var(--navy); }
+.inspire .concept-grid { grid-template-columns: minmax(0, 680px); }
+.inspire .concept-art { position: absolute; inset: 0; z-index: -1; }
+.inspire .concept-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #041f36f2, #062843c9 42%, #05284a12);
+}
+.inspire .eyebrow { color: #ffbc85; }
+.inspire .button-ghost { background: #04213a99; }
+@media (max-width: 760px) {
+  .concept .concept-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .concept h1 { font-size: clamp(2.45rem, 10vw, 3.8rem); }
+  .concept .concept-actions .button { width: 100%; }
+  .inspire .concept-art::after { background: #052341ba; }
+}

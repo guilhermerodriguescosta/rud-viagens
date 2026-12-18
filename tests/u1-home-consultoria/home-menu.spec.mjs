@@ -4,13 +4,12 @@ test('apresenta milhas como primeiro destaque e mantém os avisos do curso', asy
   await page.goto('/');
   const destaque = page.locator('main > section').first();
   await expect(destaque).toHaveAttribute('id', 'inicio');
-  await expect(destaque.getByRole('heading', { level: 1 })).toHaveText('Use suas milhas para viajar mais.');
-  await expect(destaque.getByText(/gastos do dia a dia/)).toBeVisible();
+  await expect(destaque.getByRole('heading', { level: 1 })).toHaveText('Sua próxima viagem começa nos pontos que você já tem.');
+  await expect(destaque.getByText(/milhas do cartão/)).toBeVisible();
   await expect(destaque.getByTestId('conhecer-consultoria')).toHaveAttribute(
     'href', 'roteiros/consultoria-milhas.html'
   );
-  await expect(destaque.getByRole('heading', { name: 'Rota das Milhas' })).toBeVisible();
-  await expect(destaque.getByTestId('treinamento-status')).toHaveText('Em breve');
+  await expect(destaque.getByTestId('treinamento-status')).toHaveText('Rota das Milhas · Treinamento em breve');
 });
 
 test('preserva a ordem dos itens publicados e as âncoras legadas', async ({ page }) => {
@@ -65,7 +64,7 @@ test('a home cabe nos três perfis e preserva a proporção do escudo', async ({
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const destaque = page.locator('.miles-section__photo img');
+    const destaque = page.locator('#inicio .concept-art img');
     expect(await destaque.evaluate(img => img.loading)).toBe('eager');
     await destaque.evaluate(img => img.decode());
     await expect(page.locator('.about-photo img')).toHaveAttribute('loading', 'lazy');
