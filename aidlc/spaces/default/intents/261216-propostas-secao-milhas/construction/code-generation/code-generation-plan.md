@@ -2,14 +2,14 @@
 
 ## Summary
 
-- Builds: página com cinco composições sem a imagem atual, comparáveis por abas.
+- Builds: home completa com versão atual e sete novas composições com e sem fotos, comparáveis por abas.
 - Touches: proposta/proposta.html, proposta/proposta.css, proposta/proposta.js e teste específico.
 - Tests: cinco verificações de conteúdo, navegação e responsividade com Playwright.
 
 ## Steps
 
-- [x] Step 1 — Criar a rota estática e cinco composições com textos próprios e chamadas demonstrativas (FR1, FR2, NFR2).
-- [x] Step 2 — Implementar abas com seleção visível, teclado e layout responsivo (FR2, NFR1).
+- [x] Step 1 — Exibir a home completa e cinco alternativas com textos próprios e chamadas funcionais (FR1, FR2, NFR2).
+- [x] Step 2 — Implementar oito abas fixas com preservação da posição, seleção visível, teclado e layout responsivo (FR2, NFR1).
 - [x] Step 3 — Verificar a rota, versões, controles e responsividade no Chromium (FR1, FR2, NFR1, NFR2).
 - [x] Step 4 — Preparar a prévia e documentar a implementação para a entrega no Git (FR3).
 

@@ -12,7 +12,7 @@ npx --no-install playwright test tests/proposta-milhas/proposta.spec.mjs
 
 ## Expected coverage targets
 
-Rota direta, cinco propostas sem a foto, troca via mouse, troca via teclado e apresentação móvel sem rolagem horizontal. Verificar as chamadas demonstrativas.
+Comparar a estrutura completa com a home, conferir a versão atual e as sete novas mensagens, validar links da consultoria e do treinamento e testar abas fixas por mouse, teclado e toque. Conferir posição de rolagem e largura em celular.
 
 ## Test data and mocks
 

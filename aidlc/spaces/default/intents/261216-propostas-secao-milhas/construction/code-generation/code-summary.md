@@ -2,19 +2,19 @@
 
 ## Files Changed
 
-- `proposta/proposta.html` apresenta as cinco composições.
-- `proposta/proposta.css` define a identidade de cada composição e o comportamento responsivo.
-- `proposta/proposta.js` controla as abas e o retorno das chamadas demonstrativas.
-- `tests/proposta-milhas/proposta.spec.mjs` verifica a página. O servidor de testes permite os três arquivos da rota.
+- proposta/proposta.html reúne a home atual e sete alternativas para a seção de milhas.
+- proposta/proposta.css apresenta as composições e a barra fixa responsiva.
+- proposta/proposta.js controla seleção, teclado e posição de leitura.
+- tests/proposta-milhas/proposta.spec.mjs verifica a experiência de comparação.
 
 ## Implementation Decisions
 
-As propostas foram reunidas em uma rota estática com recursos próprios. As chamadas são demonstrativas. A prévia local abriu em `http://127.0.0.1:4173/proposta/proposta.html`. Na entrega, registrar página, testes e intent no Git. A publicação aguarda a avaliação da prévia.
+A rota /proposta/proposta.html abre na referência atual. As sete alternativas incluem duas com Milhas em destaque tipográfico. A cópia estática compartilha recursos, scripts e links funcionais da home. Mudanças futuras da estrutura da home precisam ser refletidas na cópia.
 
 ## Test Coverage
 
-Os cinco testes específicos passaram no Chromium. A suíte anterior à alteração passou em 90 de 90 testes. A reexecução integrada pertence a Build and Test.
+Cinco testes específicos passaram em Chromium, incluindo toque a 360 px, teclado, rolagem, estrutura, títulos e chamadas. Não houve envio de mensagens.
 
 ## Deviations
 
-A lista de rotas do servidor de prévia passou a aceitar os três arquivos de proposta, conforme necessário para abrir e testar a rota.
+A entrevista e o pedido adicional ampliaram FR1 e FR2 para sete alternativas mais a referência atual. A prévia reutiliza os scripts da home para atender ao pedido de navegação funcional, substituindo o isolamento de scripts previsto em NFR2. A publicação depende da avaliação local.

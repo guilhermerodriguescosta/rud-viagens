@@ -12,16 +12,16 @@ Cinco verificações das propostas e 90 testes de regressão do site. [Resultado
 
 | Target ID | Source | Expected | Actual | Evidence | Owning Stage | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| FR1 | Requisitos | Cinco versões sem a foto | Cinco painéis com títulos e composições próprias, sem fotos | Testes direcionados | build-and-test | Met |
-| FR2 | Requisitos | Rota direta, cinco abas e painel ativo | Rota e troca de painéis exercitadas no Chromium | Testes direcionados | build-and-test | Met |
+| FR1 | Entrevista e ampliação | Sete propostas com e sem fotos | Sete títulos e composições, duas destacam Milhas | Testes direcionados | build-and-test | Met |
+| FR2 | Entrevista | Oito abas fixas, incluindo a versão anterior | Home completa com troca de painéis e preservação de leitura | Testes direcionados | build-and-test | Met |
 | FR3 | Requisitos | Entrega pronta para registro no Git e publicação após autorização | Artefatos prontos e origem do Pages confirmada | Árvore de trabalho e API do Pages | build-and-test | Met |
 | NFR1 | Requisitos | Seleção acessível e sem overflow em celular | Navegação via teclado e mouse, viewport móvel e ativação por toque verificados | Testes direcionados | build-and-test | Met |
-| NFR2 | Requisitos | Rota estática separada da home | Página com recursos próprios e 90 regressões aprovadas | Playwright | build-and-test | Met |
+| NFR2 | Escolha final | Home estática com Inspire-se | Home e comparador compartilham milhas.css e scripts de navegação | Playwright | build-and-test | Met |
 
 ## Readiness Assessment
 
-Pronta para commit e publicação após aprovação do encerramento.
+A pessoa escolheu Inspire-se e autorizou publicação e encerramento. Commit 74fb892 enviado a master.
 
 ## Known Limitations
 
-As chamadas para ação são demonstrativas. A escolha do Rud e a eventual alteração da home ocorrem após esta entrega.
+O comparador mantém uma cópia da estrutura da home. Os contatos são funcionais.

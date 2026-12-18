@@ -2,10 +2,10 @@
 
 ## Execution
 
-- `npx --no-install playwright test` — 95 aprovados em 15,4 s. Inclui os 5 cenários das propostas no Chromium e 90 testes das quatro unidades anteriores.
+- `npx --no-install playwright test --workers=3 --reporter=dot` — 95 aprovados em 14,8 s após a escolha de Inspire-se, incluindo 5 cenários das propostas e 90 regressões.
 - `aidlc engine sensor-traceability --stage build-and-test` — aprovado, sem lacunas.
 - Prévia local aberta no Chrome em `/proposta/proposta.html`.
 
 ## Known Limitations
 
-Na revisão, observou-se que a asserção da segunda chamada pode reaproveitar o aviso exibido pela primeira. O aviso é demonstrativo e o teste confirma que a interação permanece na própria página.
+A primeira execução com seis processos falhou na verificação de visibilidade de #costa em Cruzeiros. A suíte completa passou com três processos sem mudanças de código entre execuções.
