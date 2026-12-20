@@ -11,6 +11,13 @@
 
 ## Way of Working
 
+Nas revisões de requisitos, design e entrega com QA, quando a diretiva inclui
+`aidlc-viajante-agent` como apoio, o condutor aplica em linha a
+[consulta ao Viajante](../../../../.agents/skills/viajante/SKILL.md) prevista em
+AGENTS.md. É um único parecer por momento e versão. Antes de avançar, a pessoa
+decide sobre cada indicador vermelho ou prejuízo à confiança, à segurança ou à
+intenção de contratar, independentemente da nota.
+
 <!-- Project-specific specialisation. Example: -->
 <!-- This monorepo requires package-scoped branch names and a package owner -->
 <!-- review in addition to the team's normal merge policy. -->

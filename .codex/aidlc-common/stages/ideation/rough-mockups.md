@@ -6,6 +6,7 @@ condition: Execute when user-facing UI is part of the initiative; for API/backen
 lead_agent: aidlc-design-agent
 support_agents:
   - aidlc-product-agent
+  - aidlc-viajante-agent
 mode: inline
 summary_confirmation: required
 reviewer: aidlc-product-lead-agent
@@ -70,6 +71,10 @@ For UI initiatives: Create low-fidelity wireframes (ASCII art or structured desc
 For non-UI initiatives: Create system context diagram, key interaction flow sketches.
 
 All diagrams follow ASCII diagram standards from stage-protocol.md.
+
+**Rud Viagens.** Se `aidlc-viajante-agent` estiver em `directive.support_agents`,
+aplique a perspectiva do cliente em linha conforme `.agents/skills/viajante/SKILL.md`.
+Faça a avaliação completa somente se esta for a única validação visual prevista. Caso contrário, reserve o parecer para refined-mockups.
 
 ### Step 5: Completion Handoff
 

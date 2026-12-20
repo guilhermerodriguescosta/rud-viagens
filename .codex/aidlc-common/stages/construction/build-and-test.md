@@ -7,6 +7,7 @@ condition: Always executes once after all per-unit stages are finished.
 lead_agent: aidlc-quality-agent
 support_agents:
   - aidlc-devsecops-agent
+  - aidlc-viajante-agent
 mode: inline
 produces:
   - build-instructions
@@ -309,6 +310,10 @@ file, and every uncovered element. Any uncovered ID is a build-and-test finding
 that must be surfaced at the approval gate. A criterion one Unit marked `N/A`
 by handing it to another Unit, when no Unit built it, is uncovered: the output
 lists it under `handed_off` with who handed it to whom; say so in the finding.
+
+**Rud Viagens.** Se `aidlc-viajante-agent` estiver em `directive.support_agents`,
+aplique a perspectiva do cliente em linha conforme `.agents/skills/viajante/SKILL.md`.
+Entregue ao QA a jornada nos dois formatos de tela e separe a percepção do cliente dos resultados técnicos.
 
 ### Step 11: Completion Handoff
 

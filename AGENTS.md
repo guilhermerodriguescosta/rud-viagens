@@ -59,3 +59,15 @@ Commit the `aidlc/` workspace tree — the record (state, the per-clone audit sh
 - `aidlc/spaces/*/intents/*/.aidlc-*` (the record's `.aidlc-engine/` framework state)
 - harness-local files your harness's shipped `.gitignore` block adds
 <!-- END AI-DLC:agents -->
+
+## Rud Viagens — perspectiva do cliente
+
+Para abrir um fluxo de experiência do cliente com os apoios previstos, use
+`$aidlc --collaborators on <pedido>`. Se a colaboração estiver desligada, avise
+que o líder trabalhará sozinho e ofereça a ativação dos especialistas. Preserve
+a entrada original da pessoa, a configuração dos trabalhos existentes e a lista efetiva
+de cada diretiva. Quando incluir `aidlc-viajante-agent`, aplique
+[a consulta ao Viajante](.agents/skills/viajante/SKILL.md) em linha no refinamento
+de requisitos, na validação do design e na entrega com QA. Apresente as ressalvas para
+decisão humana, uma por vez. Use `$viajante` para consultas avulsas.
+Ao atualizar o AI-DLC, siga a [verificação de integração](tests/aidlc/README.md).

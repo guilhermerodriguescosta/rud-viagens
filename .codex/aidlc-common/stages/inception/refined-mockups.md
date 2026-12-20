@@ -6,6 +6,7 @@ condition: Execute when user-facing UI exists; for APIs, refine interaction diag
 lead_agent: aidlc-design-agent
 support_agents:
   - aidlc-product-agent
+  - aidlc-viajante-agent
 mode: inline
 summary_confirmation: required
 reviewer: aidlc-product-lead-agent
@@ -78,6 +79,10 @@ Validate design decisions against user stories and requirements for consistency.
 Create mid-to-high fidelity mockups (per user story/screen), interaction specification document (use `.codex/knowledge/aidlc-design-agent/component-spec-template.md` as the format for component-level specifications), design system mapping, responsive behavior specification, and accessibility compliance checklist.
 
 For non-UI: create API developer experience specification.
+
+**Rud Viagens.** Se `aidlc-viajante-agent` estiver em `directive.support_agents`,
+aplique a perspectiva do cliente em linha conforme `.agents/skills/viajante/SKILL.md`.
+Entregue a Design as reações ao fluxo e as melhorias sugeridas para as telas.
 
 ### Step 5: Completion Handoff
 

@@ -12,5 +12,6 @@
   "pipeline-deploy": "templated",
   "product": "judgment",
   "product-lead": "balanced",
-  "quality": "judgment"
+  "quality": "judgment",
+  "viajante": "judgment"
 }

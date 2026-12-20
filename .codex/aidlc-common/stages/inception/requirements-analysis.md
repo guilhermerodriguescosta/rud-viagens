@@ -4,7 +4,8 @@ phase: inception
 execution: ALWAYS
 condition: Always executes — depth scales with project complexity
 lead_agent: aidlc-product-agent
-support_agents: []
+support_agents:
+  - aidlc-viajante-agent
 mode: inline
 summary_confirmation: required
 reviewer: aidlc-product-lead-agent
@@ -181,6 +182,10 @@ If ANY ambiguity, vagueness, or contradictions found in Step 7:
 - Create follow-up questions targeting the specific ambiguities
 - Resolve all ambiguities before proceeding
 - Incomplete answers lead to poor designs.
+
+**Rud Viagens.** Se `aidlc-viajante-agent` estiver em `directive.support_agents`,
+aplique a perspectiva do cliente em linha conforme `.agents/skills/viajante/SKILL.md`.
+Entregue a Produto dúvidas e critérios observáveis antes de confirmar o resumo.
 
 ### Step 9: Confirm the Consolidated Summary
 
