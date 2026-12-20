@@ -4,12 +4,20 @@ test('apresenta milhas como primeiro destaque e mantém os avisos do curso', asy
   await page.goto('/');
   const destaque = page.locator('main > section').first();
   await expect(destaque).toHaveAttribute('id', 'inicio');
-  await expect(destaque.getByRole('heading', { level: 1 })).toHaveText('Sua próxima viagem começa nos pontos que você já tem.');
-  await expect(destaque.getByText(/milhas do cartão/)).toBeVisible();
+  await expect(destaque.getByRole('heading', { level: 1 })).toHaveText('Use suas milhas para viajar mais.');
+  await expect(destaque.getByText(/pontos do cartão/)).toBeVisible();
   await expect(destaque.getByTestId('conhecer-consultoria')).toHaveAttribute(
     'href', 'roteiros/consultoria-milhas.html'
   );
+  await expect(destaque.getByTestId('conhecer-consultoria')).toHaveText('Conhecer a consultoria de milhas');
   await expect(destaque.getByTestId('treinamento-status')).toHaveText('Rota das Milhas · Treinamento em breve');
+});
+
+test('planejar a viagem abre o catálogo sem passar pela consultoria', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Planejar minha viagem', exact: true }).click();
+  await expect(page).toHaveURL(/\/destinos\.html$/);
+  await expect(page.getByRole('heading', { name: 'Todos os destinos' })).toBeVisible();
 });
 
 test('preserva a ordem dos itens publicados e as âncoras legadas', async ({ page }) => {
