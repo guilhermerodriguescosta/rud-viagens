@@ -1,7 +1,7 @@
 # Tecnologias
 
-- HTML em `pt-BR`, CSS com consultas responsivas e JavaScript executado diretamente no navegador.
-- APIs nativas usadas incluem DOM, `HTMLDialogElement.showModal()`, eventos de mouse, teclado e toque, `Set` e `encodeURIComponent`.
-- Imagens locais em JPG/JPEG, PNG, WebP e SVG. Os dois ícones de contato são SVG.
-- `CNAME` e `.nojekyll` são consistentes com publicação direta no GitHub Pages. O ambiente publicado não foi consultado.
-- `package.json` declara `@playwright/test` 1.66.0 como dependência de desenvolvimento e nenhum script npm. Os arquivos inspecionados usam recursos nativos do navegador. As versões na query string de arquivos estáticos são marcadores de cache e não versões de bibliotecas.
+- HTML em português brasileiro, CSS responsivo e JavaScript nativo. styles.css inclui regras em 440, 760 e 1000 px e para preferência de movimento reduzido.
+- DOM, Map, URLSearchParams e dialog no navegador. Mídia em JPEG, PNG, WebP e SVG.
+- Node.js com módulos ES para o servidor de testes. Nenhuma versão de execução fixada em package.json.
+- npm com @playwright/test, playwright e playwright-core em 1.66.0 conforme package-lock.json. Chromium é o navegador configurado.
+- CNAME declara rudviagens.com. Os arquivos de configuração não comprovam o estado da publicação.

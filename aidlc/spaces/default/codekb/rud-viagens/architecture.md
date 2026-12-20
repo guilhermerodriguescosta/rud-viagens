@@ -1,54 +1,39 @@
-# Arquitetura do site
-
 ## Architecture Analysis
 
 ### System Overview
-
-Site estático em português brasileiro, servido como arquivos HTML, CSS, JavaScript e imagens. A raiz configurada por `CNAME` é `rudviagens.com`.
+Site de múltiplas páginas servido por arquivos. O navegador combina marcação e dados locais. O servidor Node do projeto atende testes.
 
 ### Architectural Style
-
-Aplicação de múltiplas páginas com aprimoramento no navegador. O HTML preserva as páginas e seções principais, e os scripts compõem os cartões, links de atendimento e galerias. Não foi encontrado servidor de aplicação ou banco de dados no repositório.
+HTML com conteúdo editorial por rota e enriquecimento via scripts clássicos. O catálogo monta os cartões em tempo de execução. Não foi encontrada persistência de negócio no repositório.
 
 ### Component Relationships
-
 ```mermaid
 flowchart LR
-  H["Home e catálogo"] --> C["Catálogo de dados"]
-  R["Páginas de roteiro"] --> S["Script compartilhado"]
-  H --> S
-  X["Página de cruzeiros"] --> C
-  X --> F["Catálogo de fotos de cruzeiros"]
-  X --> S
-  S --> W["WhatsApp"]
+    Catalogo --> Cartoes
+    Cartoes --> Destino
+    Destino --> Galeria
+    Destino --> Contato
+    Contato --> WhatsApp
 ```
 
-Alternativa textual. Home e catálogo consultam os dados locais. Roteiros e cruzeiros carregam o script compartilhado. Cruzeiros também usa seus próprios dados de fotos. O script constrói os links de atendimento.
+O catálogo fornece cartões para a home e a lista. Cada cartão leva ao detalhe, onde se acessam fotos e contato pelo WhatsApp.
 
 ### Data Flow
-
-Em home e catálogo, `catalog.js` define `RUD_CATALOG` antes de `script.js`, que preenche as grades. A home carrega também `contato-whatsapp.js` antes do script compartilhado, que usa o compositor `RUD_CONTATO` nas chamadas por assunto. Em cruzeiros, os scripts de catálogo e fotos precedem `cruzeiros.js`, que insere as companhias antes de o script compartilhado configurar os CTAs.
+script.js:82–167 lê RUD_CATALOG, organiza entradas em Map e insere cartões nos contêineres presentes. Na página individual, a informação vem do HTML. script.js:168–179 identifica a rota e adapta o cabeçalho. A galeria usa um diálogo e um índice local.
 
 ### Key Design Decisions
-
-O catálogo centraliza textos resumidos, rotas e imagens dos cartões. Páginas de detalhe mantêm conteúdo independente. A conversão usa a abertura de uma conversa externa com mensagem predefinida, sem persistência local de solicitação.
+A mesma lógica de navegação atende várias páginas. Cruzeiros tem renderização por companhia e galeria separada. O compositor isola a criação de links de atendimento.
 
 ### Improvement Opportunities
-
-Ao redesenhar o menu, levar em conta os cabeçalhos estáticos e a substituição de cabeçalho em `script.js`. A ordem de carregamento e as âncoras públicas devem ser verificadas quando as seções mudarem. A seção inicial da home tem conteúdo estático, uma figura e um link de consultoria. O script compartilhado resolve a chamada do treinamento e também pode alterar outras partes da página. Uma página de comparação pode usar comportamento próprio para as abas e separar as variantes dos efeitos globais do site.
+Isolar visualmente o piloto. Conferir o link de retorno nas variantes porque o nome do arquivo determina se a página pertence ao catálogo.
 
 ## Interaction Diagrams
-
 ```mermaid
 sequenceDiagram
-    actor V as Visitante
-    participant P as Página do destino
-    participant S as Script compartilhado
-    participant W as WhatsApp
-    V->>P: Abre um roteiro
-    S->>P: Preenche o link de planejamento
-    V->>P: Aciona a chamada de contato
-    P->>W: Abre a URL com mensagem codificada
+    Viajante->>Pagina: Abre destino
+    Pagina->>Compositor: Solicita contato
+    Compositor-->>Pagina: Estado e link
+    Viajante->>WhatsApp: Escolhe link ativo
 ```
 
-Alternativa textual. O visitante abre o roteiro, o script prepara o link e o clique abre o WhatsApp com a mensagem daquela chamada.
+Ao carregar a página, o script pede um contato ao compositor. O estado retornado determina se existe link acionável. A pessoa precisa escolher o link para sair do site. Sem contato válido, a página mantém uma indicação de indisponibilidade.

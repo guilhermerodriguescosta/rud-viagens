@@ -1,33 +1,12 @@
-# Inventário de componentes
+# Componentes
 
-## Home e catálogo
-
-`index.html` e `destinos.html` expõem os pontos de navegação e as grades de cartões conectadas a `catalog.js` e `script.js`.
-
-## Seção de milhas da home
-
-A seção `#inicio`, que contém a âncora `#milhas`, organiza a apresentação, as duas ofertas e a figura. A consultoria tem link próprio. O CTA do treinamento depende da resolução pelo script compartilhado. O CSS usa duas colunas para a seção em tela ampla, com layout de uma coluna em tela estreita.
-
-## Páginas de roteiro
-
-Os documentos em `roteiros/` apresentam destinos, consultoria e seguro, além de páginas de navios e de créditos. A maioria dos detalhes com atendimento usa o script compartilhado. O mapa individual está em [code-structure.md](code-structure.md).
-
-## Catálogo de dados
-
-`catalog.js` reúne entradas do catálogo e companhias de cruzeiros. É carregado como script clássico e lido pelos renderizadores.
-
-## Script compartilhado
-
-`script.js` preenche cartões e links de WhatsApp, muda os cabeçalhos de detalhes, alterna o menu responsivo, insere atalhos de contato na raiz e opera o visualizador comum de fotos.
-
-## Cruzeiros
-
-`roteiros/cruzeiros.html`, `cruzeiros.css`, `cruzeiros.js` e `cruzeiros-fotos.js` implementam as seções MSC e Costa, o carrossel e os dados fotográficos necessários.
-
-## Ferramentas de teste
-
-`package.json` declara `@playwright/test` em desenvolvimento.
-
-## Estilos e acervo
-
-`styles.css` concentra os estilos compartilhados. `assets/` contém imagens da agência, capas, galerias, ícones e documentação do acervo. O carregamento das imagens acontece por URLs relativas.
+| Componente | Responsabilidade e dependências |
+|---|---|
+| Home | index.html, menu e três destaques de script.js. Usa Catálogo e Contato. |
+| Catálogo | destinos.html, catalog.js e cartões de script.js. Aponta para Destinos e Cruzeiros. |
+| Destinos | Bonito, Chapada das Mesas, Chapada Diamantina, Foz do Iguaçu, Jalapão, Lençóis Maranhenses, Morro de São Paulo, São Sebastião e Vale do Pati. Dependem de styles.css, galeria, script.js e Contato. |
+| Contato | contato-whatsapp.js compõe o endereço. script.js associa dados editoriais a ações. |
+| Cruzeiros | cruzeiros.html, costa-diadema.html e msc-musica.html. Página principal usa catálogo, cruzeiros-fotos.js, cruzeiros.js, cruzeiros.css e Contato. |
+| Serviços | consultoria-milhas.html e seguro-viagem.html usam script.js. A primeira também importa o compositor. |
+| Proposta | Prévia de milhas com alternância por teclado e preservação da posição de rolagem. Reutiliza scripts da home. |
+| Testes | Playwright, Chromium e servidor estático de tests/support/. |

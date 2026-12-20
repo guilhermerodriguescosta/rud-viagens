@@ -14,5 +14,13 @@
     "scope": "poc",
     "status": "complete",
     "request": "cb71806f"
+  },
+  {
+    "uuid": "01a28690-eeef-7f31-90a2-566a1822e232",
+    "slug": "refinamento-destinos",
+    "dirName": "261218-refinamento-destinos",
+    "scope": "bugfix",
+    "status": "complete",
+    "request": "496af98d"
   }
 ]

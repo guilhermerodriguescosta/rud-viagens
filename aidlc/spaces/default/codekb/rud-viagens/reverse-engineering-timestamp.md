@@ -2,28 +2,29 @@
 
 ## Run Record
 
-- Date: 2026-12-16T21:38:31Z
-- Commit: e1cfaa11788831b144f8c12e63ef0bd4389d1bed
+- Date: 2026-12-18T15:14:30Z
+- Commit: 1b64f43d57ed33ad6ad64d2e31633c6f14e2c892
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
-kind: partial
-intent: propostas-secao-milhas
-fingerprint: 6574d84865ab95ea1ec1a71723040cfd1ed2258c
+kind: full
+intent: refinamento-destinos
+fingerprint: 568c1a760bfb5290cf764db6595456d5feceeeb1
 analyzed:
   paths:
-    - index.html
-    - styles.css
-    - script.js
-    - package.json
+    - ./
   components:
-    - Seção de milhas da home
-    - Script compartilhado
-    - Ferramentas de teste
+    - Home
+    - Catálogo
+    - Destinos
+    - Contato
+    - Cruzeiros
+    - Serviços
+    - Proposta
+    - Testes
 shallow:
   paths:
-    - ./
     - assets/
 ```

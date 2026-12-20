@@ -1,11 +1,9 @@
 # Dependências
 
-| Consumidor | Dependências |
-| --- | --- |
-| Home e catálogo | `styles.css`, `catalog.js`, `script.js`, imagens e ícones locais |
-| Detalhes com comportamento compartilhado | `../styles.css`, `../script.js`, e, conforme a página, imagens locais |
-| Cruzeiros | `../styles.css`, `cruzeiros.css`, `../catalog.js`, `cruzeiros-fotos.js`, `cruzeiros.js`, `../script.js`, coleções locais |
+## Produção
+Não há pacote de produção declarado em package.json. A ordem dos scripts clássicos é relevante. Na home e na lista, catalog.js e contato-whatsapp.js precedem script.js. O piloto dispensa catalog.js ao carregar o detalhe diretamente. Os dados de contato em main alimentam também o cabeçalho. A galeria depende da classe gallery-grid e dos arquivos relativos de assets/.
 
-Na home, `contato-whatsapp.js` antecede `script.js` e fornece o compositor para as chamadas por assunto. O destino da consultoria é um link relativo no HTML.
+Em Cruzeiros, cruzeiros-fotos.js fornece referências de imagens. cruzeiros.js combina fotos, companhias e dados do compositor. A prévia de milhas depende de arquivos compartilhados da raiz.
 
-A ordem dos scripts importa: dados antecedem a renderização e os CTAs gerados por cruzeiros antecedem a configuração de links de atendimento. Não há bibliotecas de terceiros importadas pelos documentos inspecionados. WhatsApp, Instagram e fontes/licenças de imagens são destinos externos de navegação.
+## Desenvolvimento
+@playwright/test depende de playwright, que depende de playwright-core. O servidor usa módulos nativos Node de arquivos, HTTP, caminhos e URLs. playwright.config.mjs exige uma nova instância local na porta 4173.

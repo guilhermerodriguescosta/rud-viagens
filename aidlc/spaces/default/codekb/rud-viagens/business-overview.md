@@ -1,7 +1,9 @@
-# Visão de negócio
+# Rud Viagens
 
-A Rud Viagens apresenta experiências de natureza, praia e cruzeiros e oferece planejamento personalizado. O visitante explora destinos e serviços e inicia uma conversa com a equipe pelo WhatsApp. A consultoria de milhas tem uma página própria, com origem na seção `#milhas` da home.
+O site de rudviagens.com apresenta serviços de viagem e conduz o interessado ao atendimento. A home combina milhas, treinamento, cruzeiros, passagens e experiências. O visitante pode ir direto a três destaques ou explorar o catálogo com dez entradas, entre elas Cruzeiros.
 
-A home abre com milhas, consultoria individual e o treinamento Rota das Milhas marcado como “Em breve”. A seguir apresenta cruzeiros, passagens, experiências e outras informações da agência. Confira a estrutura em [code-structure.md](code-structure.md). O catálogo reúne dez entradas. Cruzeiros apresenta os navios e destinos de MSC e Costa na temporada divulgada. A aprovação comercial, a confirmação de disponibilidade e a contratação seguem no atendimento. O site não apresenta carrinho, pagamento ou reserva on-line.
+## Experiência de Lençóis Maranhenses
 
-O inventário de páginas, chamadas e acervo está em [code-structure.md](code-structure.md).
+O visitante encontra dunas, lagoas, Atins e Barreirinhas. A página indica que a duração depende do roteiro e a data será combinada. A distinção entre sugestões, possíveis inclusões e exclusões orienta a conversa com a agência. A galeria ajuda a visualizar a viagem.
+
+A ação comercial abre o WhatsApp com texto preparado. O envio da mensagem e a contratação ocorrem fora do site. Não foi identificado processamento de pagamentos no projeto.

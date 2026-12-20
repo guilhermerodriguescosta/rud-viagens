@@ -1,0 +1,72 @@
+body{color:var(--navy);font:17px/1.55 var(--sans);margin:0}
+header,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,.wrap,.foot{width:min(1180px,90%);margin:auto}
+header{height:82px;font-size:14px}
+header img{width:46px;border-radius:50%}
+header b{letter-spacing:1px}header span{color:#aa4800}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:normal clamp(36px,4.3vw,74px)/1.03 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,114px)}
+h3{font-size:32px}
+p{max-width:56ch;margin:18px 0}
+small,.tag{font:bold 12px/1.4 var(--sans);letter-spacing:.17em;text-transform:uppercase;display:block;margin-bottom:18px}
+.tag:before{content:'';display:inline-block;width:35px;height:3px;background:var(--orange);vertical-align:middle;margin-right:12px}
+button{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.pic{display:block;width:100%;height:100%;overflow:hidden;cursor:zoom-in;background:var(--sand)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pic:hover img{transform:scale(1.035)}
+.ct{display:inline-flex;align-items:center;gap:20px;font:bold 16px Arial;padding:17px 23px;background:#116447;color:white;border-radius:40px;margin:8px 0}
+.ct:after{content:'↗';font-size:21px}
+.cover{height:clamp(590px,78vh,880px);position:relative;color:white;background:var(--navy)}
+.cover>.pic{position:absolute;inset:0}
+.cover article{position:absolute;inset:0;display:flex;flex-direction:column;align-items:start;justify-content:end;padding:5%;background:linear-gradient(0deg,#093a62fa,#093a6244 95%),linear-gradient(90deg,#093a6290,transparent);pointer-events:none}
+.cover article a{pointer-events:auto}
+.cover p{font-size:20px}
+.duo,.cards,.album{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.duo>*{min-width:0}
+.cards{grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.cards .pic{height:clamp(230px,24vw,350px);margin-bottom:24px}
+.cards small{color:#116447}
+.block{padding:72px 0}
+.block h2{margin-bottom:34px}
+.band{background:var(--sand);padding:68px 0}
+details{border-top:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:bold}
+.album{grid-template-columns:repeat(4,1fr);gap:8px}
+.album img{aspect-ratio:1.35;height:auto}
+.foot{padding:35px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;box-shadow:0 0 0 6px white}
+@media(max-width:800px){
+header{height:65px;font-size:12px}header img{width:35px}.row{gap:7px}
+.duo,.cards,.links{grid-template-columns:1fr;gap:28px}
+.album{grid-template-columns:1fr 1fr}.cover p{font-size:17px}.cover article{padding-bottom:40px}
+.v1 .pin{position:fixed;bottom:10px;left:5%;width:90%;justify-content:center;z-index:5;box-shadow:0 3px 15px #142d3c55}
+.v1{padding-bottom:90px;scroll-padding-bottom:100px}
+html:has(.pin){scroll-padding-bottom:105px}
+}
+@media(prefers-reduced-motion:reduce){.pic:hover img{transform:none}.pic img{transition:none}}
+@media(max-width:800px){
+body:is(.v1):has(.pin){height:calc(100dvh - 88px);padding:0;overflow:auto}
+html:has(.pin){height:100dvh;overflow:hidden;scroll-padding:0}
+body:is(.v1):has(.pin) .cover{height:calc(100dvh - 153px);min-height:430px}
+}
+
+.album img{width:100%;object-fit:cover;background:var(--sand);cursor:zoom-in}
+.cover .pic{background:var(--navy)}
+.cover .pic:focus-visible{outline-offset:-6px}
+.cover h1{overflow-wrap:anywhere}
+.v1 .route-header .brand b{color:#aa4800}
+.v1 .route-plan{background:#ac4400}
+.v1:has([data-contato-assunto="roteiro_sao_sebastiao"]) .route-plan{display:none}
+@media(max-width:800px){
+  .v1 .route-plan{display:none}
+  .v1 .route-header{width:100%;gap:6px;padding-inline:12px}
+  .v1 .route-header .brand{white-space:nowrap}
+  .v1 .route-back{font-size:11px}
+}
+.foot{background:white;color:var(--navy)}
+@media(max-width:800px){
+  .cover h1{font-size:clamp(34px,10vw,54px)}
+  .foot .ct{display:none}
+  .cover article{background:linear-gradient(0deg,#093a62,#093a62bf 55%,#093a6220)}
+}

@@ -1,16 +1,13 @@
 # Qualidade do código
 
-O manifesto atual declara Playwright 1.66.0 e não define scripts npm. Os CTAs da home têm identificadores de teste. A configuração de cobertura, o pipeline e a suíte ficaram fora da análise focada. Há documentação de créditos e fontes em `assets/`. Nenhum programa, build ou teste do projeto foi executado.
+## Cobertura observada
+18 arquivos de especificações em cinco grupos. A prévia verifica abas e rolagem. U1 cobre menu, consultoria e contato. U2 cobre cruzeiros. U3 cobre passagens e roteiro. U4 verifica home, catálogo, atendimento, qualidade e rede. Em tests/u4-aventuras-catalogo/qualidade.spec.mjs:59, Lençóis integra a verificação de metadados. O teste de atendimento intercepta wa.me para evitar envio real.
 
-| Observação | Consequência para o reposicionamento |
-| --- | --- |
-| O menu da home mora no HTML. Os cabeçalhos dos roteiros carregados com `script.js` são substituídos pelo próprio script | Revisar cabeçalho e links com e sem JavaScript para evitar rótulos e destinos divergentes |
-| A home monta destaques com três chaves explícitas no script compartilhado | Alterar as chaves ou os dados dessas entradas altera os destaques |
-| Links de WhatsApp são preenchidos em execução | Checar presença e mensagem das chamadas. Sem JavaScript, os elementos dependentes ficam sem URL |
-| As seções `#msc` e `#costa` de cruzeiros são geradas em execução | Preservar os fragmentos usados pelas páginas de navios e verificar navegação direta |
-| CSS responsivo mora em CSS compartilhado, CSS local e estilos inseridos no DOM | A mudança de cabeçalho deve ser conferida junto dos atalhos flutuantes em telas estreitas |
-| Variação de formatação e sufixos de cache nos arquivos estáticos | Conferir a versão efetivamente carregada durante a revisão |
+Não foram executados testes, compilação ou medição de cobertura. Não há configuração visível de lint, integração contínua ou cobertura percentual. A documentação de imagens inclui assets/galerias/CREDITOS.md.
 
-Para comparar propostas sem a foto da seção de milhas, verificar a ocupação da grade em tela ampla, a navegação por teclado e os links relativos da página aninhada.
-
-O acervo foi acompanhado por caminho e papel de cada coleção. A leitura não comprova funcionamento em produção, acessibilidade em navegador, qualidade visual das fotos ou disponibilidade comercial.
+## Riscos para o piloto
+1. script.js:169 substitui o cabeçalho e compara o nome do arquivo a uma lista fixa. Uma variante pode voltar para Experiências em vez de Todos os destinos. Verificar cada retorno.
+2. O contato de aventuras no corpo fornece a mensagem do cabeçalho. Validar ambos e conferir o comportamento sem compositor.
+3. A página de Lençóis está em uma linha. Alterações editoriais extensas dificultam a revisão. Algumas descrições de fotos só indicam o número da imagem. Conferir cada texto alternativo com a foto.
+4. A galeria usa estilos injetados e diálogo compartilhado. Conferir teclado, toque e fechamento. O servidor local limita os formatos de caminho dentro de roteiros/ a arquivos diretos HTML, CSS ou JS.
+5. Mudanças globais podem afetar a home e o catálogo. Repetir a jornada nos dois tamanhos de tela antes da adaptação.

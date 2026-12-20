@@ -1,13 +1,10 @@
-# Interfaces e integrações
+# Interfaces observadas
 
-| Superfície | Contrato observado |
-| --- | --- |
-| HTML estático | Leitura direta de caminhos `*.html`; navegação por links relativos e fragmentos |
-| Catálogo local | `RUD_CATALOG.destinations[]` fornece nome, categoria, resumo, endereço, imagem e alternativa. `cruiseCompanies[]` fornece identificador, nome, mensagem, navios e rotas com portos e noites |
-| Fotos de cruzeiros | `RUD_CRUISE_PHOTOS` fornece listas por grupo e nome. `RUD_CRUISE_PHOTO_DETAILS` acrescenta detalhes e proveniência de fotos de destinos |
-| WhatsApp | `script.js` transforma `[data-whatsapp]` em link `https://wa.me/<telefone>?text=<mensagem codificada>`, usando a mensagem opcional de `data-message` |
-| CTA por assunto | `script.js` lê `data-contato-assunto`, `data-contato-mensagem` e `data-contato-rotulo`, chama `RUD_CONTATO.compor({ assunto, mensagem, rotulo })` e usa o rótulo e a URL da resposta ou o estado de indisponibilidade. |
-| Instagram | Link de navegação para `https://www.instagram.com/rud.viagens/` |
-| Atribuição | Links públicos para as fontes do acervo e para licenças Creative Commons |
+## Catálogo
+catalog.js expõe RUD_CATALOG. Cada item de destinations inclui name, category, short, href, image e alt. script.js:82 valida o formato da lista e a rota de cada item. Sem catálogo utilizável, retorna um mapa vazio e a página de lista exibe o estado vazio. cruiseCompanies fornece dados por companhia e navio.
 
-Nenhum endpoint de aplicação, operação de gravação, webhook ou contrato de pagamento foi identificado. A inspeção é estática e não valida os serviços externos.
+## Contato
+window.RUD_CONTATO.compor({ assunto, mensagem, rotulo }) devolve estado, href e rotulo. Um assunto reconhecido e textos válidos geram oferta. Dados incompletos usam geral. Número inválido leva a indisponivel com href nulo. URLSearchParams codifica text em https://wa.me/{numero}?text={mensagem}. A home também tem links para Instagram.
+
+## Servidor local
+tests/support/serve-static.mjs atende em 127.0.0.1 na porta 4173. A raiz resolve index.html. Arquivos públicos permitidos retornam 200, HEAD omite o corpo, caminhos inválidos ou ausentes retornam 404 e erros inesperados retornam 500. Não há API de reservas identificada.
