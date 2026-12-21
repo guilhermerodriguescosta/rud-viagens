@@ -20,6 +20,7 @@ Source of truth: one file per scope under `.codex/scopes/aidlc-<name>.md` (ident
 | infra          | Standard      | (default)    | 15 / 33         |
 | mvp            | Standard      | (default)    | 23 / 33         |
 | poc            | Minimal       | (default)    | 8 / 33          |
+| redesign-ux    | Standard      | (default)    | 11 / 33         |
 | refactor       | Minimal       | (default)    | 10 / 33         |
 | security-patch | Minimal       | (default)    | 10 / 33         |
 | workshop       | Standard      | Minimal      | 26 / 33         |

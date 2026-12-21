@@ -52,7 +52,7 @@ test('fecha o menu com Escape e devolve o foco ao botão', async ({ page }) => {
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('usa uma foto do acervo sob demanda com proporção e crédito', async ({ page }) => {
+test('usa uma foto do acervo sob demanda com proporção correta e sem link de crédito', async ({ page }) => {
   await page.goto('/');
   const foto = page.locator('#cruzeiros img');
   await expect(foto).toHaveCount(1);
@@ -64,8 +64,7 @@ test('usa uma foto do acervo sob demanda com proporção e crédito', async ({ p
     return [img.width / img.height, img.naturalWidth / img.naturalHeight];
   });
   expect(dimensions[0]).toBeCloseTo(dimensions[1], 2);
-  await expect(page.locator('#cruzeiros figcaption')).toContainText('Costa Cruises');
-  await expect(page.getByTestId('credito-foto-cruzeiros-home')).toHaveAttribute('href', /^https:\/\/www\.taoticket\.co\.uk\//);
+  await expect(page.locator('#cruzeiros a[href*="taoticket"]')).toHaveCount(0);
 });
 
 test('preserva metadados e largura da home em celular, tablet e desktop', async ({ page }) => {

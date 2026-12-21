@@ -54,7 +54,7 @@ test('primeira tela móvel não repete imagens da U3', async ({ context, page },
   await expect(photo).toHaveAttribute('width', '960');
   await expect(photo).toHaveAttribute('height', '1280');
   await expect(photo).toHaveAttribute('alt', /Cachoeira/u);
-  await expect(page.locator('#experiencia-litoral-norte figcaption')).toHaveText('Foto enviada pela Rud Viagens');
+  await expect(page.locator('#experiencia-litoral-norte')).not.toContainText('Foto enviada pela Rud Viagens');
   const image = testInfo.outputPath('primeira-tela-360x800.png');
   await page.screenshot({ path: image });
   await testInfo.attach('Primeira tela', { path: image, contentType: 'image/png' });

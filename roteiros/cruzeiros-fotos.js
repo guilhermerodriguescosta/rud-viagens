@@ -200,443 +200,83 @@ const RUD_CRUISE_PHOTOS = {
 
 const RUD_CRUISE_PHOTO_DETAILS = {
   "Búzios": [
-    {
-      "label": "Praia da Azeda",
-      "author": "Fulviusbsas",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Buzios-PraiaAzeda.jpg"
-    },
-    {
-      "label": "Praia de Geribá",
-      "author": "Patrick Montenegro",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_de_Gerib%C3%A1_deserta_durante_a_pandemia_de_COVID-19.jpg"
-    },
-    {
-      "label": "Praia da Ferradura",
-      "author": "Marcelo Domingues",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Visual_da_Praia_da_Ferradura_-_panoramio.jpg"
-    },
-    {
-      "label": "Praia de João Fernandes",
-      "author": "Fulviusbsas",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Buzios-JoaoFernandes.jpg"
-    },
-    {
-      "label": "Orla Bardot e estátua de Brigitte Bardot",
-      "author": "Fwehrs",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Orla_Bardot.jpg"
-    },
-    {
-      "label": "Rua das Pedras",
-      "author": "Eduardo P",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Rua_das_Pedras_(3).jpg"
-    }
+    {"label": "Praia da Azeda"},
+    {"label": "Praia de Geribá"},
+    {"label": "Praia da Ferradura"},
+    {"label": "Praia de João Fernandes"},
+    {"label": "Orla Bardot e estátua de Brigitte Bardot"},
+    {"label": "Rua das Pedras"}
   ],
   "Punta del Este": [
-    {
-      "label": "La Mano, Playa Brava",
-      "author": "María Cecilia",
-      "license": "CC0",
-      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "https://commons.wikimedia.org/wiki/File:La_mano_de_Punta_del_Este.JPG"
-    },
-    {
-      "label": "Playa Mansa",
-      "author": "mriaco (NaBUru38's mother)",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Punta_del_Este_Mansa_Beach_2012.JPG"
-    },
-    {
-      "label": "Playa Brava",
-      "author": "Flaviohmg",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Playa_Brava,_Punta_del_Este,_Uruguay.jpg"
-    },
-    {
-      "label": "Casapueblo, Punta Ballena",
-      "author": "Talkingheads",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Casapueblo.JPG"
-    },
-    {
-      "label": "Porto de Punta del Este",
-      "author": "Lou Fernando",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Punta_del_Este,_Uruguai,_porto.jpg"
-    },
-    {
-      "label": "Farol de Punta del Este",
-      "author": "Ezarate",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:FaroPuntadelEste.jpg"
-    }
+    {"label": "La Mano, Playa Brava"},
+    {"label": "Playa Mansa"},
+    {"label": "Playa Brava"},
+    {"label": "Casapueblo, Punta Ballena"},
+    {"label": "Porto de Punta del Este"},
+    {"label": "Farol de Punta del Este"}
   ],
   "Ilhabela": [
-    {
-      "label": "Praia do Jabaquara",
-      "author": "mlsouza85@hotmail.co…",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_do_Jabaquara_-_Ilhabela_-_panoramio.jpg"
-    },
-    {
-      "label": "Praia do Bonete",
-      "author": "Jcornelius",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_do_Bonete,_Ilhabela,_2021.jpg"
-    },
-    {
-      "label": "Praia de Castelhanos",
-      "author": "João Vitor Oliveira Martins",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Castelhanos_-_Ilhabela_-_sp.jpg"
-    },
-    {
-      "label": "Praia do Curral",
-      "author": "Lucailhabela",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia-do-curral-ilhabela-sp.jpg"
-    },
-    {
-      "label": "Praia do Perequê",
-      "author": "Clonefox19",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_do_Perequ%C3%AA,_Ilhabela_litoral_Paulista.jpg"
-    },
-    {
-      "label": "Centro histórico e Igreja Matriz",
-      "author": "Dennis Sylvester Hurd",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "https://commons.wikimedia.org/wiki/File:Cadeia_e_Igreja_Matriz_de_Nossa_Senhora_da_Ajuda.jpg"
-    }
+    {"label": "Praia do Jabaquara"},
+    {"label": "Praia do Bonete"},
+    {"label": "Praia de Castelhanos"},
+    {"label": "Praia do Curral"},
+    {"label": "Praia do Perequê"},
+    {"label": "Centro histórico e Igreja Matriz"}
   ],
   "Buenos Aires": [
-    {
-      "label": "Casa Rosada e Plaza de Mayo",
-      "author": "Diego Delso",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Casa_Rosada,_Buenos_Aires,_Argentina.jpg"
-    },
-    {
-      "label": "Obelisco",
-      "author": "Roberto Fiadone",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Obelisco_Buenos_Aires_desde_chalet_Diaz.jpg"
-    },
-    {
-      "label": "Caminito, La Boca",
-      "author": "Diego Delso",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:El_caminito2_-_Buenos_Aires_-_Argentina.jpg"
-    },
-    {
-      "label": "Puerto Madero e Puente de la Mujer",
-      "author": "Martin St-Amant (S23678)",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:193_-_Buenos_Aires_-_Puerto_Madero_-_Janvier_2010.jpg"
-    },
-    {
-      "label": "Teatro Colón",
-      "author": "Pablomolo",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Teatro_Col%C3%B3n_de_Buenos_Aires,_vista_exterior_01.JPG"
-    },
-    {
-      "label": "Floralis Genérica e Recoleta",
-      "author": "Deensel",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Floralis_Gen%C3%A9rica_(27547134408).jpg"
-    }
+    {"label": "Casa Rosada e Plaza de Mayo"},
+    {"label": "Obelisco"},
+    {"label": "Caminito, La Boca"},
+    {"label": "Puerto Madero e Puente de la Mujer"},
+    {"label": "Teatro Colón"},
+    {"label": "Floralis Genérica e Recoleta"}
   ],
   "Montevidéu": [
-    {
-      "label": "Plaza Independencia e Palacio Salvo",
-      "author": "Pablao19",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Plaza_Independencia_y_el_Palacio_Salvo.JPG"
-    },
-    {
-      "label": "Rambla de Pocitos",
-      "author": "Felipe Restrepo Acosta",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:2016_Rambla_de_Pocitos_Montevideo.jpg"
-    },
-    {
-      "label": "Mercado del Puerto",
-      "author": "Felipe Restrepo Acosta",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:2016_Mercado_del_Puerto_de_Montevideo.jpg"
-    },
-    {
-      "label": "Teatro Solís",
-      "author": "Jimmy Baikovicius derivative work: MrPanyGoff",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Teatro_Solis_-_Montevideo.jpg"
-    },
-    {
-      "label": "Puerta de la Ciudadela",
-      "author": "Frank Ballesteros",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "https://commons.wikimedia.org/wiki/File:Puerta_Montevideo.jpg"
-    },
-    {
-      "label": "Playa Ramírez",
-      "author": "Falk2",
-      "license": "CC BY-SA 3.0 de",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-      "source": "https://commons.wikimedia.org/wiki/File:J34_618_Montevideo,_Playa_Ram%C3%ADrez.jpg"
-    }
+    {"label": "Plaza Independencia e Palacio Salvo"},
+    {"label": "Rambla de Pocitos"},
+    {"label": "Mercado del Puerto"},
+    {"label": "Teatro Solís"},
+    {"label": "Puerta de la Ciudadela"},
+    {"label": "Playa Ramírez"}
   ],
   "Salvador": [
-    {
-      "label": "Farol da Barra",
-      "author": "Paul R. Burley",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Forte_de_Santo_Ant%C3%B4nio--Farol_da_Barra_Salvador_Bahia_Vista_A%C3%A9rea_2021-0149.jpg"
-    },
-    {
-      "label": "Largo do Pelourinho",
-      "author": "Paul R. Burley",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Largo_do_Pelourinho_Salvador_2019-9754_(cropped).jpg"
-    },
-    {
-      "label": "Elevador Lacerda",
-      "author": "Biondicamilaabreu",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Elevador_Lacerda_vista_Salvador.jpg"
-    },
-    {
-      "label": "Igreja do Bonfim",
-      "author": "Matti Blume",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bonfim_Church,_Salvador_20150720-DSC05483.JPG"
-    },
-    {
-      "label": "Praia do Porto da Barra",
-      "author": "Roberto Sabino",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_do_Porto_da_Barra_(Salvador).jpg"
-    },
-    {
-      "label": "Mercado Modelo",
-      "author": "Paul R. Burley",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Mercado_Modelo_Salvador_Bahia_2021-6320.jpg"
-    }
+    {"label": "Farol da Barra"},
+    {"label": "Largo do Pelourinho"},
+    {"label": "Elevador Lacerda"},
+    {"label": "Igreja do Bonfim"},
+    {"label": "Praia do Porto da Barra"},
+    {"label": "Mercado Modelo"}
   ],
   "Maceió": [
-    {
-      "label": "Praia de Ponta Verde",
-      "author": "CivArmy",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ponta_Verde_Beach,_Macei%C3%B3,_Brazil.jpg"
-    },
-    {
-      "label": "Farol de Ponta Verde",
-      "author": "Original: André Lage Freitas Derivative work: Wilfredor Derivative work: Aristeas",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ponta_Verde_Lighthouse_landscape_-_Macei%C3%B3,_Brazil_(edited).jpg"
-    },
-    {
-      "label": "Orla de Pajuçara",
-      "author": "Marinelson Almeida - Traveling through Brazil from Niteroi, Brasil",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Paju%C3%A7ara_em_Macei%C3%B3._(5700883183).jpg"
-    },
-    {
-      "label": "Vista panorâmica de Pajuçara",
-      "author": "MTur Destinos",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "https://commons.wikimedia.org/wiki/File:Marco_Ankosqui_Praia_Pajucara_Maceio-AL_(39040140620).jpg"
-    },
-    {
-      "label": "Orla de Jatiúca",
-      "author": "Tissiana Sousa",
-      "license": "CC BY-SA 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Ciclovia_na_Praia_Jati%C3%BAca_-_Macei%C3%B3.jpg"
-    },
-    {
-      "label": "Catedral Metropolitana de Maceió",
-      "author": "Blogilberto",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Macei%C3%B3_1.jpg"
-    }
+    {"label": "Praia de Ponta Verde"},
+    {"label": "Farol de Ponta Verde"},
+    {"label": "Orla de Pajuçara"},
+    {"label": "Vista panorâmica de Pajuçara"},
+    {"label": "Orla de Jatiúca"},
+    {"label": "Catedral Metropolitana de Maceió"}
   ],
   "Ilha Grande": [
-    {
-      "label": "Praia de Lopes Mendes",
-      "author": "Tarcísio de Paula Salgado",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_de_Lopes_Mendes_-_Ilha_Grande_-_RJ.jpg"
-    },
-    {
-      "label": "Lagoa Azul",
-      "author": "Marcio Sette",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Lagoa_Azul_Ilha_Grande_RJ_-_panoramio.jpg"
-    },
-    {
-      "label": "Praia do Aventureiro",
-      "author": "Paulodcwiki",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_do_Aventureiro_em_Ilha_Grande.jpg"
-    },
-    {
-      "label": "Vila do Abraão",
-      "author": "Dave Lonsdale",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Vila_do_Abra%C3%A3o,_Ilha_Grande.jpg"
-    },
-    {
-      "label": "Praia de Dois Rios",
-      "author": "Glauco Umbelino from Diamantina, Brasil",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_de_Dois_Rios_-_Ilha_Grande-RJ-Brasil_(1376055161).jpg"
-    },
-    {
-      "label": "Praia da Feiticeira",
-      "author": "Nathan Chor",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_da_Feiticeira,_Ilha_Grande.jpg"
-    }
+    {"label": "Praia de Lopes Mendes"},
+    {"label": "Lagoa Azul"},
+    {"label": "Praia do Aventureiro"},
+    {"label": "Vila do Abraão"},
+    {"label": "Praia de Dois Rios"},
+    {"label": "Praia da Feiticeira"}
   ],
   "Balneário Camboriú": [
-    {
-      "label": "Vista do Parque Unipraias e Praia Central",
-      "author": "Trustable",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Balne%C3%A1rio_Cambori%C3%BA_from_Unipraias_Park_2023-04-02.jpg"
-    },
-    {
-      "label": "Praia Central",
-      "author": "HVL",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Orla_da_Praia_Central,_Balne%C3%A1rio_Cambori%C3%BA_SC.JPG"
-    },
-    {
-      "label": "Praia de Laranjeiras",
-      "author": "Iara Genedesi Alessi",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_de_Laranjeiras,em_Balne%C3%A1rio_Cambori%C3%BA_sc_-_panoramio.jpg"
-    },
-    {
-      "label": "Cristo Luz",
-      "author": "HVL",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Vista_do_Cristo_Luz,_Balne%C3%A1rio_Cambori%C3%BA_SC.JPG"
-    },
-    {
-      "label": "Praia do Estaleirinho",
-      "author": "Otávio Nogueira from Fortaleza, BR",
-      "license": "CC BY 2.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_do_Estaleirinho_(21220937708).jpg"
-    },
-    {
-      "label": "Barra Sul e passarela",
-      "author": "HVL",
-      "license": "CC BY 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Embarque_no_Barco_Pirata_no_Rio_Cambori%C3%BA_com_a_Passarela_da_Barra_Sul_ao_fundo,_Balne%C3%A1rio_Cambori%C3%BA_SC.JPG"
-    }
+    {"label": "Vista do Parque Unipraias e Praia Central"},
+    {"label": "Praia Central"},
+    {"label": "Praia de Laranjeiras"},
+    {"label": "Cristo Luz"},
+    {"label": "Praia do Estaleirinho"},
+    {"label": "Barra Sul e passarela"}
   ],
   "Itajaí": [
-    {
-      "label": "Praia Brava",
-      "author": "Eduardo Marquetti - on Flickr",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_Brava_Itaja%C3%AD.jpg"
-    },
-    {
-      "label": "Praia de Cabeçudas",
-      "author": "Lfcp.fernando",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Praia_de_Cabe%C3%A7udas.jpg"
-    },
-    {
-      "label": "Igreja Matriz do Santíssimo Sacramento",
-      "author": "Nivaldo Mianes",
-      "license": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_do_Sant%C3%ADssimo_Sacramento.jpg"
-    },
-    {
-      "label": "Molhes da Barra e farol",
-      "author": "MTur Destinos",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Farol_e_Molhes_da_Barra_Itajai_SC_(41101937022).jpg"
-    },
-    {
-      "label": "Mercado Público",
-      "author": "MTur Destinos",
-      "license": "Public domain",
-      "licenseUrl": "",
-      "source": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Mercado_Publico_Itajai_SC_(40433474914).jpg"
-    },
-    {
-      "label": "Bico do Papagaio",
-      "author": "Viridianosb",
-      "license": "CC BY-SA 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bico_do_Papagaio_(Itaja%C3%AD).JPG"
-    }
+    {"label": "Praia Brava"},
+    {"label": "Praia de Cabeçudas"},
+    {"label": "Igreja Matriz do Santíssimo Sacramento"},
+    {"label": "Molhes da Barra e farol"},
+    {"label": "Mercado Público"},
+    {"label": "Bico do Papagaio"}
   ]
 };

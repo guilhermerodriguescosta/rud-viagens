@@ -24,7 +24,7 @@ for (const width of [360, 768, 1280]) {
   });
 }
 
-test('a home preserva escudo proporcional, créditos e alternativas textuais das capas', async ({ page }) => {
+test('a home preserva escudo proporcional e alternativas textuais das capas', async ({ page }) => {
   await page.goto('/index.html#experiencias');
   const brand = page.getByTestId('escudo-rud');
   const bounds = await brand.boundingBox();
@@ -37,10 +37,7 @@ test('a home preserva escudo proporcional, créditos e alternativas textuais das
     await expect(image).toHaveAttribute('width', /^[1-9]\d*$/u);
     await expect(image).toHaveAttribute('height', /^[1-9]\d*$/u);
   }
-  const credit = page.locator('#experiencias').getByRole('link', { name: /créditos/i }).first();
-  await expect(credit).toBeVisible();
-  await credit.click();
-  await expect(page).toHaveURL(/creditos-fotos\.html/u);
+  await expect(page.locator('#experiencias a[href*="creditos"]')).toHaveCount(0);
 });
 
 test('falha da capa preserva título, descrição e link do destaque', async ({ page }) => {

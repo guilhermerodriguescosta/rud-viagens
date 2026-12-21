@@ -28,9 +28,7 @@ test('preserva a ordem dos itens publicados e as âncoras legadas', async ({ pag
   for (const fragment of ['inicio', 'milhas', 'contato', 'experiencias', 'servicos', 'sobre', 'duvidas', 'diferenciais']) {
     await expect(page.locator(`#${fragment}`)).toHaveCount(1);
   }
-  await expect(page.getByRole('link', { name: 'Créditos das fotos' })).toHaveAttribute(
-    'href', 'roteiros/creditos-fotos.html'
-  );
+  await expect(page.locator('a[href*="creditos"]')).toHaveCount(0);
 });
 
 test('abre o menu por teclado e restaura o foco com Escape', async ({ page }) => {
