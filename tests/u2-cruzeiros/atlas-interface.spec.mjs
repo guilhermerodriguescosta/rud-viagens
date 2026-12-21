@@ -34,12 +34,13 @@ test('exibe fotos sob demanda e três destaques de cada navio',async ({page})=>{
   for(const button of await names.all()){
     await button.click();
     await expect(page.locator('.perks h4')).toHaveCount(3);
-    await expect(page.locator('.album img')).toHaveCount(20);
-    expect(await page.locator('.album img').evaluateAll(list=>list.every(i=>i.loading==='lazy'))).toBe(true);
-    await page.locator('.album summary').click();
-    await page.locator('.album button').first().click();
+    await expect(page.locator('.mosaic img')).toHaveCount(5);
+    expect(await page.locator('.mosaic img').evaluateAll(list=>list.every(i=>i.loading==='lazy'))).toBe(true);
+    await expect(page.getByText('Explorar os ambientes')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Ver todas as 20 fotos' }).click();
+    await expect(page.locator('.step span')).toHaveText('1 de 20');
     await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('.step span')).toContainText('de 20');
+    await expect(page.locator('.step span')).toHaveText('20 de 20');
     await page.keyboard.press('Escape');
   }
 });

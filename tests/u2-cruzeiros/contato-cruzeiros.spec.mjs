@@ -21,7 +21,7 @@ for (const { id, path, label, message } of [
     message: 'Olá! Quero ajuda para escolher meu próximo cruzeiro.' },
   { id: 'msc', path: cruisePath, label: 'Conversar sobre a MSC Cruzeiros no WhatsApp',
     message: 'Olá! Quero um orçamento de cruzeiro da MSC Cruzeiros.' },
-  { id: 'costa', path: cruisePath, label: 'Conversar sobre a Costa Cruzeiros no WhatsApp',
+  { id: 'costa', path: cruisePath + '?navio=Costa%20Diadema#ship', label: 'Conversar sobre a Costa Cruzeiros no WhatsApp',
     message: 'Olá! Quero um orçamento de cruzeiro da Costa Cruzeiros.' }
 ]) {
   test('abre o contato oficial com o rótulo e a mensagem de ' + id, async ({ page, context }) => {
@@ -79,34 +79,10 @@ test('mantém os CTAs inertes para número inválido, compositor bloqueado ou me
   }
 });
 
-test('resolve o CTA antes de inserir e renderizar novamente os cartões', async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = Element.prototype.replaceWith;
-    window.contatosAnexados = [];
-    Element.prototype.replaceWith = function (...nodes) {
-      if (this.hasAttribute('data-cruise-company-content')) {
-        const contact = nodes[0].querySelector('[data-testid^="contato-cruzeiros-"]');
-        window.contatosAnexados.push({ tag: contact?.tagName, href: contact?.getAttribute('href'),
-          label: contact?.textContent });
-      }
-      return original.apply(this, nodes);
-    };
-  });
+test('atualiza o CTA ao trocar de navio na frota', async ({ page }) => {
   await page.goto(cruisePath);
-  await page.evaluate(() => {
-    RUD_CATALOG.cruiseCompanies[0].message = '';
-    renderCruiseCompanies();
-    window.RUD_CONTATO = null;
-    renderCruiseCompanies();
-  });
-  const outcomes = await page.evaluate(() => window.contatosAnexados);
-  expect(outcomes).toHaveLength(6);
-  expect(outcomes.slice(0, 2)).toEqual([
-    { tag: 'A', href: expect.stringMatching(/^https:\/\/wa\.me\/5519999287766\?/), label: 'Conversar sobre a MSC Cruzeiros no WhatsApp' },
-    { tag: 'A', href: expect.stringMatching(/^https:\/\/wa\.me\/5519999287766\?/), label: 'Conversar sobre a Costa Cruzeiros no WhatsApp' }
-  ]);
-  expect(outcomes[2]).toEqual({ tag: 'A', href: expect.stringMatching(/^https:\/\/wa\.me\/5519999287766\?/),
-    label: 'Falar com a Rud Viagens' });
-  expect(outcomes.slice(4)).toEqual(Array.from({ length: 2 }, () =>
-    ({ tag: 'SPAN', href: null, label: 'Atendimento indisponível' })));
+  await expect(page.getByTestId('contato-cruzeiros-msc')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+  await page.locator('.fleetTabs').getByRole('button', { name: 'Costa Diadema', exact: true }).click();
+  await expect(page.getByTestId('contato-cruzeiros-msc')).toHaveCount(0);
+  await expect(page.getByTestId('contato-cruzeiros-costa')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
 });

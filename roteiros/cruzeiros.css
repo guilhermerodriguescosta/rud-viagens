@@ -1,20 +1,18 @@
 body{--paper:#faf7ee;--ink:#003f46;background:var(--paper);color:var(--ink)}
-.route-header,.route-actions,.end,.byCompany{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.route-header,.route-actions,.end{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
 .route-header{background:transparent;padding:18px 5%}
 .route-actions,.end a{font:bold 14px Arial}
 .xwrap small{font:bold 11px/1.6 Arial;letter-spacing:.15em;text-transform:uppercase}
 .xwrap h1,.xwrap h2,.xwrap h3,.xwrap h4{font:bold clamp(36px,4vw,66px)/1.06 Georgia;letter-spacing:-.04em;margin:18px 0}
-.xwrap h3,.companies h2{font-size:32px}.xwrap h4{font-size:24px}
+.xwrap h3{font-size:32px}.xwrap h4{font-size:24px}
 .xwrap p{margin:8px 0 20px;max-width:65ch}
 .xwrap button{cursor:pointer}.xwrap #guia{max-width:66ch}
 .wa{display:inline-block;padding:14px 21px;background:var(--ink);color:var(--paper);font:bold 14px/1.3 Arial;border-radius:5px}
-.xwrap a:hover,.byCompany button,figcaption a{text-decoration:underline}
-.companies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 56px}
-.companies section{border-block:1px solid #819e9d;padding:14px 0}
+.xwrap a:hover,figcaption a{text-decoration:underline}
 .end{justify-content:space-between;padding:30px 0}
 .xwrap [tabindex]{scroll-margin-top:14px}
 .xwrap :focus-visible{outline:3px solid #e76115;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
-@media(max-width:650px){.companies{display:block}.route-actions{font-size:12px;gap:8px}.xwrap .companies h2{font-size:26px}}
+@media(max-width:650px){.route-actions{font-size:12px;gap:8px}}
 .xwrap{width:min(90%,1280px);margin:auto}
 .shortcuts{margin-bottom:22px}
 @media(max-width:760px){
@@ -32,8 +30,8 @@ body{--paper:#faf7ee;--ink:#003f46;background:var(--paper);color:var(--ink)}
 .fleetTabs [aria-pressed=true],.fleetTabs button:hover,.shortcuts a:hover{background:var(--ink);color:var(--paper)}
 .xwrap #guia{margin:12px 0;padding:9px 0;border:0}.notice{font-size:14px;max-width:none;margin:0 0 26px}
 .xwrap>section{padding-bottom:20px}.xwrap h1{font-size:clamp(36px,4.5vw,76px);margin:10px 0}
-.atlasGrid,.postcards,.perks,.thumbs,.mosaic{display:grid;gap:12px;margin:24px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
-.atlasGrid,.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.atlasGrid,.postcards,.perks,.mosaic{display:grid;gap:12px;margin:24px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.atlasGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
 .atlasGrid button,.xwrap .snap{isolation:isolate;overflow:hidden;position:relative;display:flex;align-items:end;aspect-ratio:1.08;background:#07323c;color:white;border-radius:12px;text-align:left}
 .xwrap .snap{aspect-ratio:1.45}.atlasGrid img,.snap img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .atlasGrid button:hover img,.snap:hover img{transform:scale(1.05)}
@@ -43,11 +41,11 @@ body{--paper:#faf7ee;--ink:#003f46;background:var(--paper);color:var(--ink)}
 .snap span{font:600 14px/1.3 Arial}.mosaic{grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(150px,16vw,230px))}
 .mosaic .snap{aspect-ratio:auto}.mosaic .snap:first-child{grid-row:span 2}.mosaic .snap:first-child span{font-size:20px}
 #ship,#land{padding:32px 0 0}
-.perks section{padding:18px 16px;background:#84999720;border-top:2px solid currentColor}.perks h4{margin:0 0 10px}.source{text-decoration:underline}
+.perks section{padding:18px 16px;background:#84999720;border-top:2px solid currentColor}.perks h4{margin:0 0 10px}
 .itinerary{padding:16px 0;border-top:1px solid #819e9d80}.itinerary small{display:inline-block;margin-right:16px}.itinerary p{max-width:none;margin:10px 0}.itinerary button[data-port]{text-decoration:underline;text-underline-offset:4px;padding:5px 1px;font-weight:bold}.itinerary span{font-size:14px}.xwrap .wa{margin:12px 0}
 {display:grid;grid-template-columns:55fr 45fr;align-items:center;margin:30px 0 64px}
 dialog{padding:0;border:none;color:white;background:#0b1620;width:min(95vw,1090px);max-width:98vw;border-radius:12px}dialog::backdrop{background:#03131be8}body:has(dialog[open]){overflow:hidden}
 figure{margin:0}figure img{width:100%;height:66vh;object-fit:contain;background:#000}figcaption{text-align:center;padding:6px 15px}.xwrap dialog button{background:#20374c;width:48px;height:48px;font-size:26px;border-radius:50%}.close{position:absolute;top:10px;right:10px}.step{display:flex;justify-content:center;align-items:center;gap:26px;padding:10px}
-@media(max-width:1000px){.atlasGrid,.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}.postcards,.perks{grid-template-columns:1fr 1fr}.mosaic{grid-template-columns:1fr 1fr}.mosaic .snap:first-child{grid-column:span 2}.mosaic .snap:not(:first-child){aspect-ratio:1.6}}
-@media(max-width:650px){.shortcuts a,.fleetTabs button{font-size:12px;padding:10px}.shortcuts,.fleetTabs{gap:5px}.atlasGrid,.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.perks{display:block}.perks section{margin-bottom:12px}.postcards,.atlasGrid,.thumbs,.mosaic{gap:7px}.snap span,.atlasGrid span{padding:32px 8px 10px}.snap span{font-size:12px}.atlasGrid small{font-size:9px}.atlasGrid button,.thumbs .snap,.postcards .snap{aspect-ratio:.88}{margin-bottom:20px}.mosaic{grid-template-rows:repeat(2,110px)}.itinerary small{display:block;margin-bottom:10px}.xwrap h2{font-size:34px}.xwrap .notice{font-size:13px}.step{padding:5px}figure img{height:60vh}}
+@media(max-width:1000px){.atlasGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.postcards,.perks{grid-template-columns:1fr 1fr}.mosaic{grid-template-columns:1fr 1fr}.mosaic .snap:first-child{grid-column:span 2}.mosaic .snap:not(:first-child){aspect-ratio:1.6}}
+@media(max-width:650px){.shortcuts a,.fleetTabs button{font-size:12px;padding:10px}.shortcuts,.fleetTabs{gap:5px}.atlasGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.perks{display:block}.perks section{margin-bottom:12px}.postcards,.atlasGrid,.mosaic{gap:7px}.snap span,.atlasGrid span{padding:32px 8px 10px}.snap span{font-size:12px}.atlasGrid small{font-size:9px}.atlasGrid button,.postcards .snap{aspect-ratio:.88}{margin-bottom:20px}.mosaic{grid-template-rows:repeat(2,110px)}.itinerary small{display:block;margin-bottom:10px}.xwrap h2{font-size:34px}.xwrap .notice{font-size:13px}.step{padding:5px}figure img{height:60vh}}
 @media(prefers-reduced-motion:reduce){.atlasGrid img,.snap img{transition:none}}

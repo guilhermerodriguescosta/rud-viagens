@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 const pagePath = '/roteiros/cruzeiros.html';
-const company = id => '#' + id;
 
 test('apresenta metadados e orientação de cruzeiros na página interna', async ({ page }) => {
   await page.goto(pagePath);
@@ -15,12 +14,8 @@ test('apresenta metadados e orientação de cruzeiros na página interna', async
   }
 });
 
-test('abre as duas âncoras públicas e oferece os retornos', async ({ page }) => {
-  for (const id of ['msc', 'costa']) {
-    await page.goto(pagePath + '#' + id);
-    await expect(page.locator(company(id))).toHaveCount(1);
-    await expect(page.locator(company(id))).toBeInViewport();
-  }
+test('oferece retorno ao catálogo e à home', async ({ page }) => {
+  await page.goto(pagePath);
   await expect(page.getByTestId('voltar-cruzeiros-catalogo')).toHaveAttribute('href', '../destinos.html');
   await page.getByTestId('voltar-cruzeiros-home').click();
   await expect(page).toHaveURL(/\/index\.html#cruzeiros$/);
@@ -28,10 +23,9 @@ test('abre as duas âncoras públicas e oferece os retornos', async ({ page }) =
 
 test('mostra navios, roteiros e destinos da MSC e da Costa', async ({ page }) => {
   await page.goto(pagePath);
-  for (const id of ['msc', 'costa']) {
-    const section = page.locator(company(id));
-    await section.locator('[data-ship]').first().click();
-    await expect(page.locator('#ship h2')).toContainText(id==='msc'?'MSC':'Costa');
+  for (const name of ['MSC Virtuosa', 'Costa Diadema']) {
+    await page.locator('.fleetTabs').getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('#ship h2')).toHaveText(name);
     await expect(page.locator('#ship .cruise-route').first()).toContainText('Santos');
     await expect(page.locator('#ship [data-port]').first()).toBeVisible();
     await expect(page.locator('#ship').getByTestId('cruise-photo-card').first()).toBeVisible();
@@ -74,12 +68,10 @@ test.describe('toque na galeria', () => {
   });
 });
 
-test('preserva âncoras, retornos e contato quando o catálogo falha', async ({ page }) => {
-  const unavailable = 'Opções desta companhia indisponíveis no momento.';
+test('preserva retornos e contato quando o catálogo falha', async ({ page }) => {
   await page.route('**/catalog.js?*', route => route.abort());
   await page.goto(pagePath);
-  await expect(page.locator('#msc')).toContainText(unavailable);
-  await expect(page.locator('#costa')).toContainText(unavailable);
+  await expect(page.locator('.fleetTabs button')).toHaveCount(0);
   await expect(page.getByTestId('voltar-cruzeiros-home')).toBeVisible();
   await expect(page.getByTestId('voltar-cruzeiros-catalogo')).toBeVisible();
   await expect(page.getByTestId('contato-cruzeiros-pagina')).toHaveAttribute('href', /^https:\/\/wa\.me\//);
@@ -89,6 +81,6 @@ test('preserva âncoras, retornos e contato quando o catálogo falha', async ({ 
     await route.fulfill({ response, body: await response.text() + '\nRUD_CATALOG.cruiseCompanies[0].ships = []; RUD_CATALOG.cruiseCompanies[0].routes = [];\n' });
   });
   await page.reload();
-  await expect(page.locator('#msc')).toContainText(unavailable);
-  await expect(page.locator('#costa [data-ship]').first()).toBeVisible();
+  await expect(page.locator('.fleetTabs button')).toHaveCount(1);
+  await expect(page.locator('#ship h2')).toHaveText('Costa Diadema');
 });

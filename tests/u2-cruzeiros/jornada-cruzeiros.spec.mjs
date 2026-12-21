@@ -6,7 +6,10 @@ test('percorre home, cruzeiros, galeria e contato sem erros de recursos locais',
   const local = url => new URL(url).hostname === '127.0.0.1';
 
   page.on('requestfailed', request => {
-    if (local(request.url())) problems.push(request.url() + ': ' + request.failure()?.errorText);
+    const failure = request.failure()?.errorText;
+    // O navegador pode cancelar imagens sob demanda ao sair da página.
+    if (request.resourceType() === 'image' && failure === 'net::ERR_ABORTED') return;
+    if (local(request.url())) problems.push(request.url() + ': ' + failure);
   });
   page.on('response', response => {
     if (!local(response.url())) return;
@@ -19,17 +22,23 @@ test('percorre home, cruzeiros, galeria e contato sem erros de recursos locais',
   await page.locator('#cruzeiros img').evaluate(img => img.decode());
   await page.getByTestId('conhecer-cruzeiros').click();
   await expect(page).toHaveURL(/\/roteiros\/cruzeiros\.html$/);
-  await page.getByTestId('atalho-cruzeiros-msc').click();
-  await expect(page).toHaveURL(/#msc$/);
-  await page.locator('#msc [data-ship]').first().click();
+  await expect(page.getByRole('link', { name: 'Navios ↓' })).toHaveAttribute('href', '#frota');
+  await expect(page.locator('.companies')).toHaveCount(0);
+  await page.getByRole('button', { name: 'MSC Virtuosa', exact: true }).first().click();
   await page.locator('#ship').getByTestId('cruise-photo-card').first().click();
   await page.getByRole('dialog').locator('img').evaluate(img => img.decode());
   const hasCredits = await page.evaluate(() => Object.values(RUD_CRUISE_PHOTO_DETAILS).flat().some(f=>f.author));
   await expect(page.locator('a[href*="creditos"]')).toHaveCount(hasCredits ? 1 : 0);
   await page.getByTestId('galeria-cruzeiros-fechar').click();
+  await page.goto('/roteiros/msc-musica.html');
+  await page.getByRole('link', { name: 'Ver navio e roteiros' }).click();
+  await expect(page.locator('#ship h2')).toHaveText('MSC Musica');
+  await page.goto('/roteiros/costa-diadema.html');
+  await page.getByRole('link', { name: 'Ver navio e roteiros' }).click();
+  await expect(page.locator('#ship h2')).toHaveText('Costa Diadema');
   const [popup] = await Promise.all([
     page.waitForEvent('popup'),
-    page.getByTestId('contato-cruzeiros-costa').click()
+    page.locator('#ship').getByRole('link', { name: 'Conversar sobre a Costa Cruzeiros no WhatsApp' }).click()
   ]);
   await popup.waitForLoadState();
   expect(new URL(popup.url()).searchParams.get('text')).toMatch(/Costa/);

@@ -26,7 +26,7 @@ function renderCruiseCompanies() {
   const country=p=>p==='Buenos Aires'?'Argentina':['Punta del Este','Montevidéu'].includes(p)?'Uruguai':'Brasil';
   const portPhoto=(p,i=0)=>RUD_CRUISE_PHOTOS.destinations[p]?.[i] || '';
   const lazy=(url,alt='')=>`<img loading="lazy" src="${esc(url)}" alt="${esc(alt)}">`;
-  const shipButton=(s,label=s)=>`<button data-ship="${ships.indexOf(s)}">${esc(label)} ↗</button>`;
+  const shipButton=(s,label=s)=>`<button data-ship="${ships.indexOf(s)}">${esc(label)}</button>`;
   const placeButton=p=>!places.includes(p)?esc(p):`<button data-port="${places.indexOf(p)}">${esc(p)}</button>`;
   const status=r=>r.ship==='MSC Virtuosa'&&r.nights===3?'Saída já realizada em dezembro de 2026':r.note?'Especial de Réveillon · confirmar programação':'Consultar saídas com a Rud';
   function routeList(list,showShip){
@@ -35,17 +35,16 @@ function renderCruiseCompanies() {
       <p>Santos → ${r.ports.slice(1,-1).map(placeButton).join(' → ')} → Santos</p><span>${status(r)}</span></div>`).join('');
   }
   const tabs=ships.map(s=>shipButton(s)).join('');
-  const gallery=(s,i,label='')=>`<button class="snap" data-testid="cruise-photo-card" data-pic="${ships.indexOf(s)}:${i}" aria-label="Ampliar ${esc(frota[s].fotos[i].t)}">${lazy(photo(s,i))}${label?'<span>'+esc(label)+'</span>':''}</button>`;
+  const gallery=(s,i,label,accessibleLabel='Ampliar '+frota[s].fotos[i].t)=>`<button class="snap" data-testid="cruise-photo-card" data-pic="${ships.indexOf(s)}:${i}" aria-label="${esc(accessibleLabel)}">${lazy(photo(s,i))}<span>${esc(label)}</span></button>`;
   function shipView(s){
     const info=frota[s], co=companies.find(c=>c.ships.some(v=>v.name===s));
     const group=unique(info.fotos.map(f=>f.g));
+    const allPhotos='Ver todas as '+info.fotos.length+' fotos';
     return `<small>${esc(co.name)} / ${season}</small><h2>${esc(s)}</h2>
-      <div class="mosaic">${[0,...group.slice(1,5).map(g=>info.fotos.find(f=>f.g===g).i)].map((i,n)=>gallery(s,i,n===0?'Ver '+info.fotos.length+' fotos ↗':info.fotos[i].g)).join('')}</div>
-      <details class="album"><summary>Explorar os ambientes · ${info.fotos.length} fotos</summary>
-      ${group.map(g=>`<h3>${esc(g)}</h3><div class="thumbs">${info.fotos.filter(f=>f.g===g).map(f=>gallery(s,f.i,f.t)).join('')}</div>`).join('')}</details>
+      <div class="mosaic">${gallery(s,0,allPhotos,allPhotos)}
+      ${group.slice(1,5).map(g=>gallery(s,info.fotos.find(f=>f.g===g).i,g)).join('')}</div>
       <h3>O que fazer a bordo</h3><div class="perks">${info.destaques.map(d=>`<section><h4>${esc(d.t)}</h4><p>${esc(d.d)}</p></section>`).join('')}</div>
-      <p>Algumas atividades podem exigir reserva ou pagamento à parte. <a class="source" href="${esc(info.fonte)}" target="_blank" rel="noopener">Consultar a companhia ↗</a></p>
-      <h3>Roteiros de ${esc(s)}</h3>${routeList(ofShip(s),false)}${cruiseContactLink(co)}`;
+      <h3>Roteiros de ${esc(s)}</h3>${routeList(ofShip(s),false)}${cruiseContactLink(co,true)}`;
   }
   function portView(p){
     return `<small>${country(p)} / Escala</small><h2>${esc(p)}</h2>
@@ -56,26 +55,19 @@ function renderCruiseCompanies() {
   const intro=`<small>Santos, SP &nbsp; / &nbsp; ${season}</small>`;
   const atlas=`<section id="atlas">${intro}<h2>Para onde o mar leva você?</h2>
     <p>Dez escalas no Brasil, Uruguai e Argentina. Escolha um lugar para ver as paradas, os navios e as fotos.</p>
-    <div class="atlasGrid">${places.map((p,i)=>`<button data-port="${i}">${lazy(portPhoto(p))}<span><small>${country(p)} · ${unique(ofPort(p).map(r=>r.ship)).length} ${unique(ofPort(p).map(r=>r.ship)).length===1?"navio":"navios"}</small>${esc(p)} ↗</span></button>`).join('')}</div>
+    <div class="atlasGrid">${places.map((p,i)=>`<button data-port="${i}">${lazy(portPhoto(p))}<span><small>${country(p)} · ${unique(ofPort(p).map(r=>r.ship)).length} ${unique(ofPort(p).map(r=>r.ship)).length===1?"navio":"navios"}</small>${esc(p)}</span></button>`).join('')}</div>
     <div id="land" tabindex="-1">${portView(places[0])}</div></section>`;
 
   main.querySelector('#season').textContent='Santos, SP / Temporada '+season;
   if (!routes.length) main.querySelector('#availability').textContent='Sem saídas confirmadas para '+season+'. Consulte a Rud.';
   main.querySelector('.fleetTabs').innerHTML=tabs;
-  main.querySelector('#ship').innerHTML=ships.length ? shipView(ships[0]) : '';
+  const requestedShip = new URLSearchParams(window.location.search).get('navio');
+  const initialShip = Math.max(0, ships.indexOf(requestedShip));
+  main.querySelector('#ship').innerHTML=ships.length ? shipView(ships[initialShip]) : '';
   main.querySelector('#destinations').innerHTML=atlas;
-  for(const co of companies){
-    const slot=document.getElementById(co.id)?.querySelector('[data-cruise-company-content]');
-    const names=ships.filter(s=>co.ships.some(v=>v.name===s));
-    if(!slot || !names.length) continue;
-    const box=document.createElement('div');
-    box.setAttribute('data-cruise-company-content','');
-    box.innerHTML='<div class="byCompany">'+names.map(s=>shipButton(s)).join('')+'</div>'+cruiseContactLink(co,true);
-    slot.replaceWith(box);
-  }
   const ship=main.querySelector('#ship'),land=main.querySelector('#land'),dialog=main.querySelector('dialog');
   const active=(sel,id)=>main.querySelectorAll(sel).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===id)));
-  active('.fleetTabs button',0);
+  active('.fleetTabs button',initialShip);
   active('.atlasGrid button',0);
   let images=[],index=0,owner='',startX;
   function show(n){
