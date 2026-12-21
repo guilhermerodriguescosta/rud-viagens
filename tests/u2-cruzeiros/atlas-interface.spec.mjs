@@ -48,8 +48,15 @@ test('abre as dez escalas e suas seis imagens',async ({page})=>{
   for(const button of await page.locator('.atlasGrid button').all()){
     await button.click();
     await expect(page.locator('#land .postcards button')).toHaveCount(6);
-    await page.locator('.postcards button').first().click();
-    await expect(page.getByRole('dialog').locator('img')).toBeVisible();
+    const cards = page.locator('.postcards button');
+    await expect(cards.first().locator('img')).toHaveAttribute('src', await button.locator('img').getAttribute('src'));
+    for (const card of await cards.all()) {
+      await card.locator('img').evaluate(img => { img.loading = 'eager'; return img.decode(); });
+    }
+    await cards.first().click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.locator('img')).toBeVisible();
+    await expect(dialog.getByRole('link')).toHaveCount(0);
     await page.keyboard.press('Escape');
   }
 });

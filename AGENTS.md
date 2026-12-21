@@ -71,3 +71,9 @@ de cada diretiva. Quando incluir `aidlc-viajante-agent`, aplique
 de requisitos, na validação do design e na entrega com QA. Apresente as ressalvas para
 decisão humana, uma por vez. Use `$viajante` para consultas avulsas.
 Ao atualizar o AI-DLC, siga a [verificação de integração](tests/aidlc/README.md).
+
+## Rud Viagens — fotos no site
+
+Não exiba créditos, autores, licenças ou referências de fotos na interface do
+site, inclusive nas galerias e nas legendas. Use as legendas para identificar
+o local ou o que a foto mostra.

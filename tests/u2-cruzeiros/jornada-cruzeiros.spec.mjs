@@ -27,8 +27,7 @@ test('percorre home, cruzeiros, galeria e contato sem erros de recursos locais',
   await page.getByRole('button', { name: 'MSC Virtuosa', exact: true }).first().click();
   await page.locator('#ship').getByTestId('cruise-photo-card').first().click();
   await page.getByRole('dialog').locator('img').evaluate(img => img.decode());
-  const hasCredits = await page.evaluate(() => Object.values(RUD_CRUISE_PHOTO_DETAILS).flat().some(f=>f.author));
-  await expect(page.locator('a[href*="creditos"]')).toHaveCount(hasCredits ? 1 : 0);
+  await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(0);
   await page.getByTestId('galeria-cruzeiros-fechar').click();
   await page.goto('/roteiros/msc-musica.html');
   await page.getByRole('link', { name: 'Ver navio e roteiros' }).click();

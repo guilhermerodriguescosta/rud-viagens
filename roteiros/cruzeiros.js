@@ -21,8 +21,6 @@ function renderCruiseCompanies() {
   const companies=RUD_CATALOG.cruiseCompanies || [];
   const {ships, routes, season, ofShip, ofPort}=cruiseAtlas(companies);
   const places=Object.keys(RUD_CRUISE_PHOTO_DETAILS);
-  const hasCredits=places.some(p=>RUD_CRUISE_PHOTO_DETAILS[p].some(f=>f.author));
-  const credits=hasCredits?'<a data-testid="galeria-cruzeiros-creditos" href="cruzeiros-creditos.html">Créditos das fotos</a>':'';
   const country=p=>p==='Buenos Aires'?'Argentina':['Punta del Este','Montevidéu'].includes(p)?'Uruguai':'Brasil';
   const portPhoto=(p,i=0)=>RUD_CRUISE_PHOTOS.destinations[p]?.[i] || '';
   const lazy=(url,alt='')=>`<img loading="lazy" src="${esc(url)}" alt="${esc(alt)}">`;
@@ -72,10 +70,8 @@ function renderCruiseCompanies() {
   let images=[],index=0,owner='',startX;
   function show(n){
     index=(n+images.length)%images.length;
-    const [url,title,credit]=images[index];
-    const byline = credit?.author && /^https?:/.test(credit.source) && /^https?:/.test(credit.licenseUrl)
-      ? ' · <a href="'+esc(credit.source)+'">'+esc(credit.author)+'</a> / <a href="'+esc(credit.licenseUrl)+'">'+esc(credit.license)+'</a>' : '';
-    dialog.querySelector('figure').innerHTML=img(url,title)+'<figcaption>'+esc(owner)+' · '+esc(title)+byline+' '+credits+'</figcaption>';
+    const [url,title]=images[index];
+    dialog.querySelector('figure').innerHTML=img(url,title)+'<figcaption>'+esc(owner)+' · '+esc(title)+'</figcaption>';
     dialog.querySelector('.step span').textContent=(index+1)+' de '+images.length;
   }
   dialog.querySelector('.close').onclick=()=>dialog.close();
@@ -95,7 +91,7 @@ function renderCruiseCompanies() {
     }else if(pic||scene){
       const [k,n]=(pic||scene).split(':').map(Number);
       owner=pic?ships[k]:places[k];
-      images=pic?frota[owner].fotos.map(f=>[photo(owner,f.i),f.t]):RUD_CRUISE_PHOTO_DETAILS[owner].map((f,i)=>[portPhoto(owner,i),f.label,f]);
+      images=pic?frota[owner].fotos.map(f=>[photo(owner,f.i),f.t]):RUD_CRUISE_PHOTO_DETAILS[owner].map((f,i)=>[portPhoto(owner,i),f.label]);
       show(n);dialog.showModal();
     }
   };

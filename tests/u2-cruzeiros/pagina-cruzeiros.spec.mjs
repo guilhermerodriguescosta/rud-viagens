@@ -63,8 +63,6 @@ test.describe('toque na galeria', () => {
     await expect(dialog.locator('img')).toBeVisible();
     await page.getByTestId('galeria-cruzeiros-fechar').tap();
     await expect(dialog).toBeHidden();
-    const hasCredits = await page.evaluate(() => Object.values(RUD_CRUISE_PHOTO_DETAILS).flat().some(f=>f.author));
-  await expect(page.locator('a[href*="creditos"]')).toHaveCount(hasCredits ? 1 : 0);
   });
 });
 

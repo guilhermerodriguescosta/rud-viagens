@@ -117,11 +117,11 @@ const RUD_CRUISE_PHOTOS = {
   destinations: {
     "Búzios": [
         "../assets/galerias/cruzeiros-turisticos/buzios/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-2.webp",
+        "../assets/galerias/cruzeiros-turisticos/buzios/foto-6.webp",
         "../assets/galerias/cruzeiros-turisticos/buzios/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-4.webp",
         "../assets/galerias/cruzeiros-turisticos/buzios/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-6.webp"
+        "../assets/galerias/cruzeiros-turisticos/buzios/foto-2.webp",
+        "../assets/galerias/cruzeiros-turisticos/buzios/foto-4.webp"
     ],
     "Punta del Este": [
         "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-1.webp",
@@ -133,11 +133,11 @@ const RUD_CRUISE_PHOTOS = {
     ],
     "Ilhabela": [
         "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-4.webp",
+        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-6.webp",
         "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-6.webp"
+        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-2.webp",
+        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-4.webp",
+        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-3.webp"
     ],
     "Buenos Aires": [
         "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-1.webp",
@@ -148,10 +148,10 @@ const RUD_CRUISE_PHOTOS = {
         "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-6.webp"
     ],
     "Montevidéu": [
+        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-4.webp",
         "../assets/galerias/cruzeiros-turisticos/montevideo/foto-1.webp",
         "../assets/galerias/cruzeiros-turisticos/montevideo/foto-2.webp",
         "../assets/galerias/cruzeiros-turisticos/montevideo/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-4.webp",
         "../assets/galerias/cruzeiros-turisticos/montevideo/foto-5.webp",
         "../assets/galerias/cruzeiros-turisticos/montevideo/foto-6.webp"
     ],
@@ -164,8 +164,8 @@ const RUD_CRUISE_PHOTOS = {
         "../assets/galerias/cruzeiros-turisticos/salvador/foto-6.webp"
     ],
     "Maceió": [
-        "../assets/galerias/cruzeiros-turisticos/maceio/foto-1.webp",
         "../assets/galerias/cruzeiros-turisticos/maceio/foto-2.webp",
+        "../assets/galerias/cruzeiros-turisticos/maceio/foto-1.webp",
         "../assets/galerias/cruzeiros-turisticos/maceio/foto-3.webp",
         "../assets/galerias/cruzeiros-turisticos/maceio/foto-4.webp",
         "../assets/galerias/cruzeiros-turisticos/maceio/foto-5.webp",
@@ -188,11 +188,11 @@ const RUD_CRUISE_PHOTOS = {
         "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-6.webp"
     ],
     "Itajaí": [
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-3.webp",
         "../assets/galerias/cruzeiros-turisticos/itajai/foto-4.webp",
+        "../assets/galerias/cruzeiros-turisticos/itajai/foto-3.webp",
+        "../assets/galerias/cruzeiros-turisticos/itajai/foto-1.webp",
         "../assets/galerias/cruzeiros-turisticos/itajai/foto-5.webp",
+        "../assets/galerias/cruzeiros-turisticos/itajai/foto-2.webp",
         "../assets/galerias/cruzeiros-turisticos/itajai/foto-6.webp"
     ]
 }
@@ -201,11 +201,11 @@ const RUD_CRUISE_PHOTOS = {
 const RUD_CRUISE_PHOTO_DETAILS = {
   "Búzios": [
     {"label": "Praia da Azeda"},
-    {"label": "Praia de Geribá"},
+    {"label": "Rua das Pedras"},
     {"label": "Praia da Ferradura"},
-    {"label": "Praia de João Fernandes"},
     {"label": "Orla Bardot e estátua de Brigitte Bardot"},
-    {"label": "Rua das Pedras"}
+    {"label": "Praia de Geribá"},
+    {"label": "Praia de João Fernandes"}
   ],
   "Punta del Este": [
     {"label": "La Mano, Playa Brava"},
@@ -217,25 +217,25 @@ const RUD_CRUISE_PHOTO_DETAILS = {
   ],
   "Ilhabela": [
     {"label": "Praia do Jabaquara"},
-    {"label": "Praia do Bonete"},
-    {"label": "Praia de Castelhanos"},
-    {"label": "Praia do Curral"},
+    {"label": "Centro histórico e Igreja Matriz"},
     {"label": "Praia do Perequê"},
-    {"label": "Centro histórico e Igreja Matriz"}
+    {"label": "Praia do Bonete"},
+    {"label": "Costão da Praia do Curral"},
+    {"label": "Praia de Castelhanos"}
   ],
   "Buenos Aires": [
     {"label": "Casa Rosada e Plaza de Mayo"},
     {"label": "Obelisco"},
     {"label": "Caminito, La Boca"},
-    {"label": "Puerto Madero e Puente de la Mujer"},
+    {"label": "Puente de la Mujer, Puerto Madero"},
     {"label": "Teatro Colón"},
     {"label": "Floralis Genérica e Recoleta"}
   ],
   "Montevidéu": [
+    {"label": "Teatro Solís"},
     {"label": "Plaza Independencia e Palacio Salvo"},
     {"label": "Rambla de Pocitos"},
     {"label": "Mercado del Puerto"},
-    {"label": "Teatro Solís"},
     {"label": "Puerta de la Ciudadela"},
     {"label": "Playa Ramírez"}
   ],
@@ -248,8 +248,8 @@ const RUD_CRUISE_PHOTO_DETAILS = {
     {"label": "Mercado Modelo"}
   ],
   "Maceió": [
-    {"label": "Praia de Ponta Verde"},
     {"label": "Farol de Ponta Verde"},
+    {"label": "Praia de Ponta Verde"},
     {"label": "Orla de Pajuçara"},
     {"label": "Vista panorâmica de Pajuçara"},
     {"label": "Orla de Jatiúca"},
@@ -272,11 +272,11 @@ const RUD_CRUISE_PHOTO_DETAILS = {
     {"label": "Barra Sul e passarela"}
   ],
   "Itajaí": [
-    {"label": "Praia Brava"},
-    {"label": "Praia de Cabeçudas"},
-    {"label": "Igreja Matriz do Santíssimo Sacramento"},
     {"label": "Molhes da Barra e farol"},
+    {"label": "Igreja Matriz do Santíssimo Sacramento"},
+    {"label": "Praia Brava"},
     {"label": "Mercado Público"},
+    {"label": "Praia de Cabeçudas"},
     {"label": "Bico do Papagaio"}
   ]
 };

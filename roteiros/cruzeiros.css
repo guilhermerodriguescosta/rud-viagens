@@ -8,7 +8,7 @@ body{--paper:#faf7ee;--ink:#003f46;background:var(--paper);color:var(--ink)}
 .xwrap p{margin:8px 0 20px;max-width:65ch}
 .xwrap button{cursor:pointer}.xwrap #guia{max-width:66ch}
 .wa{display:inline-block;padding:14px 21px;background:var(--ink);color:var(--paper);font:bold 14px/1.3 Arial;border-radius:5px}
-.xwrap a:hover,figcaption a{text-decoration:underline}
+.xwrap a:hover{text-decoration:underline}
 .end{justify-content:space-between;padding:30px 0}
 .xwrap [tabindex]{scroll-margin-top:14px}
 .xwrap :focus-visible{outline:3px solid #e76115;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
@@ -34,6 +34,9 @@ body{--paper:#faf7ee;--ink:#003f46;background:var(--paper);color:var(--ink)}
 .atlasGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
 .atlasGrid button,.xwrap .snap{isolation:isolate;overflow:hidden;position:relative;display:flex;align-items:end;aspect-ratio:1.08;background:#07323c;color:white;border-radius:12px;text-align:left}
 .xwrap .snap{aspect-ratio:1.45}.atlasGrid img,.snap img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+/* Preserve o farol e o topo dos monumentos nos cartões recortados. */
+#atlas img[src$="/itajai/foto-4.webp"]{object-position:right center}
+.postcards img[src$="/buenos-aires/foto-2.webp"],.postcards img[src$="/punta-del-este/foto-6.webp"]{object-position:center top}
 .atlasGrid button:hover img,.snap:hover img{transform:scale(1.05)}
 .atlasGrid span,.snap span{width:100%;padding:50px 14px 16px;background:linear-gradient(transparent,#031923ea 60%);font:bold clamp(19px,1.7vw,27px)/1.15 Georgia;overflow-wrap:anywhere}
 .atlasGrid small{display:block;font-size:10px;letter-spacing:.07em;margin-bottom:5px}
