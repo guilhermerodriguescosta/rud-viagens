@@ -79,3 +79,5 @@ intenção de contratar, independentemente da nota.
 
 <!-- Project-specific corrections from human feedback. -->
 <!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
+
+- ALWAYS considerar que o prazo de entrega não é relevante para a RUD Viagens. Planejar as intents sem solicitar datas de entrega, salvo se o responsável indicar um prazo específico. (learned 2026-12-20)

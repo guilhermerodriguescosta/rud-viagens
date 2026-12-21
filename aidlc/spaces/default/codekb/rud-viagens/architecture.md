@@ -1,39 +1,44 @@
 ## Architecture Analysis
 
 ### System Overview
-Site de múltiplas páginas servido por arquivos. O navegador combina marcação e dados locais. O servidor Node do projeto atende testes.
+O navegador carrega documentos estáticos, lê dados locais e monta os cartões no DOM. Não há camada própria de persistência ou serviço de negócios no servidor.
 
 ### Architectural Style
-HTML com conteúdo editorial por rota e enriquecimento via scripts clássicos. O catálogo monta os cartões em tempo de execução. Não foi encontrada persistência de negócio no repositório.
+Site multipágina com scripts clássicos e aprimoramento progressivo. As âncoras e os retornos são HTML. Na falta de dados, as seções das companhias oferecem mensagens de indisponibilidade.
 
 ### Component Relationships
 ```mermaid
 flowchart LR
-    Catalogo --> Cartoes
-    Cartoes --> Destino
-    Destino --> Galeria
-    Destino --> Contato
-    Contato --> WhatsApp
+  H[Home] --> C[Cruzeiros]
+  D[Destinos] --> C
+  K[Catalogo] --> C
+  F[Fotos] --> C
+  C --> A[Contato]
+  A --> W[WhatsApp]
 ```
-
-O catálogo fornece cartões para a home e a lista. Cada cartão leva ao detalhe, onde se acessam fotos e contato pelo WhatsApp.
+A home e o catálogo levam ao detalhe. O detalhe combina catálogo e fotos e pede ao compositor o endereço externo.
 
 ### Data Flow
-script.js:82–167 lê RUD_CATALOG, organiza entradas em Map e insere cartões nos contêineres presentes. Na página individual, a informação vem do HTML. script.js:168–179 identifica a rota e adapta o cabeçalho. A galeria usa um diálogo e um índice local.
+A página localiza as companhias pelos IDs das seções. O código filtra cadastros incompletos, agrupa percursos, extrai os portos exceto Santos e associa galerias por nome. O diálogo armazena a seleção e o índice em memória.
 
 ### Key Design Decisions
-A mesma lógica de navegação atende várias páginas. Cruzeiros tem renderização por companhia e galeria separada. O compositor isola a criação de links de atendimento.
+O conteúdo é local. As atualizações dependem da edição dos arquivos. A ordem dos scripts com defer assegura os dados e o contato antes da montagem.
 
 ### Improvement Opportunities
-Isolar visualmente o piloto. Conferir o link de retorno nas variantes porque o nome do arquivo determina se a página pertence ao catálogo.
+Para cinco alternativas na mesma página, separar o estado de cada painel e evitar repetir IDs de seção. Manter a relação navio e roteiro antes de agrupar opções.
 
 ## Interaction Diagrams
 ```mermaid
 sequenceDiagram
-    Viajante->>Pagina: Abre destino
-    Pagina->>Compositor: Solicita contato
-    Compositor-->>Pagina: Estado e link
-    Viajante->>WhatsApp: Escolhe link ativo
+  participant V as Visitante
+  participant P as Pagina
+  participant C as Contato
+  participant W as WhatsApp
+  P->>C: Solicitar link da companhia
+  C-->>P: Estado, endereco e rotulo
+  V->>P: Escolher navio e consultar galeria
+  P-->>V: Exibir fotos locais
+  V->>P: Acionar contato disponivel
+  P->>W: Abrir conversa com texto
 ```
-
-Ao carregar a página, o script pede um contato ao compositor. O estado retornado determina se existe link acionável. A pessoa precisa escolher o link para sair do site. Sem contato válido, a página mantém uma indicação de indisponibilidade.
+O link é preparado antes do clique. A galeria é opcional. Com contato disponível, a ação abre a conversa, e o visitante decide se envia a mensagem.

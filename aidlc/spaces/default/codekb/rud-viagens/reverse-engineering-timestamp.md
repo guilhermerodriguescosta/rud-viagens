@@ -2,27 +2,28 @@
 
 ## Run Record
 
-- Date: 2026-12-18T15:14:30Z
-- Commit: 1b64f43d57ed33ad6ad64d2e31633c6f14e2c892
+- Date: 2026-12-20
+- Commit: d34eb434c9fe85c8f0dc3403672dc5afa0bf7c96
+
+A análise inclui as alterações locais presentes no momento da leitura.
 
 ## Scope of Analysis
 
 ```yaml
 scope_version: 1
 kind: full
-intent: refinamento-destinos
-fingerprint: 568c1a760bfb5290cf764db6595456d5feceeeb1
+intent: reformulacao-cruzeiros
+fingerprint: fdfe828f5ad59758a941a4f21ff6646473fac96f
 analyzed:
   paths:
     - ./
   components:
-    - Home
-    - Catálogo
-    - Destinos
-    - Contato
+    - Home e catálogo
+    - Serviços e destinos
     - Cruzeiros
-    - Serviços
-    - Proposta
+    - Galerias e imagens
+    - Atendimento
+    - Prévia de Milhas
     - Testes
 shallow:
   paths:

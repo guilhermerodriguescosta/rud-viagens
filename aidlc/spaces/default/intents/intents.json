@@ -22,5 +22,13 @@
     "scope": "bugfix",
     "status": "complete",
     "request": "496af98d"
+  },
+  {
+    "uuid": "01a29102-cad9-730d-8d8b-3ddc72410170",
+    "slug": "reformulacao-cruzeiros",
+    "dirName": "261220-reformulacao-cruzeiros",
+    "scope": "bugfix",
+    "status": "complete",
+    "request": "d4a545b5"
   }
 ]

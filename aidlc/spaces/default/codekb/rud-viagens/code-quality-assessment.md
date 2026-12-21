@@ -1,13 +1,15 @@
-# Qualidade do código
+# Qualidade e riscos
 
-## Cobertura observada
-18 arquivos de especificações em cinco grupos. A prévia verifica abas e rolagem. U1 cobre menu, consultoria e contato. U2 cobre cruzeiros. U3 cobre passagens e roteiro. U4 verifica home, catálogo, atendimento, qualidade e rede. Em tests/u4-aventuras-catalogo/qualidade.spec.mjs:59, Lençóis integra a verificação de metadados. O teste de atendimento intercepta wa.me para evitar envio real.
+## Test Coverage
+Há 19 arquivos de especificações Playwright. São quatro de home e consultoria, quatro de Cruzeiros, quatro de passagens e experiência, cinco de aventuras e catálogo e um para cada conjunto de propostas de Milhas e refinamento dos destinos. A configuração usa Chromium e preserva rastros de falha. Não há percentual de cobertura configurado. A análise foi estática e não executou testes.
 
-Não foram executados testes, compilação ou medição de cobertura. Não há configuração visível de lint, integração contínua ou cobertura percentual. A documentação de imagens inclui assets/galerias/CREDITOS.md.
+Em tests/u2-cruzeiros, contato-cruzeiros verifica mensagens específicas, alternativas e número inválido. home-cruzeiros cobre menu e dimensões. jornada-cruzeiros percorre a galeria e o contato. pagina-cruzeiros cobre âncoras, conteúdo e retorno do foco.
 
-## Riscos para o piloto
-1. script.js:169 substitui o cabeçalho e compara o nome do arquivo a uma lista fixa. Uma variante pode voltar para Experiências em vez de Todos os destinos. Verificar cada retorno.
-2. O contato de aventuras no corpo fornece a mensagem do cabeçalho. Validar ambos e conferir o comportamento sem compositor.
-3. A página de Lençóis está em uma linha. Alterações editoriais extensas dificultam a revisão. Algumas descrições de fotos só indicam o número da imagem. Conferir cada texto alternativo com a foto.
-4. A galeria usa estilos injetados e diálogo compartilhado. Conferir teclado, toque e fechamento. O servidor local limita os formatos de caminho dentro de roteiros/ a arquivos diretos HTML, CSS ou JS.
-5. Mudanças globais podem afetar a home e o catálogo. Repetir a jornada nos dois tamanhos de tela antes da adaptação.
+## Linting, CI/CD e documentação
+Não foram encontradas configuração de lint, rotina de integração contínua ou documentação geral em README na raiz. Há comentários locais e créditos de imagens em assets/galerias/CREDITOS.md. O arquivo não comprova direitos para novas imagens.
+
+## Technical Debt
+1. A chave de distinctRoutes em roteiros/cruzeiros.js ignora ship. O percurso de três noites Santos–Búzios–Santos ocorre em quatro navios MSC. Preservar os quatro vínculos ao apresentar comparações.
+2. script.js e contato-whatsapp.js contêm o telefone. Verificar os dois caminhos em qualquer mudança de canal.
+3. A raiz e o diálogo de Cruzeiros são únicos. Testar troca de painéis, foco, nomes de âncoras e ausência de sobreposição se forem criadas cinco alternativas.
+4. O servidor de teste aceita somente caminhos previstos. Validar que a prévia abre diretamente e que os recursos relativos continuam acessíveis.

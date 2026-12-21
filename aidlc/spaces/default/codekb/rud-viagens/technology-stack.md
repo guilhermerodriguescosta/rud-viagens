@@ -1,7 +1,10 @@
 # Tecnologias
 
-- HTML em português brasileiro, CSS responsivo e JavaScript nativo. styles.css inclui regras em 440, 760 e 1000 px e para preferência de movimento reduzido.
-- DOM, Map, URLSearchParams e dialog no navegador. Mídia em JPEG, PNG, WebP e SVG.
-- Node.js com módulos ES para o servidor de testes. Nenhuma versão de execução fixada em package.json.
-- npm com @playwright/test, playwright e playwright-core em 1.66.0 conforme package-lock.json. Chromium é o navegador configurado.
-- CNAME declara rudviagens.com. Os arquivos de configuração não comprovam o estado da publicação.
+## Produção
+HTML em português brasileiro, CSS com consultas de mídia e JavaScript clássico executado pelo navegador. O código usa dialog, URLSearchParams, Set, atributos data-*, eventos de teclado e toque. Os arquivos de imagem incluem JPEG, WebP e SVG. Não há framework de interface ou compilador declarado.
+
+## Desenvolvimento
+O pacote privado rud-viagens usa npm e package-lock.json. A dependência @playwright/test e suas dependências playwright e playwright-core estão na versão 1.66.0. O servidor e a configuração usam módulos ES do Node.js. O projeto não fixa uma versão local do Node no manifesto.
+
+## Hospedagem
+CNAME registra rudviagens.com e .nojekyll acompanha o conteúdo estático. Esses arquivos não confirmam qual revisão está publicada.
