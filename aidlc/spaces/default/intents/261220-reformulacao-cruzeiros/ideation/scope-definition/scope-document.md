@@ -20,6 +20,10 @@ Contar uma vez cada solicitação explícita de orçamento de cruzeiro recebida 
 
 Com a baixa atividade atual, os períodos de comparação ficam em aberto. Não há meta numérica ou exigência de comprovar crescimento para aceitar a entrega. [Q5]
 
+## R-02 — Temporada de Cruzeiros
+
+Em todas as cinco propostas e na versão escolhida, usar a temporada formada pelo ano corrente e pelo ano seguinte. Em 2026, exibir 2026/2027. Em 2027, exibir 2027/2028. A referência muda a cada virada de ano. Aplicar a mesma temporada à MSC e à Costa. Se faltar confirmação para o período, sinalizar a lacuna sem apresentar dados de outra temporada como atuais.
+
 ## Fluxo de valor
 
 **Avaliação** — Acervo e fontes oficiais → cinco alternativas navegáveis numa página separada → avaliação das cinco pelo solicitante → escolha de uma → aplicação e verificação na página oficial.

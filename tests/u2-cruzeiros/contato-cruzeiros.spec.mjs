@@ -20,9 +20,9 @@ for (const { id, path, label, message } of [
   { id: 'home', path: homePath, label: 'Quero encontrar meu próximo cruzeiro',
     message: 'Olá! Quero ajuda para escolher meu próximo cruzeiro.' },
   { id: 'msc', path: cruisePath, label: 'Conversar sobre a MSC Cruzeiros no WhatsApp',
-    message: 'Olá! Quero conhecer os cruzeiros MSC com embarque em Santos na temporada 2026/27.' },
+    message: 'Olá! Quero um orçamento de cruzeiro da MSC Cruzeiros.' },
   { id: 'costa', path: cruisePath, label: 'Conversar sobre a Costa Cruzeiros no WhatsApp',
-    message: 'Olá! Quero conhecer os cruzeiros Costa com embarque em Santos na temporada 2026/27.' }
+    message: 'Olá! Quero um orçamento de cruzeiro da Costa Cruzeiros.' }
 ]) {
   test('abre o contato oficial com o rótulo e a mensagem de ' + id, async ({ page, context }) => {
     await context.route('https://wa.me/**', route => route.fulfill({ body: 'Contato interceptado' }));

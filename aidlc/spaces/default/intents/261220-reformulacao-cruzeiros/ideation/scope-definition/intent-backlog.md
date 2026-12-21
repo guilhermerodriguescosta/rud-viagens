@@ -14,6 +14,7 @@ O percurso da escolha ao orçamento orienta a ordem de entrega. Todos os itens o
 | 4 | Must | Escolha registrada | 3 | O solicitante avalia as cinco e identifica uma única proposta vencedora. |
 | 5 | Must | Página oficial reformulada | 4 | Verificar a fidelidade à escolhida e testar os dois percursos até o contato, sem mudanças nas outras páginas oficiais. |
 | 6 | Must | Critério comercial R-01 | Q5, independente da escolha visual | Verificar no escopo que só pedidos explícitos recebidos contam, sem duplicar negociações, fixar metas ou períodos nem instalar rastreamento. |
+| 7 | Must | Temporada vigente (R-02) | 1, 2 e 3 | Nas cinco propostas e na escolhida, conferir MSC e Costa em 31/12/2026 (2026/2027) e 01/01/2027 (2027/2028). Verificar títulos, cards e mensagens de orçamento que mencionem a temporada. Dados sem confirmação devem aparecer como pendentes. |
 
 ## Fora desta versão — Won’t
 

@@ -7,7 +7,7 @@ test('apresenta metadados e orientação de cruzeiros na página interna', async
   await page.goto(pagePath);
   await expect(page).toHaveTitle('Cruzeiros nacionais e internacionais | Rud Viagens');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /navios, cabines, roteiros e contratação/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Encontre um cruzeiro para o seu jeito de viajar.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Por dentro dos navios');
   await expect(page.locator('.cruise-hero')).toContainText(/compara.+|comparar navios, cabines, roteiros e tarifas/);
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 844 });
@@ -30,17 +30,17 @@ test('mostra navios, roteiros e destinos da MSC e da Costa', async ({ page }) =>
   await page.goto(pagePath);
   for (const id of ['msc', 'costa']) {
     const section = page.locator(company(id));
-    for (const heading of ['Navios', 'Roteiros', 'Destinos']) {
-      await expect(section.getByRole('heading', { name: heading, exact: true })).toBeVisible();
-    }
-    await expect(section.locator('.cruise-route').first()).toContainText('Santos');
-    await expect(section.getByTestId('cruise-photo-card').first()).toBeVisible();
+    await section.locator('[data-ship]').first().click();
+    await expect(page.locator('#ship h2')).toContainText(id==='msc'?'MSC':'Costa');
+    await expect(page.locator('#ship .cruise-route').first()).toContainText('Santos');
+    await expect(page.locator('#ship [data-port]').first()).toBeVisible();
+    await expect(page.locator('#ship').getByTestId('cruise-photo-card').first()).toBeVisible();
   }
 });
 
 test('usa a galeria por teclado e devolve o foco ao controle de origem', async ({ page }) => {
   await page.goto(pagePath);
-  const opener = page.locator('#msc').getByTestId('cruise-photo-card').first();
+  const opener = page.locator('#ship').getByTestId('cruise-photo-card').first();
   await opener.focus();
   await page.keyboard.press('Enter');
   const dialog = page.getByRole('dialog');
@@ -57,20 +57,20 @@ test('usa a galeria por teclado e devolve o foco ao controle de origem', async (
 test.describe('toque na galeria', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test('preserva créditos e controles quando uma foto falha no celular', async ({ page }) => {
+  test('preserva controles quando uma foto falha no celular', async ({ page }) => {
     await page.route('**/01-msc-virtuosa-vista-externa.jpg', route => route.abort());
     await page.goto(pagePath);
-    await page.locator('#msc').getByRole('button', { name: 'Ver fotos do navio MSC Virtuosa' }).tap();
+    await page.locator('#ship .mosaic button').first().tap();
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByRole('status')).toHaveText('Foto indisponível.');
-    await expect(page.getByTestId('galeria-cruzeiros-creditos')).toHaveAttribute('href', 'cruzeiros-creditos.html');
+    await expect(dialog.getByRole('button', {name:'Próxima foto'})).toBeVisible();
     await page.getByTestId('galeria-cruzeiros-proxima').tap();
     await expect(dialog.locator('.cruise-carousel__count')).toHaveText(/^2 de /);
     await expect(dialog.locator('img')).toBeVisible();
     await page.getByTestId('galeria-cruzeiros-fechar').tap();
     await expect(dialog).toBeHidden();
-    await page.getByTestId('creditos-cruzeiros').tap();
-    await expect(page.getByRole('heading', { name: 'Créditos das fotos', exact: true })).toBeVisible();
+    const hasCredits = await page.evaluate(() => Object.values(RUD_CRUISE_PHOTO_DETAILS).flat().some(f=>f.author));
+  await expect(page.locator('a[href*="creditos"]')).toHaveCount(hasCredits ? 1 : 0);
   });
 });
 
@@ -90,5 +90,5 @@ test('preserva âncoras, retornos e contato quando o catálogo falha', async ({ 
   });
   await page.reload();
   await expect(page.locator('#msc')).toContainText(unavailable);
-  await expect(page.locator('#costa').getByRole('heading', { name: 'Navios', exact: true })).toBeVisible();
+  await expect(page.locator('#costa [data-ship]').first()).toBeVisible();
 });

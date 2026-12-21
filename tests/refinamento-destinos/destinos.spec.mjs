@@ -178,6 +178,45 @@ test('áreas preservadas', async ({page})=>{
       for (const href of links) {
         await expect(page.locator(`a[href="${href}"]`).first()).toBeAttached();
       }
+      if(path==='roteiros/cruzeiros'){
+        // O Atlas substituiu a página antiga. Validar a composição em qualquer clone,
+        // inclusive sem as capturas locais do refinamento anterior.
+        const header=page.locator('.route-header');
+        await expect(header.locator('.brand img')).toBeInViewport();
+        await header.locator('.brand img').evaluate(img=>img.decode());
+        for(const href of links){
+          await expect(page.locator('a[href="'+href+'"]').first()).toBeInViewport();
+        }
+        await expect(page.locator('#msc, #costa')).toHaveCount(2);
+        await expect(page.locator('.fleetTabs button')).toHaveCount(5);
+        await expect(page.locator('.atlasGrid button')).toHaveCount(10);
+        await expect(page.locator('.mosaic button')).toHaveCount(5);
+        const cover=page.locator('.mosaic img').first();
+        await expect(cover).toBeInViewport();
+        await cover.evaluate(img=>img.decode());
+        const layout=await page.evaluate(()=>{
+          const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+          const rows=['.route-header','.shortcuts','#frota','.fleetTabs','#ship','#atlas'].map(rect);
+          const controls=Array.from(document.querySelectorAll('.route-header a,.shortcuts a,.fleetTabs button,.mosaic button,.atlasGrid button'),el=>el.getBoundingClientRect());
+          return {
+            ordered:rows.every((box,i)=>!i || box.top>=rows[i-1].bottom-1),
+            inside:controls.every(box=>box.left>=0 && box.right<=innerWidth+1 && box.height>0),
+            gutter:rect('.shortcuts').left,
+            overflow:Math.max(document.body.scrollWidth,document.documentElement.scrollWidth),
+            coverWidth:rect('.mosaic img').width,
+            coverHeight:rect('.mosaic img').height,
+            columns:getComputedStyle(document.querySelector('.atlasGrid')).gridTemplateColumns.split(' ').length
+          };
+        });
+        expect(layout.ordered).toBe(true);
+        expect(layout.inside).toBe(true);
+        expect(layout.gutter).toBeGreaterThanOrEqual(14);
+        expect(layout.overflow).toBeLessThanOrEqual(width);
+        expect(layout.coverWidth).toBeGreaterThan(width*(width<=1000?0.8:0.38));
+        expect(layout.coverHeight).toBeGreaterThan(200);
+        expect(layout.columns).toBe(width<=650?2:width<=1000?3:5);
+        continue;
+      }
       const base=registro+'/.aidlc-engine/'+width+path.split('/').pop()+'PRE.png';
       // O catálogo carrega fotos sob demanda, então comparar o cabeçalho e a introdução.
       const height=path==='destinos'?360:860;

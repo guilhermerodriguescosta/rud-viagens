@@ -44,7 +44,7 @@ test('cruzeiros preservam destinatário e mensagem de cada companhia', async ({ 
   for (const [id, company] of [['msc', 'MSC'], ['costa', 'Costa']]) {
     await page.goto('/roteiros/cruzeiros.html');
     const link = page.getByTestId('contato-cruzeiros-' + id);
-    await checkContact(context, link, 'Olá! Quero conhecer os cruzeiros ' + company + ' com embarque em Santos na temporada 2026/27.');
+    await checkContact(context, link, 'Olá! Quero um orçamento de cruzeiro da ' + company + ' Cruzeiros.');
   }
 });
 

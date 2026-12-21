@@ -1,9 +1,12 @@
 # Dependências
 
-## Produção
-Não há pacote de produção declarado em package.json. A ordem dos scripts clássicos é relevante. Na home e na lista, catalog.js e contato-whatsapp.js precedem script.js. O piloto dispensa catalog.js ao carregar o detalhe diretamente. Os dados de contato em main alimentam também o cabeçalho. A galeria depende da classe gallery-grid e dos arquivos relativos de assets/.
+## Dependências internas
+Na página de Cruzeiros, a ordem declarada nas linhas 52–56 é catalog.js → cruzeiros-fotos.js → contato-whatsapp.js → cruzeiros.js → script.js. Os scripts compartilham o documento. A ausência do catálogo deixa as companhias sem opções. A ausência do compositor mantém a ação da companhia inerte.
 
-Em Cruzeiros, cruzeiros-fotos.js fornece referências de imagens. cruzeiros.js combina fotos, companhias e dados do compositor. A prévia de milhas depende de arquivos compartilhados da raiz.
+O atributo id de cada seção deve corresponder a company.id. O nome do navio ou porto deve corresponder à chave em RUD_CRUISE_PHOTOS. Alterar acentuação ou nome apenas em um arquivo pode desligar a galeria. Caminhos de fotos relativos a ../assets/ dependem da posição da página.
 
-## Desenvolvimento
-@playwright/test depende de playwright, que depende de playwright-core. O servidor usa módulos nativos Node de arquivos, HTTP, caminhos e URLs. playwright.config.mjs exige uma nova instância local na porta 4173.
+## Dependências externas
+WhatsApp e Instagram são destinos de navegação. O catálogo não depende de chamadas às operadoras. Durante os testes, @playwright/test usa playwright e playwright-core. tests/support/serve-static.mjs usa os módulos fs, http, path e url do Node.
+
+## Limite de alteração
+Mudanças no catálogo, estilos gerais e contato podem atingir outras páginas. A prévia de Milhas é um precedente para comparação com abas, mas seu script pressupõe uma barra .compare, o cabeçalho e a seção seguinte #cruzeiros.

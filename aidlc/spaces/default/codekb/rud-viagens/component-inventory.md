@@ -1,12 +1,22 @@
-# Componentes
+# Inventário de componentes
 
-| Componente | Responsabilidade e dependências |
-|---|---|
-| Home | index.html, menu e três destaques de script.js. Usa Catálogo e Contato. |
-| Catálogo | destinos.html, catalog.js e cartões de script.js. Aponta para Destinos e Cruzeiros. |
-| Destinos | Bonito, Chapada das Mesas, Chapada Diamantina, Foz do Iguaçu, Jalapão, Lençóis Maranhenses, Morro de São Paulo, São Sebastião e Vale do Pati. Dependem de styles.css, galeria, script.js e Contato. |
-| Contato | contato-whatsapp.js compõe o endereço. script.js associa dados editoriais a ações. |
-| Cruzeiros | cruzeiros.html, costa-diadema.html e msc-musica.html. Página principal usa catálogo, cruzeiros-fotos.js, cruzeiros.js, cruzeiros.css e Contato. |
-| Serviços | consultoria-milhas.html e seguro-viagem.html usam script.js. A primeira também importa o compositor. |
-| Proposta | Prévia de milhas com alternância por teclado e preservação da posição de rolagem. Reutiliza scripts da home. |
-| Testes | Playwright, Chromium e servidor estático de tests/support/. |
+## Home e catálogo
+index.html e destinos.html usam styles.css, catalog.js e script.js. A home também usa milhas.css. A seleção de destaques em script.js inclui Chapada Diamantina, Lençóis Maranhenses e Jalapão.
+
+## Serviços e destinos
+Consultoria, seguro, nove destinos e os detalhes individuais de dois navios são páginas em roteiros/. destinos.js encaminha o clique da foto destacada à imagem correspondente da galeria comum pelo endereço.
+
+## Cruzeiros
+roteiros/cruzeiros.html fornece a raiz e as seções #msc e #costa. cruzeiros.css organiza a apresentação. cruzeiros.js valida navios, agrupa roteiros e cria cartões de portos e ações por companhia a partir de catalog.js.
+
+## Galerias e imagens
+assets/ concentra fotos e ícones. cruzeiros-fotos.js indexa as imagens locais dos cinco navios e dos destinos. O diálogo de Cruzeiros admite setas, botões e gestos horizontais acima de 45 pixels. Ao fechar, o foco retorna ao cartão. A galeria geral fica em script.js.
+
+## Atendimento
+contato-whatsapp.js centraliza o compositor. script.js processa os atributos de contato e cruzeiros.js monta as ações por companhia. O contato geral continua disponível independentemente da seleção do navio quando o compositor funciona.
+
+## Prévia de Milhas
+proposta/proposta.js controla abas e painéis de proposta.html com proposta.css. Mantém aria-selected, tabIndex e hidden sincronizados e compensa a posição de leitura ao trocar painéis.
+
+## Testes
+playwright.config.mjs conecta os testes de interface e de contato ao servidor de tests/support. O servidor usa módulos nativos do Node.

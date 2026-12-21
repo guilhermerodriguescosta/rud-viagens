@@ -1,9 +1,10 @@
 # Rud Viagens
 
-O site de rudviagens.com apresenta serviços de viagem e conduz o interessado ao atendimento. A home combina milhas, treinamento, cruzeiros, passagens e experiências. O visitante pode ir direto a três destaques ou explorar o catálogo com dez entradas, entre elas Cruzeiros.
+## Business Domain
+A agência apresenta serviços e viagens em português e encaminha o visitante para atendimento humano. A home reúne consultoria de milhas, cruzeiros, passagens, experiências e aventuras. O catálogo inclui nove destinos terrestres e uma entrada para Cruzeiros.
 
-## Experiência de Lençóis Maranhenses
+## Key Functionality
+O visitante pode entrar por index.html#cruzeiros ou destinos.html, pedir orientação geral ou seguir para MSC e Costa. A página usa exemplos de embarque em Santos. O catálogo contém MSC Virtuosa, Divina, Musica, Seaview e Costa Diadema. Não há consulta a disponibilidade, cobrança ou reserva.
 
-O visitante encontra dunas, lagoas, Atins e Barreirinhas. A página indica que a duração depende do roteiro e a data será combinada. A distinção entre sugestões, possíveis inclusões e exclusões orienta a conversa com a agência. A galeria ajuda a visualizar a viagem.
-
-A ação comercial abre o WhatsApp com texto preparado. O envio da mensagem e a contratação ocorrem fora do site. Não foi identificado processamento de pagamentos no projeto.
+## Limite comercial
+Uma abertura do WhatsApp indica apenas que o visitante seguiu o link. O site não observa o envio nem o recebimento da mensagem. O pedido de orçamento precisa ser confirmado no atendimento. As informações de bordo disponíveis em fotos não constituem uma ficha comparável de serviços por navio.
