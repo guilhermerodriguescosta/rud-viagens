@@ -116,167 +116,167 @@ const RUD_CRUISE_PHOTOS = {
   },
   destinations: {
     "Búzios": [
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-6.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/buzios/foto-4.webp"
+      "../assets/galerias/cruzeiros-turisticos/buzios/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/buzios/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/buzios/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/buzios/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/buzios/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/buzios/foto-6.webp"
     ],
     "Punta del Este": [
-        "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/punta-del-este/foto-6.webp"
     ],
     "Ilhabela": [
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-6.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-3.webp"
+      "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilhabela/foto-6.webp"
     ],
     "Buenos Aires": [
-        "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/buenos-aires/foto-6.webp"
     ],
     "Montevidéu": [
-        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/montevideo/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/montevideo/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/montevideo/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/montevideo/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/montevideo/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/montevideo/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/montevideo/foto-6.webp"
     ],
     "Salvador": [
-        "../assets/galerias/cruzeiros-turisticos/salvador/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/salvador/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/salvador/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/salvador/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/salvador/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/salvador/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/salvador/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/salvador/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/salvador/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/salvador/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/salvador/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/salvador/foto-6.webp"
     ],
     "Maceió": [
-        "../assets/galerias/cruzeiros-turisticos/maceio/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/maceio/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/maceio/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/maceio/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/maceio/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/maceio/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/maceio/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/maceio/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/maceio/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/maceio/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/maceio/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/maceio/foto-6.webp"
     ],
     "Ilha Grande": [
-        "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/ilha-grande/foto-6.webp"
     ],
     "Balneário Camboriú": [
-        "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/balneario-camboriu/foto-6.webp"
     ],
     "Itajaí": [
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-4.webp",
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-3.webp",
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-1.webp",
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-5.webp",
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-2.webp",
-        "../assets/galerias/cruzeiros-turisticos/itajai/foto-6.webp"
+      "../assets/galerias/cruzeiros-turisticos/itajai/foto-1.webp",
+      "../assets/galerias/cruzeiros-turisticos/itajai/foto-2.webp",
+      "../assets/galerias/cruzeiros-turisticos/itajai/foto-3.webp",
+      "../assets/galerias/cruzeiros-turisticos/itajai/foto-4.webp",
+      "../assets/galerias/cruzeiros-turisticos/itajai/foto-5.webp",
+      "../assets/galerias/cruzeiros-turisticos/itajai/foto-6.webp"
     ]
-}
+  }
 };
 
 const RUD_CRUISE_PHOTO_DETAILS = {
   "Búzios": [
+    {"label": "Praia da Ferradura com barcos de pesca"},
+    {"label": "Praia de João Fernandes"},
     {"label": "Praia da Azeda"},
-    {"label": "Rua das Pedras"},
-    {"label": "Praia da Ferradura"},
-    {"label": "Orla Bardot e estátua de Brigitte Bardot"},
-    {"label": "Praia de Geribá"},
-    {"label": "Praia de João Fernandes"}
+    {"label": "Orla Bardot"},
+    {"label": "Fim de tarde em Geribá"},
+    {"label": "Praia da Tartaruga"}
   ],
   "Punta del Este": [
-    {"label": "La Mano, Playa Brava"},
-    {"label": "Playa Mansa"},
-    {"label": "Playa Brava"},
-    {"label": "Casapueblo, Punta Ballena"},
+    {"label": "Amanhecer na Playa Brava"},
+    {"label": "Passarela da Playa Mansa"},
     {"label": "Porto de Punta del Este"},
-    {"label": "Farol de Punta del Este"}
+    {"label": "Vista aérea da Isla de Lobos"},
+    {"label": "Lobos-marinhos no porto"},
+    {"label": "Entardecer na escultura Los Dedos"}
   ],
   "Ilhabela": [
     {"label": "Praia do Jabaquara"},
-    {"label": "Centro histórico e Igreja Matriz"},
-    {"label": "Praia do Perequê"},
     {"label": "Praia do Bonete"},
-    {"label": "Costão da Praia do Curral"},
-    {"label": "Praia de Castelhanos"}
+    {"label": "Centro histórico de Ilhabela"},
+    {"label": "Cachoeira em Ilhabela"},
+    {"label": "Praia da Feiticeira"},
+    {"label": "Píer do centro histórico"}
   ],
   "Buenos Aires": [
-    {"label": "Casa Rosada e Plaza de Mayo"},
-    {"label": "Obelisco"},
-    {"label": "Caminito, La Boca"},
+    {"label": "Obelisco de Buenos Aires"},
+    {"label": "Vista aérea do Teatro Colón"},
     {"label": "Puente de la Mujer, Puerto Madero"},
-    {"label": "Teatro Colón"},
-    {"label": "Floralis Genérica e Recoleta"}
+    {"label": "Livraria El Ateneo Grand Splendid"},
+    {"label": "Parque Lezama, San Telmo"},
+    {"label": "Floralis Genérica"}
   ],
   "Montevidéu": [
-    {"label": "Teatro Solís"},
-    {"label": "Plaza Independencia e Palacio Salvo"},
-    {"label": "Rambla de Pocitos"},
+    {"label": "Colunas do Teatro Solís"},
+    {"label": "Vista aérea do Palacio Salvo"},
     {"label": "Mercado del Puerto"},
-    {"label": "Puerta de la Ciudadela"},
-    {"label": "Playa Ramírez"}
+    {"label": "Playa de Pocitos"},
+    {"label": "Rambla de Montevidéu"},
+    {"label": "Puerta de la Ciudadela"}
   ],
   "Salvador": [
+    {"label": "Elevador Lacerda"},
+    {"label": "Vista aérea do Forte de São Marcelo"},
     {"label": "Farol da Barra"},
     {"label": "Largo do Pelourinho"},
-    {"label": "Elevador Lacerda"},
-    {"label": "Igreja do Bonfim"},
-    {"label": "Praia do Porto da Barra"},
-    {"label": "Mercado Modelo"}
+    {"label": "Praia de Itapuã"},
+    {"label": "Detalhes da Igreja do Bonfim"}
   ],
   "Maceió": [
+    {"label": "Praia de Pajuçara"},
+    {"label": "Praia de Jatiúca"},
+    {"label": "Catedral Metropolitana de Maceió"},
     {"label": "Farol de Ponta Verde"},
-    {"label": "Praia de Ponta Verde"},
-    {"label": "Orla de Pajuçara"},
-    {"label": "Vista panorâmica de Pajuçara"},
-    {"label": "Orla de Jatiúca"},
-    {"label": "Catedral Metropolitana de Maceió"}
+    {"label": "Teatro Deodoro"},
+    {"label": "Praia de Ponta Verde"}
   ],
   "Ilha Grande": [
-    {"label": "Praia de Lopes Mendes"},
-    {"label": "Lagoa Azul"},
     {"label": "Praia do Aventureiro"},
-    {"label": "Vila do Abraão"},
+    {"label": "Caminho para a Lagoa Azul"},
     {"label": "Praia de Dois Rios"},
-    {"label": "Praia da Feiticeira"}
+    {"label": "Praia da Feiticeira"},
+    {"label": "Trilha em Araçatiba"},
+    {"label": "Outro ângulo da Praia da Feiticeira"}
   ],
   "Balneário Camboriú": [
-    {"label": "Vista do Parque Unipraias e Praia Central"},
+    {"label": "Praia de Taquaras"},
+    {"label": "Roda-gigante de Balneário Camboriú"},
     {"label": "Praia Central"},
-    {"label": "Praia de Laranjeiras"},
-    {"label": "Cristo Luz"},
-    {"label": "Praia do Estaleirinho"},
-    {"label": "Barra Sul e passarela"}
+    {"label": "Tirolesa em Laranjeiras"},
+    {"label": "Parque Unipraias"},
+    {"label": "Praia do Estaleirinho"}
   ],
   "Itajaí": [
-    {"label": "Molhes da Barra e farol"},
+    {"label": "Vista da Praia de Cabeçudas"},
+    {"label": "Fim de tarde na Praia de Cabeçudas"},
+    {"label": "Mercado Público de Itajaí"},
     {"label": "Igreja Matriz do Santíssimo Sacramento"},
-    {"label": "Praia Brava"},
-    {"label": "Mercado Público"},
-    {"label": "Praia de Cabeçudas"},
-    {"label": "Bico do Papagaio"}
+    {"label": "Bico do Papagaio"},
+    {"label": "Praia do Atalaia"}
   ]
 };

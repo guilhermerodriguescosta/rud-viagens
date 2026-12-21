@@ -1,12 +1,12 @@
 # Salvador - imagens turísticas
 
-Fotos selecionadas em 06/10/2026; originais do Wikimedia Commons. Redimensionamento proporcional e conversão para WebP, sem ampliar arquivos menores ou remover marcas. Créditos e licen?as de cada foto abaixo.
+Seleção aprovada em 20/12/2026. A foto 1 é a capa. Imagens redimensionadas proporcionalmente e convertidas para WebP.
 
-| Foto | Local | Autor | Licen?a | Fonte | Arquivo |
+| Foto | Local | Autor | Licença | Fonte | Arquivo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Farol da Barra | Paul R. Burley | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Original](https://commons.wikimedia.org/wiki/File:Forte_de_Santo_Ant%C3%B4nio--Farol_da_Barra_Salvador_Bahia_Vista_A%C3%A9rea_2021-0149.jpg) | [foto-1.webp](foto-1.webp) |
-| 2 | Largo do Pelourinho | Paul R. Burley | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Original](https://commons.wikimedia.org/wiki/File:Largo_do_Pelourinho_Salvador_2019-9754_(cropped).jpg) | [foto-2.webp](foto-2.webp) |
-| 3 | Elevador Lacerda | Biondicamilaabreu | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Original](https://commons.wikimedia.org/wiki/File:Elevador_Lacerda_vista_Salvador.jpg) | [foto-3.webp](foto-3.webp) |
-| 4 | Igreja do Bonfim | Matti Blume | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Original](https://commons.wikimedia.org/wiki/File:Bonfim_Church,_Salvador_20150720-DSC05483.JPG) | [foto-4.webp](foto-4.webp) |
-| 5 | Praia do Porto da Barra | Roberto Sabino | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Original](https://commons.wikimedia.org/wiki/File:Praia_do_Porto_da_Barra_(Salvador).jpg) | [foto-5.webp](foto-5.webp) |
-| 6 | Mercado Modelo | Paul R. Burley | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Original](https://commons.wikimedia.org/wiki/File:Mercado_Modelo_Salvador_Bahia_2021-6320.jpg) | [foto-6.webp](foto-6.webp) |
+| 1 | Elevador Lacerda | Mtvdanilo | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Original](https://commons.wikimedia.org/wiki/File:Vista_do_Elevador_Lacerda_-_18-07-2025.8.jpg) | [foto-1.webp](foto-1.webp) |
+| 2 | Vista aérea do Forte de São Marcelo | Portal da Copa/ME (victoria.camara) | [CC BY 3.0 br](https://creativecommons.org/licenses/by/3.0/br/deed.en) | [Original](https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_do_Forte_de_S%C3%A3o_Marcelo.jpg) | [foto-2.webp](foto-2.webp) |
+| 3 | Farol da Barra | Pedu0303 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Original](https://commons.wikimedia.org/wiki/File:Farol_da_Barra_-_Bahia_-_Brasil_-_2023c11.jpg) | [foto-3.webp](foto-3.webp) |
+| 4 | Largo do Pelourinho | Ridiculopathy | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Original](https://commons.wikimedia.org/wiki/File:Apr2024._View_of_Largo_do_Pelourinho,_Salvador,_Bahia,_Brazil_13.jpg) | [foto-4.webp](foto-4.webp) |
+| 5 | Praia de Itapuã | Hermann Luyken | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Original](https://commons.wikimedia.org/wiki/File:2011.11.22.155719_Itapu%C3%A3_Beach_Salvador_Brazil.jpg) | [foto-5.webp](foto-5.webp) |
+| 6 | Detalhes da Igreja do Bonfim | Carlo Brescia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Original](https://commons.wikimedia.org/wiki/File:Detalles_de_la_iglesia_del_Senhor_do_Bonfim_2.jpg) | [foto-6.webp](foto-6.webp) |

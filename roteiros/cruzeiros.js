@@ -22,7 +22,10 @@ function renderCruiseCompanies() {
   const {ships, routes, season, ofShip, ofPort}=cruiseAtlas(companies);
   const places=Object.keys(RUD_CRUISE_PHOTO_DETAILS);
   const country=p=>p==='Buenos Aires'?'Argentina':['Punta del Este','Montevidéu'].includes(p)?'Uruguai':'Brasil';
-  const portPhoto=(p,i=0)=>RUD_CRUISE_PHOTOS.destinations[p]?.[i] || '';
+  const portPhoto=(p,i=0)=>{
+    const url=RUD_CRUISE_PHOTOS.destinations[p]?.[i];
+    return url ? url+'?v=escolhas-1' : '';
+  };
   const lazy=(url,alt='')=>`<img loading="lazy" src="${esc(url)}" alt="${esc(alt)}">`;
   const shipButton=(s,label=s)=>`<button data-ship="${ships.indexOf(s)}">${esc(label)}</button>`;
   const placeButton=p=>!places.includes(p)?esc(p):`<button data-port="${places.indexOf(p)}">${esc(p)}</button>`;
