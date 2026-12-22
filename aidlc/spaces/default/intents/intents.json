@@ -30,5 +30,21 @@
     "scope": "bugfix",
     "status": "complete",
     "request": "d4a545b5"
+  },
+  {
+    "uuid": "01a2965d-97b2-74fb-a843-642d41aa9d88",
+    "slug": "simplificacao-home",
+    "dirName": "261221-simplificacao-home",
+    "scope": "bugfix",
+    "status": "complete",
+    "request": "3dcb2112"
+  },
+  {
+    "uuid": "01a29d72-2adb-7569-b9d8-066491a73c3c",
+    "slug": "propostas-nova-home",
+    "dirName": "261222-propostas-nova-home",
+    "scope": "bugfix",
+    "status": "in-flight",
+    "request": "2e0cbe0f"
   }
 ]

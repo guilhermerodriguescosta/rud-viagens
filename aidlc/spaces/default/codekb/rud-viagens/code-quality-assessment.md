@@ -13,3 +13,8 @@ Não foram encontradas configuração de lint, rotina de integração contínua 
 2. script.js e contato-whatsapp.js contêm o telefone. Verificar os dois caminhos em qualquer mudança de canal.
 3. A raiz e o diálogo de Cruzeiros são únicos. Testar troca de painéis, foco, nomes de âncoras e ausência de sobreposição se forem criadas cinco alternativas.
 4. O servidor de teste aceita somente caminhos previstos. Validar que a prévia abre diretamente e que os recursos relativos continuam acessíveis.
+
+## Riscos da simplificação da home
+- Diferenciais, Sobre, Serviços e Dúvidas repetem planejamento, personalização, destinos, passagens e contato. Sobre apresenta os responsáveis pela agência, Serviços identifica ofertas como seguro e hospedagem e Dúvidas explica condições de atendimento. Esses conteúdos cumprem funções distintas.
+- Contar os convites ao WhatsApp inclui ações do HTML e o botão fixo injetado. Verificar comportamento para contato temático, geral e indisponível.
+- A inspeção dos testes da home identificou casos de âncoras, foco, teclado, navegação responsiva, caminhos de exploração e contato. Nenhum teste foi executado no recorte atual. A inspeção não confirma cobertura dos cortes editoriais.

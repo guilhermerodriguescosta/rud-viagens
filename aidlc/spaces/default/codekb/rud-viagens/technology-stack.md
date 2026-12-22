@@ -8,3 +8,6 @@ O pacote privado rud-viagens usa npm e package-lock.json. A dependência @playwr
 
 ## Hospedagem
 CNAME registra rudviagens.com e .nojekyll acompanha o conteúdo estático. Esses arquivos não confirmam qual revisão está publicada.
+
+## Recorte da página inicial
+O navegador carrega a home e seus recursos estáticos por caminhos relativos, alguns com parâmetros de versão. O código analisado usa APIs DOM e JavaScript nativo. A execução da home dispensa uma etapa de empacotamento.

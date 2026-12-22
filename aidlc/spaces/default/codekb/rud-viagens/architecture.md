@@ -42,3 +42,15 @@ sequenceDiagram
   P->>W: Abrir conversa com texto
 ```
 O link é preparado antes do clique. A galeria é opcional. Com contato disponível, a ação abre a conversa, e o visitante decide se envia a mensagem.
+
+## Interações da home
+```mermaid
+flowchart LR
+  V[Visitante] --> H[Home]
+  H --> D[Detalhes e catálogo]
+  K[Dados do catálogo] --> J[Script compartilhado]
+  J --> H
+  H --> A[Compositor ou link direto]
+  A --> W[WhatsApp]
+```
+Em texto: a home mantém links HTML para ofertas e catálogo. O script complementa a página com cartões gerados a partir dos dados locais e prepara links de atendimento por dois caminhos. A abertura do WhatsApp depende da ação do visitante.

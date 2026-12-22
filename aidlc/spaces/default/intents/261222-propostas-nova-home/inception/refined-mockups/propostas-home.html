@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco propostas de home · Rud Viagens</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #192f29; background: #f8f6ee; font: 16px/1.55 system-ui, sans-serif }
+a { color: inherit; text-underline-offset: .24em }
+button, a { touch-action: manipulation }
+:focus-visible { outline: 3px solid #ab4c21; outline-offset: 4px }
+img { display: block; width: 100%; object-fit: cover }
+h1,h2,h3,p { margin: 0 }
+h1,h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.04; letter-spacing: -.04em }
+h1 { font-size: clamp(2.5rem, 6.1vw, 6.75rem); max-width: 14ch }
+h2 { font-size: clamp(1.85rem, 4.4vw, 3.9rem) }
+h3 { font-size: 1.22rem; line-height: 1.2 }
+p { max-width: 62ch }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto }
+.switcher { background: #e9eee9; padding: 12px 0; border-bottom: 1px solid #ccd7ce }
+.switcher .wrap,.mast .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 22px }
+.switcher strong { font-size: .84rem }
+.switcher nav, .mast nav { display: flex; flex-wrap: wrap; gap: 6px 12px }
+.switcher button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #a3b5a7; color: #203c30; background: transparent; border-radius: 5px; font: inherit; font-size: .82rem; cursor: pointer }
+.switcher button[aria-pressed="true"] { background: #203c30; color: #fff; border-color: #203c30 }
+.mast { padding: 14px 0; background: #fff }
+.mast a { min-height: 44px; display: inline-flex; align-items: center }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; text-decoration: none; white-space: nowrap }
+.brand img { width: 42px; height: 42px; border-radius: 50% }
+.mast nav a { font-size: .92rem }
+.jump { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .6rem; background: #fff; transform: translateY(-160%) }
+.jump:focus { transform: none }
+.hero { padding-block: clamp(28px, 6vw, 85px) }
+.hero-text, .copy, .card, .route { display: grid; align-content: center; justify-items: start; gap: 13px }
+.hero p { font-size: clamp(1.05rem, 1.8vw, 1.27rem) }
+.kicker { font-size: .77rem !important; font-weight: 750; text-transform: uppercase; letter-spacing: .12em }
+.split,.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vw, 56px); align-items: center }
+.hero img { height: clamp(245px, 38vw, 480px); border-radius: 12px }
+.button { display: inline-flex; align-items: center; min-height: 46px; padding: .55rem .95rem; background: #23563f; color: #fff; border-radius: 5px; font-weight: 700; text-decoration: none }
+.section { padding-block: clamp(30px, 6vw, 78px) }
+.section h2 { margin-bottom: 20px }
+.copy h2 { margin-bottom: 0 }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.card { padding: 18px; background: #fff; border: 1px solid #d6ddd2; border-radius: 8px; align-content: start; overflow: hidden }
+.card:has(img) img { height: 165px; border-radius: 5px }
+.card a,.route a,.copy a { font-weight: 700 }
+.card a,.route a { display: inline-flex; align-items: center; min-height: 44px }
+.card a + a { margin-top: -12px }
+.soft { background: #e9eee3 }
+.about img { max-height: 330px; object-position: center 38%; border-radius: 10px }
+.services ul { padding-left: 20px; margin: 0 }
+details { border-top: 1px solid #bcc8bb; padding: .7rem 0 }
+summary { min-height: 44px; display: list-item; padding: 9px 0; cursor: pointer; font-weight: 700 }
+.contact { background: #203e32; color: white }
+.contact .button { background: #f3e5c0; color: #203e32 }
+footer { padding: 22px 0; background: #f0ede4; font-size: .88rem }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 25px }
+.routes { display: grid; gap: 12px }
+.route { padding: 16px 19px; grid-template-columns: 1fr auto; gap: 4px 14px; background: white; border: 1px solid #d6ddd2; border-radius: 7px }
+.route p { grid-column: 1 }
+.route a { grid-area: 1 / 2 / span 2 / 3 }
+[data-look="guia"] { background: #f3e9d8 }
+[data-look="guia"] .hero { background: #263d34; color: #fff }
+[data-look="guia"] .hero .button { background: #f4dfab; color: #203e32 }
+[data-look="roteiros"] .hero img { border-radius: 45% 45% 6px 6px; object-position: center }
+[data-look="servicos"] { background: #f0f3f4; color: #19343c }
+[data-look="servicos"] h1,[data-look="servicos"] h2 { font-family: system-ui,sans-serif; font-weight: 760 }
+[data-look="servicos"] .hero { background: #d9e7ec }
+[data-look="servicos"] .card { border-top: 4px solid #286074 }
+[data-look="historia"] { background: #f9f2e8 }
+[data-look="historia"] .hero { background: #eadac8 }
+[data-look="historia"] .hero img { object-position: center 42% }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 32px) }
+  .split,.duo { grid-template-columns: 1fr }
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width: 490px) {
+  .grid,.route { grid-template-columns: 1fr }
+  .route p,.route a { grid-area: auto }
+  .mast nav { column-gap: 14px }
+}
+</style>
+</head>
+<body>
+<a class="jump" href="#inicio">Ir para o conteúdo</a>
+<div class="switcher">
+  <div class="wrap">
+    <strong>Prévias da nova home</strong>
+    <nav id="options" aria-label="Propostas de design"></nav>
+  </div>
+</div>
+<div id="preview"></div>
+<script src="../../../../../../../contato-whatsapp.js"></script>
+<script>
+const root = "../../../../../../../";
+const image = (path, alt) => '<img src="' + root + 'assets/' + path + '" alt="' + alt + '">';
+const link = (href, label, style = "") => '<a class="' + style + '" href="' + href + '">' + label + '</a>';
+const contact = (assunto, mensagem, rotulo, style = "") => {
+  const result = window.RUD_CONTATO?.compor({ assunto, mensagem, rotulo });
+  if (!result?.href || (assunto !== "geral" && result.estado !== "oferta")) {
+    return "<span>Atendimento indisponível</span>";
+  }
+  return link(result.href, result.rotulo, style);
+};
+const passage = () => contact("passagens", "Olá! Gostaria de solicitar uma cotação de passagem aérea.", "Solicitar cotação", "button");
+const cruise = () => contact("cruzeiros", "Olá! Quero ajuda para escolher meu próximo cruzeiro.", "Pedir ajuda com cruzeiros");
+const photos = {
+  lencois: ["galerias/lencois-maranhenses/capa.jpg", "Dunas e lagoas dos Lençóis Maranhenses"],
+  chapada: ["galerias/chapada-diamantina/capa.jpg", "Paisagem da Chapada Diamantina"],
+  cruzeiro: ["costa-diadema-sem-marca/02-costa-diadema-vista-externa-no-mar.webp", "Costa Diadema no mar"],
+  litoral: ["galerias/sao-sebastiao/foto-13.jpg", "Cachoeira na Mata Atlântica em São Sebastião"],
+  equipe: ["rudnei-gessica.jpeg", "Rudnei e Gessica em um mirante na Chapada Diamantina"]
+};
+const offers = {
+  aventuras: { title: "Aventuras e destinos", text: "Explore trilhas, dunas e cachoeiras. Veja os roteiros e escolha o destino no seu ritmo.", photo: photos.chapada, actions: () => link(root + "destinos.html", "Explorar destinos") + link(root + "roteiros/lencois-maranhenses.html", "Ver Lençóis Maranhenses") },
+  cruzeiros: { title: "Cruzeiros", text: "Compare navios, cabines, roteiros e o que está incluído na tarifa.", photo: photos.cruzeiro, actions: (thematic) => link(root + "roteiros/cruzeiros.html", "Conhecer os cruzeiros") + (thematic ? cruise() : "") },
+  milhas: { title: "Consultoria de milhas", text: "Use os pontos do cartão com orientação individual e acompanhamento até a primeira emissão.", photo: photos.lencois, actions: () => link(root + "roteiros/consultoria-milhas.html", "Conhecer a consultoria") + "<small>Treinamento Rota das Milhas em breve</small>" },
+  passagens: { title: "Passagens aéreas", text: "Peça uma cotação de voo nacional ou internacional. Informe destino, período e preferências. Você pode contratar só a passagem.", actions: passage },
+  litoral: { title: "Experiência Litoral Norte", text: "Em breve, uma experiência em São Sebastião com mar, trilhas e cachoeiras.", photo: photos.litoral, actions: () => "" }
+};
+const card = (key, withImage = true, thematic = false) => {
+  const offer = offers[key];
+  return '<article class="card" id="' + key + '">' + (withImage && offer.photo ? image(...offer.photo) : "") + "<h3>" + offer.title + "</h3><p>" + offer.text + "</p>" + offer.actions(thematic) + "</article>";
+};
+const section = (id, title, body, style = "") => '<section id="' + id + '" class="section ' + style + '"><div class="wrap"><h2>' + title + "</h2>" + body + "</div></section>";
+const grid = (keys, withImage = true, thematic = false) => '<div class="grid">' + keys.map(key => card(key, withImage, thematic)).join("") + "</div>";
+const hero = (kicker, title, copy, photo, action) => '<section class="hero" id="inicio" tabindex="-1"><div class="wrap split"><div class="hero-text">' + (kicker ? '<p class="kicker">' + kicker + "</p>" : "") + "<h1>" + title + "</h1><p>" + copy + "</p>" + action + "</div>" + image(...photo) + "</div></section>";
+const about = (withImage = true) => '<section class="section about soft" id="sobre"><div class="wrap ' + (withImage ? "duo" : "") + '">' + (withImage ? image(...photos.equipe) : "") + '<div class="copy"><h2>Rudnei e Gessica</h2><p>Criamos a Rud Viagens para ajudar você a planejar uma viagem que caiba no seu tempo e orçamento. Conhecemos de perto destinos como Chapada Diamantina, Jalapão e Lençóis Maranhenses.</p></div></div></section>';
+const services = () => section("servicos", "Serviços para a viagem", '<div class="services"><ul><li>Seguro viagem</li><li>Reserva de hotéis e pousadas</li><li>Aluguel de carros</li><li>Roteiros personalizados</li></ul></div>');
+const faq = () => section("duvidas", "Dúvidas frequentes", '<details><summary>Como recebo uma proposta?</summary><p>Conte para a Rud Viagens o destino, o período e o orçamento. A proposta apresenta roteiro, serviços e condições, com o planejamento incluído na contratação.</p></details><details><summary>Como sei o que está incluído?</summary><p>As inclusões e exclusões são confirmadas na proposta antes da contratação.</p></details><details><summary>Com quem falo se precisar de suporte?</summary><p>O contato é direto com Rudnei. A disponibilidade do atendimento é combinada antes do embarque.</p></details>');
+const general = () => section("contato", "Fale com a Rud Viagens", contact("geral", "", "", "button"), "contact");
+const footer = () => '<footer><div class="wrap"><strong>Rud Viagens</strong><span>Cadastur · Agência de Turismo · CNPJ 51.688.736/0001-35</span><a href="https://www.instagram.com/rud.viagens/">Instagram</a></div></footer>';
+const mast = () => '<header class="mast"><div class="wrap"><a class="brand" href="#inicio">' + image("logo-rud-instagram.jpg", "") + 'Rud Viagens</a><nav aria-label="Menu da home"><a href="#ofertas">Ofertas</a><a href="#sobre">A agência</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></div></header>';
+const journeys = [
+  ["Quero escolher um destino", "Veja aventuras, roteiros e o catálogo.", "#aventuras"],
+  ["Quero comparar cruzeiros", "Comece por navios, cabines e tarifas.", "#cruzeiros"],
+  ["Quero organizar a passagem", "Escolha cotação ou orientação com pontos.", "#passagens"]
+];
+const routes = () => '<div class="routes">' + journeys.map(([title, text, target]) => '<div class="route"><h3>' + title + '</h3><p>' + text + '</p>' + link(target, "Ver opções") + '</div>').join("") + "</div>";
+const options = [
+  { key:"vitrine", name:"Vitrine de viagens", render: () =>
+      hero("Rud Viagens", "Que viagem você quer fazer?", "Escolha entre destinos de natureza, cruzeiros, passagens e consultoria de milhas.", photos.lencois, link("#ofertas", "Explorar ofertas", "button"))
+      + section("ofertas", "Encontre sua próxima viagem", grid(["aventuras","cruzeiros","milhas","passagens","litoral"]))
+      + about() + services() + faq() + general() },
+  { key:"guia", name:"Guia por intenção", render: () =>
+      hero("", "Por onde você quer começar?", "Escolha o que precisa resolver agora. Você pode explorar antes de pedir uma proposta.", photos.chapada, link("#escolher", "Escolher meu caminho", "button"))
+      + section("escolher", "O que você está planejando?", routes())
+      + section("ofertas", "Opções de viagem", grid(["aventuras","cruzeiros","passagens","milhas","litoral"], false, true))
+      + services() + about() + faq() + general() },
+  { key:"roteiros", name:"Destinos primeiro", render: () =>
+      hero("Aventuras e destinos", "Da chapada às dunas.", "Conheça lugares para fazer trilha, ver cachoeiras e mergulhar em lagoas.", photos.chapada, link(root + "destinos.html", "Abrir catálogo", "button"))
+      + section("ofertas","Escolha um destino", '<div class="duo">' + card("aventuras") + card("litoral") + "</div>")
+      + section("outras","Cruzeiros, passagens e milhas", grid(["cruzeiros","passagens","milhas"]))
+      + about() + services() + faq() + general() },
+  { key:"servicos", name:"Balcão de serviços", render: () =>
+      hero("", "Organize o que falta para viajar.", "Peça uma cotação, aproveite seus pontos ou escolha um roteiro.", photos.cruzeiro, link("#ofertas", "Ver serviços e ofertas", "button"))
+      + section("ofertas", "O que você precisa organizar?", grid(["passagens","milhas","cruzeiros"], false, true))
+      + services() + section("destinos","Ideias para o roteiro", '<div class="duo">' + card("aventuras") + card("litoral") + "</div>")
+      + about() + faq() + general() },
+  { key:"historia", name:"Quem cuida da viagem", render: () =>
+      hero("A agência", "Somos Rudnei e Gessica.", "Conhecemos de perto a Chapada Diamantina, o Jalapão e os Lençóis Maranhenses. Criamos a Rud Viagens para planejar viagens que caibam no seu tempo e orçamento.", photos.equipe, link("#ofertas", "Ver o que oferecemos", "button"))
+      + '<span id="sobre"></span>' + faq()
+      + section("ofertas", "O que podemos organizar", grid(["cruzeiros","aventuras","milhas","passagens","litoral"]))
+      + services() + general() }
+];
+const preview = document.querySelector("#preview");
+const menu = document.querySelector("#options");
+function render(key, updateLocation) {
+  const option = options.find(item => item.key === key) ?? options[0];
+  preview.dataset.look = option.key;
+  preview.innerHTML = mast() + "<main>" + option.render() + "</main>" + footer();
+  menu.querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.value === option.key));
+  });
+  if (updateLocation) {
+    const url = new URL(location.href);
+    url.searchParams.set("proposta", option.key);
+    url.hash = "";
+    history.replaceState(null, "", url);
+  }
+}
+options.forEach(option => {
+  const button = document.createElement("button");
+  button.textContent = option.name;
+  button.type = "button";
+  button.value = option.key;
+  button.addEventListener("click", () => render(option.key, true));
+  menu.append(button);
+});
+render(new URLSearchParams(location.search).get("proposta"), false);
+</script>
+</body>
+</html>

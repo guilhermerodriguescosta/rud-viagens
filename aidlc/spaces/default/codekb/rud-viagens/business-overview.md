@@ -8,3 +8,6 @@ O visitante pode entrar por index.html#cruzeiros ou destinos.html, pedir orienta
 
 ## Limite comercial
 Uma abertura do WhatsApp indica apenas que o visitante seguiu o link. O site não observa o envio nem o recebimento da mensagem. O pedido de orçamento precisa ser confirmado no atendimento. As informações de bordo disponíveis em fotos não constituem uma ficha comparável de serviços por navio.
+
+## Jornada de exploração e contato na home
+A página oferece caminhos para a consultoria de Milhas, os detalhes de Cruzeiros e os roteiros de aventura. A cotação de Passagens depende do WhatsApp. A experiência de São Sebastião está anunciada como Em breve na home e não oferece ação comercial própria. O catálogo permanece como caminho de exploração se a grade de aventuras não for preenchida.

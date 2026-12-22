@@ -17,3 +17,6 @@
 Em roteiros/ ficam as páginas de Bonito, Chapada das Mesas, Chapada Diamantina, Foz do Iguaçu, Jalapão, Lençóis Maranhenses, Morro de São Paulo, São Sebastião e Vale do Pati. Também existem páginas individuais de MSC Musica e Costa Diadema, consultoria de milhas e seguro viagem. A montagem principal de Cruzeiros ocorre em cruzeiros.html, independentemente das duas páginas individuais.
 
 Os scripts consultam atributos data-* da marcação. A página de Cruzeiros usa data-cruise-page para evitar parte da lógica genérica de roteiros em script.js.
+
+## Organização da home
+`index.html` concentra cabeçalho, ofertas, Diferenciais, Sobre, Serviços, Dúvidas frequentes, Contato e rodapé. O menu aponta para IDs de seções. Em `styles.css`, as regras da home convivem com estilos de páginas internas. `script.js` controla menu, foco, cartões, galerias e contato usando seletores e atributos da marcação.

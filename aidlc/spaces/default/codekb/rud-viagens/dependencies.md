@@ -10,3 +10,6 @@ WhatsApp e Instagram são destinos de navegação. O catálogo não depende de c
 
 ## Limite de alteração
 Mudanças no catálogo, estilos gerais e contato podem atingir outras páginas. A prévia de Milhas é um precedente para comparação com abas, mas seu script pressupõe uma barra .compare, o cabeçalho e a seção seguinte #cruzeiros.
+
+## Dependências da home
+`index.html` usa `styles.css` e `milhas.css`. `script.js` consome os dados em `catalog.js` e o compositor de `contato-whatsapp.js`. Os alvos do menu precisam corresponder aos IDs presentes na página. Alterações em seletores globais, menu ou atendimento podem alcançar páginas internas, pois CSS e JS são compartilhados.

@@ -20,3 +20,12 @@ proposta/proposta.js controla abas e painéis de proposta.html com proposta.css.
 
 ## Testes
 playwright.config.mjs conecta os testes de interface e de contato ao servidor de tests/support. O servidor usa módulos nativos do Node.
+
+## Página inicial
+`index.html` apresenta Milhas, Cruzeiros, Passagens, a experiência anunciada de São Sebastião e Aventuras. Diferenciais, Sobre, Serviços e Dúvidas frequentes concentram o conteúdo editorial. Contato e rodapé fornecem pontos de atendimento geral.
+
+## Estilos compartilhados
+`styles.css` reúne layout, estilos responsivos, estados de menu e regras usadas por páginas internas. O destaque de Milhas também usa `milhas.css`.
+
+## Comportamento compartilhado da home
+`script.js` inicializa menu e foco por âncora, gera cartões de aventura e prepara as ações de contato. Também injeta atalhos fixos para WhatsApp e Instagram. Partes da lógica atendem ao catálogo e às páginas de roteiro.
