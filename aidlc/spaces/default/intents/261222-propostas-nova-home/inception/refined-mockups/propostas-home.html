@@ -6,90 +6,236 @@
 <title>Cinco propostas de home · Rud Viagens</title>
 <style>
 * { box-sizing: border-box }
-body { margin: 0; color: #192f29; background: #f8f6ee; font: 16px/1.55 system-ui, sans-serif }
+body, h1, h2, h3, p, figure { margin: 0 }
+body { font: 16px/1.55 "Avenir Next", system-ui, sans-serif; color: #1d292c }
+button, select { font: inherit; color: inherit; cursor: pointer }
+button { border: 0; background: transparent; padding: 0 }
 a { color: inherit; text-underline-offset: .24em }
-button, a { touch-action: manipulation }
-:focus-visible { outline: 3px solid #ab4c21; outline-offset: 4px }
-img { display: block; width: 100%; object-fit: cover }
-h1,h2,h3,p { margin: 0 }
-h1,h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.04; letter-spacing: -.04em }
-h1 { font-size: clamp(2.5rem, 6.1vw, 6.75rem); max-width: 14ch }
-h2 { font-size: clamp(1.85rem, 4.4vw, 3.9rem) }
-h3 { font-size: 1.22rem; line-height: 1.2 }
-p { max-width: 62ch }
-.wrap { width: min(1200px, 100% - 48px); margin-inline: auto }
-.switcher { background: #e9eee9; padding: 12px 0; border-bottom: 1px solid #ccd7ce }
-.switcher .wrap,.mast .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 22px }
-.switcher strong { font-size: .84rem }
-.switcher nav, .mast nav { display: flex; flex-wrap: wrap; gap: 6px 12px }
-.switcher button { min-height: 44px; padding: .4rem .8rem; border: 1px solid #a3b5a7; color: #203c30; background: transparent; border-radius: 5px; font: inherit; font-size: .82rem; cursor: pointer }
-.switcher button[aria-pressed="true"] { background: #203c30; color: #fff; border-color: #203c30 }
-.mast { padding: 14px 0; background: #fff }
-.mast a { min-height: 44px; display: inline-flex; align-items: center }
-.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; text-decoration: none; white-space: nowrap }
-.brand img { width: 42px; height: 42px; border-radius: 50% }
-.mast nav a { font-size: .92rem }
-.jump { position: absolute; z-index: 2; top: .5rem; left: .5rem; padding: .6rem; background: #fff; transform: translateY(-160%) }
-.jump:focus { transform: none }
-.hero { padding-block: clamp(28px, 6vw, 85px) }
-.hero-text, .copy, .card, .route { display: grid; align-content: center; justify-items: start; gap: 13px }
-.hero p { font-size: clamp(1.05rem, 1.8vw, 1.27rem) }
-.kicker { font-size: .77rem !important; font-weight: 750; text-transform: uppercase; letter-spacing: .12em }
-.split,.duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 4vw, 56px); align-items: center }
-.hero img { height: clamp(245px, 38vw, 480px); border-radius: 12px }
-.button { display: inline-flex; align-items: center; min-height: 46px; padding: .55rem .95rem; background: #23563f; color: #fff; border-radius: 5px; font-weight: 700; text-decoration: none }
-.section { padding-block: clamp(30px, 6vw, 78px) }
-.section h2 { margin-bottom: 20px }
-.copy h2 { margin-bottom: 0 }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
-.card { padding: 18px; background: #fff; border: 1px solid #d6ddd2; border-radius: 8px; align-content: start; overflow: hidden }
-.card:has(img) img { height: 165px; border-radius: 5px }
-.card a,.route a,.copy a { font-weight: 700 }
-.card a,.route a { display: inline-flex; align-items: center; min-height: 44px }
-.card a + a { margin-top: -12px }
-.soft { background: #e9eee3 }
-.about img { max-height: 330px; object-position: center 38%; border-radius: 10px }
-.services ul { padding-left: 20px; margin: 0 }
-details { border-top: 1px solid #bcc8bb; padding: .7rem 0 }
-summary { min-height: 44px; display: list-item; padding: 9px 0; cursor: pointer; font-weight: 700 }
-.contact { background: #203e32; color: white }
-.contact .button { background: #f3e5c0; color: #203e32 }
-footer { padding: 22px 0; background: #f0ede4; font-size: .88rem }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 25px }
-.routes { display: grid; gap: 12px }
-.route { padding: 16px 19px; grid-template-columns: 1fr auto; gap: 4px 14px; background: white; border: 1px solid #d6ddd2; border-radius: 7px }
-.route p { grid-column: 1 }
-.route a { grid-area: 1 / 2 / span 2 / 3 }
-[data-look="guia"] { background: #f3e9d8 }
-[data-look="guia"] .hero { background: #263d34; color: #fff }
-[data-look="guia"] .hero .button { background: #f4dfab; color: #203e32 }
-[data-look="roteiros"] .hero img { border-radius: 45% 45% 6px 6px; object-position: center }
-[data-look="servicos"] { background: #f0f3f4; color: #19343c }
-[data-look="servicos"] h1,[data-look="servicos"] h2 { font-family: system-ui,sans-serif; font-weight: 760 }
-[data-look="servicos"] .hero { background: #d9e7ec }
-[data-look="servicos"] .card { border-top: 4px solid #286074 }
-[data-look="historia"] { background: #f9f2e8 }
-[data-look="historia"] .hero { background: #eadac8 }
-[data-look="historia"] .hero img { object-position: center 42% }
-@media (max-width: 760px) {
-  .wrap { width: calc(100% - 32px) }
-  .split,.duo { grid-template-columns: 1fr }
-  .grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid #125cd5; outline-offset: 3px; box-shadow: 0 0 0 4px white }
+img { display: block; object-fit: cover; width: 100% }
+html { scroll-padding-top: 76px }
+.switcher { position: sticky; top: 0; z-index: 5; background: #171a22; color: white; box-shadow: 0 1px 0 #ffffff40 }
+.switcher, #options { display: flex; justify-content: center; align-items: center; gap: 6px }
+.switcher { padding: 6px 12px; font-size: .85rem; gap: 2vw }
+.switcher button, .switcher a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; font-weight: 600; text-decoration: none }
+.switcher button { color: #ced1dc }
+.switcher button:hover { background: #343842 }
+.switcher button[aria-pressed=true] { color: #171a22; background: white }
+.switcher a { color: #ffda99; gap: 8px }
+.switcher a:hover { text-decoration: underline }
+.switcher select { display: none }
+.jump { position: fixed; top: -200px; left: 12px; z-index: 6; background: white; padding: 10px }
+.jump:focus { top: 8px }
+:where(#preview) { --paper: #f8f6ef; --ink: #123b34; --accent: #ffdb82; --display: Georgia, serif; --weight: 400; --curve: 2px; background: var(--paper); color: var(--ink); position: relative }
+.wrap { width: min(1210px, 87%); margin-inline: auto }
+.mast .wrap, .mast nav, .brand, footer .wrap, .contact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px }
+.mast { padding-block: 19px }
+.mast a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none }
+.mast nav a:hover { text-decoration: underline }
+.brand { gap: 10px; font-size: 1.32rem; letter-spacing: -.055em; font-weight: 800 }
+.brand img { width: 48px; height: 48px; border-radius: 50% }
+.mast nav { gap: 3vw; font-size: .94rem; font-weight: 600 }
+.mast nav a:last-child { border: 1px solid; border-radius: 30px; padding: 0 22px }
+h1, h2 { font-family: var(--display); font-weight: var(--weight); line-height: 1.02; letter-spacing: -.052em; text-wrap: balance }
+h1 { font-size: clamp(3rem, 6vw, 6.6rem) }
+h2 { font-size: clamp(2rem, 3.9vw, 4rem) }
+h3 { font-size: clamp(1.3rem, 2vw, 1.85rem); line-height: 1.14; letter-spacing: -.035em }
+p { max-width: 52ch }
+.kicker { font: 700 .78rem/1.4 system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 18px }
+.button { background: var(--ink); color: var(--paper); display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; text-decoration: none; min-height: 50px; padding: 12px 23px; border-radius: 32px; font-size: .96rem; font-weight: 700 }
+.button:not(button)::after, .action::after { content: " ↗"; font-size: 1.15em }
+.action { display: inline-flex; gap: .5em; align-items: center; min-height: 44px; font-weight: 700 }
+.section { padding-block: clamp(44px, 6vw, 86px) }
+.section h2 { margin-bottom: 32px }
+.card { display: flex; flex-direction: column; align-items: start; gap: 14px; min-width: 0 }
+.card img { height: clamp(190px, 20vw, 305px); border-radius: var(--curve); margin-bottom: 8px }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 2.6vw }
+.grid .card:not(:has(img)) { border-top: 1px solid; padding-top: 28px }
+.duo { display: grid; grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 5vw; align-items: center }
+.about, #servicos { background: color-mix(in srgb, var(--ink) 6%, var(--paper)) }
+.about img { height: clamp(280px, 34vw, 480px); border-radius: var(--curve); object-position: center 56% }
+.about p, .contact p { font-size: 1.12rem }
+#servicos { padding-block: 32px }
+#servicos h2 { font: 700 1.15rem/1.4 system-ui, sans-serif; margin: 0; letter-spacing: -.02em }
+#servicos .wrap, #servicos ul { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 3vw; flex-wrap: wrap; margin-block: 0 }
+#servicos ul { padding: 0; list-style: none }
+details { border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent) }
+summary { cursor: pointer; display: flex; justify-content: space-between; gap: 14px; padding: 18px 0; font-size: 1.1rem; font-weight: 650 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+" }
+details[open] summary::after { content: "−" }
+details p { padding-bottom: 24px }
+#duvidas .wrap { display: grid; grid-template-columns: 2fr 3fr; gap: 4vw }
+.contact { background: var(--ink); color: var(--paper) }
+.contact .button, .cover .button { background: var(--accent); color: var(--ink) }
+.contact h2 { margin-bottom: 16px }
+footer { padding: 28px 0; font-size: .86rem }
+footer .wrap { flex-wrap: wrap }
+
+/* Expedição */
+[data-look=expedicao] .mast { position: absolute; top: 0; width: 100%; z-index: 1; color: white }
+.cover { position: relative; isolation: isolate; background: #173232; color: white }
+.cover > img, .cover::after, .panel img, .panel::after { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -1 }
+.cover::after { content: ""; background: linear-gradient(#081e28bf, transparent 36%, transparent 62%, #041819e0), linear-gradient(90deg, #041f27c2, transparent 85%) }
+.cover .wrap { min-height: clamp(620px, 80svh, 910px); display: flex; flex-direction: column; justify-content: center; gap: 38px; padding-block: 132px 40px }
+#destination { margin-block: auto }
+#destination h1 { font-size: clamp(3rem, 8.5vw, 8.85rem); line-height: .94; margin-bottom: 32px }
+#destination em { display: block; font-weight: 400 }
+#destination .kicker { display: flex; align-items: center; gap: 13px }
+#destination .kicker::before { content: ""; width: 40px; height: 2px; background: var(--accent) }
+.gallery, .gallery button { display: flex; align-items: center; gap: 14px }
+.gallery { justify-content: flex-end; gap: 2vw }
+.gallery button { min-height: 60px; font-weight: 600; font-size: .92rem; padding: 8px 0; border-bottom: 2px solid transparent }
+.gallery button[aria-pressed=true] { border-color: var(--accent) }
+.gallery img { width: 70px; height: 48px; border-radius: 6px }
+.strip .card { display: grid; grid-template-columns: 1fr 1.3fr minmax(180px,.8fr); align-items: center; padding: 28px 0; gap: 12px 3vw; border-top: 1px solid #123b3445 }
+.strip .card img { grid-row: 1 / span 2; height: 186px; margin: 0 }
+.strip .card .action, .strip .card .button { grid-column: 3; grid-row: 1 / span 2; justify-self: end }
+.strip .card p { grid-column: 2 }
+.strip .card small { grid-column: 2 }
+.strip .card:has(img) h3 { align-self: end }
+.strip .card:has(img) p { align-self: start }
+
+/* Terra e mar */
+[data-look=terra-mar] { --ink: #0c2e43; --paper: #f9faf7; --accent: #a3e6de; --display: "Helvetica Neue", Arial, sans-serif; --weight: 750; --curve: 14px }
+.fork { padding: 28px 0 0; text-align: center }
+.fork h1 { margin: 0 auto 38px; font-size: clamp(2.65rem, 5.5vw, 6rem) }
+.fork em { color: #107577; font-family: Georgia, serif; font-weight: 400 }
+.split-panel { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 5px }
+.panel { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: start; justify-content: end; min-height: clamp(380px, 56svh, 740px); background: #122f31; color: white; padding: 4.5vw; text-align: left; text-decoration: none; overflow: hidden }
+.panel::after { content: ""; background: linear-gradient(transparent 27%, #001b2dde) }
+.panel strong { font: 700 clamp(2.45rem, 4.5vw, 5.5rem)/1 var(--display); letter-spacing: -.06em; margin-bottom: 12px }
+.panel span { font-size: 1.08rem; font-weight: 600 }
+.panel:focus-visible { outline-offset: -5px }
+.fork + .section { padding-bottom: 0 }
+.fork + .section .duo { align-items: start }
+[data-look=terra-mar] #embarque { background: #e5f1f2 }
+
+/* Cartas */
+[data-look=cartas] { --ink: #4b291d; --paper: #fff6e4; --accent: #fac8aa }
+.letter { background: repeating-linear-gradient(#a0723910 0 1px, transparent 1px 29px); padding-block: clamp(60px, 8vw, 128px); overflow: clip }
+.letter h1 { margin: 0 0 22px }
+.letter em { display: block; color: #a23c21 }
+.letter .button { background: #9d3f21; margin-top: 24px }
+.letter .copy { font-size: 1.14rem; max-width: 43ch }
+.prints { position: relative; margin: 0 9% 10% 0 }
+.prints figure { padding: 12px 12px 0; background: #fffef8; box-shadow: 0 10px 28px #42251134; transform: rotate(4deg) }
+.prints img { aspect-ratio: 1.27; object-position: 50% 60% }
+.prints figcaption { font: italic 1.25rem Georgia, serif; padding-block: 14px }
+.prints figure + figure { position: absolute; bottom: -18%; right: -12%; width: 47%; transform: rotate(-9deg) }
+.prints figure + figure img { aspect-ratio: 1 }
+.prints figure + figure figcaption { font-size: 1rem; text-align: center }
+.prints figure::before { content: ""; position: absolute; width: 30%; height: 30px; top: -10px; left: 35%; background: #e7cf99cb; transform: rotate(-8deg) }
+[data-look=cartas] #ofertas { background: #f6e8d0 }
+[data-look=cartas] .grid { grid-template-columns: repeat(2, minmax(0,1fr)) }
+[data-look=cartas] .card { background: #fffdf5; padding: clamp(16px, 2vw, 32px); box-shadow: 1px 3px 7px #64421917 }
+[data-look=cartas] .card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center }
+[data-look=cartas] .card:last-child img { grid-row: span 2; height: 200px; margin: 0 }
+
+/* Plano de voo */
+[data-look=primeira-viagem] { --ink: #172e73; --paper: #f6f9ff; --accent: #e6f885; --display: "Helvetica Neue", Arial, sans-serif; --weight: 750; --curve: 20px }
+[data-look=primeira-viagem] .mast, .boarding { background: var(--ink); color: white }
+.boarding { padding-block: 4vw 6vw }
+.boarding h1 { margin-bottom: 38px }
+.boarding em { color: var(--accent); font-family: Georgia,serif; font-weight: 400 }
+.ticket { display: grid; grid-template-columns: .92fr 1.1fr; border-radius: 24px; overflow: hidden; background: var(--paper); color: var(--ink) }
+.ticket nav { display: grid; gap: 3px; border-right: 2px dashed #9dabca; padding: clamp(15px,3vw,46px); align-content: center }
+.ticket a { display: flex; text-decoration: none; gap: 18px; font-weight: 650; align-items: center; font-size: clamp(1.12rem,1.75vw,1.6rem); letter-spacing: -.04em; padding: 16px 0 }
+.ticket a:hover { text-decoration: underline }
+.ticket a::after { content: "↓"; margin-left: auto }
+.ticket b { background: var(--accent); font: 700 1rem/42px monospace; width: 42px; text-align: center; border-radius: 50%; flex-shrink: 0 }
+.ticket img { height: 100%; min-height: 310px; max-height: 410px }
+.steps > section { position: relative; margin-top: 48px; padding-left: 72px }
+.steps h3 { margin-bottom: 24px }
+.steps h3 b { position: absolute; left: 0; font: 700 1rem/44px monospace; width: 44px; text-align: center; border-radius: 50%; background: var(--ink); color: white }
+.steps .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.steps .card { background: white; border: 1px solid #c4d2eb; border-radius: 16px; padding: 26px }
+.steps h4 { font-size: 1.22rem; margin: 0 }
+
+/* Mesa de planejamento */
+[data-look=mesa] { --ink: #163e32; --paper: #f7f7ed; --accent: #ffce5c; --display: "Trebuchet MS", system-ui, sans-serif; --weight: 750; --curve: 26px }
+.planner { padding-block: 34px 72px; gap: 4vw }
+.planner h1 { font-size: clamp(2.65rem, 5vw, 5.6rem); margin-bottom: 32px }
+.planner fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
+.planner label { display: flex; align-items: center; gap: 14px; min-height: 54px; border-top: 1px solid #163e3238; font-weight: 600; cursor: pointer }
+.planner label:has(:checked) { color: #006544 }
+.planner input { accent-color: var(--ink); width: 20px; height: 20px; margin: 0 }
+.planner .button { margin-top: 26px }
+.mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; height: clamp(430px,42vw,630px) }
+.mosaic img { height: 100%; min-height: 0; border-radius: 50% 50% 14px 14px }
+.mosaic img:nth-child(2) { border-radius: 50% }
+.mosaic img:nth-child(3) { border-radius: 14px 14px 50% 50% }
+.mosaic figure { background: var(--accent); border-radius: 24px; display: flex; align-items: center; padding: 12%; font: italic clamp(1.35rem,2.7vw,3.2rem)/1.06 Georgia, serif; letter-spacing: -.04em }
+[data-look=mesa] #ofertas { background: #e2ebd8 }
+[data-look=mesa] .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+[data-look=mesa] .card { padding: 24px; background: var(--paper); border-radius: var(--curve); border: none }
+[data-look=mesa] .card:last-child { grid-column: 1/-1 }
+[data-look=mesa] .card:focus { outline: 4px solid var(--ink); outline-offset: 3px }
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel img { transition: transform .5s ease }
+  .panel:hover img { transform: scale(1.045) }
 }
-@media (max-width: 490px) {
-  .grid,.route { grid-template-columns: 1fr }
-  .route p,.route a { grid-area: auto }
-  .mast nav { column-gap: 14px }
+@media (max-width: 990px) {
+  #options { display: none }
+  .switcher { justify-content: space-between }
+  .switcher select { display: block; min-width: 0; max-width: 60%; height: 44px; border: 0; border-radius: 6px; background: white; color: #171a22; padding-inline: 8px }
+  .wrap { width: 90% }
+  .strip .card { grid-template-columns: 1fr 1.5fr }
+  .strip .card .action, .strip .card .button { grid-column: 2; grid-row: auto; justify-self: start }
+  .strip .card img { grid-row: 1 / span 3 }
+  .strip .card:not(:has(img)) h3 { grid-row: 1 / span 2 }
+  .grid { grid-template-columns: 1fr 1fr }
+  .prints figure + figure { width: 55% }
+}
+@media (max-width: 760px) {
+  .duo, #duvidas .wrap, .ticket { grid-template-columns: 1fr }
+  .mast .wrap { flex-wrap: wrap; gap: 6px }
+  .mast nav { width: 100%; justify-content: space-between; gap: 0; font-size: .84rem }
+  .mast nav a:last-child { border: 0; padding: 0 }
+  .mast { padding-block: 12px }
+  .brand img { width: 36px; height: 36px }
+  .brand { font-size: 1.13rem }
+  .section h2 { margin-bottom: 20px }
+  .contact .wrap { flex-direction: column; align-items: start }
+  .cover .wrap { min-height: min(78svh, 700px); padding-block: 156px 26px }
+  #destination h1 { font-size: 12.6vw }
+  .gallery { justify-content: space-between }
+  .gallery button { flex-direction: column; font-size: .82rem; gap: 6px }
+  .gallery img { width: 25vw; height: 14vw }
+  .split-panel { grid-template-columns: 1fr }
+  .panel { min-height: 32svh; padding: 28px 6vw }
+  .fork { padding-top: 14px }
+  .fork h1 { margin-bottom: 24px }
+  .letter { padding: 28px 0 70px }
+  .prints { margin: 22px 12% 12% 3% }
+  .prints figure:first-child figcaption { font-size: 1rem; max-width: 54% }
+  .ticket nav { border-right: 0; border-bottom: 2px dashed #9dabca }
+  .ticket img { min-height: 0; height: 210px }
+  .steps > section { padding-left: 0 }
+  .steps h3 { padding-left: 56px; min-height: 44px; display: flex; align-items: center }
+  .mosaic { height: 78vw }
+  .mosaic figure { font-size: 6vw }
+  .planner { padding-block: 18px 42px }
+}
+@media (max-width: 580px) {
+  .grid, [data-look=cartas] .grid, [data-look=mesa] .grid, .steps .grid, .strip .card, [data-look=cartas] .card:last-child { grid-template-columns: 1fr }
+  .strip .card > *, .strip .card img, .strip .card small, .strip .card p, .strip .card:not(:has(img)) h3, .strip .card .action, .strip .card .button { grid-area: auto }
+  .switcher { padding-inline: 8px }
+  .switcher a { padding: 0 4px; font-size: .8rem }
+  .prints figure + figure { padding: 7px 7px 0 }
+  .prints figure + figure figcaption { font-size: .9rem; padding-block: 8px }
+  footer .wrap { gap: 12px }
 }
 </style>
 </head>
 <body>
 <a class="jump" href="#inicio">Ir para o conteúdo</a>
 <div class="switcher">
-  <div class="wrap">
-    <strong>Prévias da nova home</strong>
-    <nav id="options" aria-label="Propostas de design"></nav>
-  </div>
+  <nav id="options" aria-label="Propostas de design"></nav>
+  <select id="picker" aria-label="Selecionar proposta"></select>
+  <a href="../../../../../../../index.html" target="_blank" rel="noopener" aria-label="Ver a home atual (nova aba)">Ver home atual ↗</a>
 </div>
 <div id="preview"></div>
 <script src="../../../../../../../contato-whatsapp.js"></script>
@@ -98,97 +244,251 @@ const root = "../../../../../../../";
 const image = (path, alt) => '<img src="' + root + 'assets/' + path + '" alt="' + alt + '">';
 const link = (href, label, style = "") => '<a class="' + style + '" href="' + href + '">' + label + '</a>';
 const contact = (assunto, mensagem, rotulo, style = "") => {
-  const result = window.RUD_CONTATO?.compor({ assunto, mensagem, rotulo });
-  if (!result?.href || (assunto !== "geral" && result.estado !== "oferta")) {
-    return "<span>Atendimento indisponível</span>";
+  const unavailable = "<span>Atendimento indisponível</span>";
+  try {
+    const result = window.RUD_CONTATO?.compor({ assunto, mensagem, rotulo });
+    const expected = assunto === "geral" ? "geral" : "oferta";
+    if (result?.href && result.estado === expected) return link(result.href, result.rotulo, style);
+  } catch {
+    return unavailable;
   }
-  return link(result.href, result.rotulo, style);
+  return unavailable;
 };
-const passage = () => contact("passagens", "Olá! Gostaria de solicitar uma cotação de passagem aérea.", "Solicitar cotação", "button");
-const cruise = () => contact("cruzeiros", "Olá! Quero ajuda para escolher meu próximo cruzeiro.", "Pedir ajuda com cruzeiros");
 const photos = {
-  lencois: ["galerias/lencois-maranhenses/capa.jpg", "Dunas e lagoas dos Lençóis Maranhenses"],
-  chapada: ["galerias/chapada-diamantina/capa.jpg", "Paisagem da Chapada Diamantina"],
+  lencois: ["galerias/lencois-maranhenses/foto-1.jpg", "Dunas e lagoa nos Lençóis Maranhenses"],
+  pati: ["galerias/vale-do-pati/capa.jpg", "Montanhas do Vale do Pati"],
+  jalapao: ["galerias/jalapao/foto-12.jpg", "Queda de água no Jalapão"],
+  morro: ["galerias/morro-de-sao-paulo/capa.jpg", "Praia de Morro de São Paulo"],
   cruzeiro: ["costa-diadema-sem-marca/02-costa-diadema-vista-externa-no-mar.webp", "Costa Diadema no mar"],
   litoral: ["galerias/sao-sebastiao/foto-13.jpg", "Cachoeira na Mata Atlântica em São Sebastião"],
   equipe: ["rudnei-gessica.jpeg", "Rudnei e Gessica em um mirante na Chapada Diamantina"]
 };
 const offers = {
-  aventuras: { title: "Aventuras e destinos", text: "Explore trilhas, dunas e cachoeiras. Veja os roteiros e escolha o destino no seu ritmo.", photo: photos.chapada, actions: () => link(root + "destinos.html", "Explorar destinos") + link(root + "roteiros/lencois-maranhenses.html", "Ver Lençóis Maranhenses") },
-  cruzeiros: { title: "Cruzeiros", text: "Compare navios, cabines, roteiros e o que está incluído na tarifa.", photo: photos.cruzeiro, actions: (thematic) => link(root + "roteiros/cruzeiros.html", "Conhecer os cruzeiros") + (thematic ? cruise() : "") },
-  milhas: { title: "Consultoria de milhas", text: "Use os pontos do cartão com orientação individual e acompanhamento até a primeira emissão.", photo: photos.lencois, actions: () => link(root + "roteiros/consultoria-milhas.html", "Conhecer a consultoria") + "<small>Treinamento Rota das Milhas em breve</small>" },
-  passagens: { title: "Passagens aéreas", text: "Peça uma cotação de voo nacional ou internacional. Informe destino, período e preferências. Você pode contratar só a passagem.", actions: passage },
-  litoral: { title: "Experiência Litoral Norte", text: "Em breve, uma experiência em São Sebastião com mar, trilhas e cachoeiras.", photo: photos.litoral, actions: () => "" }
+  aventuras: {
+    title: "Aventuras e destinos", text: "Deixe os pés na areia dos Lençóis ou pegue a trilha para o Vale do Pati. Veja o que fazer em cada lugar.",
+    photo: photos.pati, action: () => link(root + "destinos.html", "Ver todos os destinos", "action")
+  },
+  cruzeiros: {
+    title: "Cruzeiros", text: "Conheça os navios, veja as escalas e compare as cabines e o que cada tarifa inclui.",
+    photo: photos.cruzeiro, action: () => link(root + "roteiros/cruzeiros.html", "Explorar cruzeiros", "action")
+  },
+  milhas: {
+    title: "Consultoria de milhas", text: "Aprenda a usar os pontos do cartão em um encontro individual, com acompanhamento até a primeira emissão.",
+    photo: photos.morro, action: () => link(root + "roteiros/consultoria-milhas.html", "Conhecer a consultoria", "action"),
+    note: "Treinamento Rota das Milhas em breve"
+  },
+  passagens: {
+    title: "Passagens aéreas", text: "Você pode contratar só o voo, nacional ou internacional. Informe origem, destino e datas para receber uma cotação.",
+    action: () => contact("passagens", "Olá! Gostaria de solicitar uma cotação de passagem aérea.", "Cotar passagem", "button")
+  },
+  litoral: {
+    title: "Experiência Litoral Norte", text: "Em breve em São Sebastião. Uma viagem entre o mar e a Mata Atlântica, com trilhas e cachoeiras.",
+    photo: photos.litoral, action: () => ""
+  }
 };
-const card = (key, withImage = true, thematic = false) => {
+function card(key, withImage = true, heading = "h3") {
   const offer = offers[key];
-  return '<article class="card" id="' + key + '">' + (withImage && offer.photo ? image(...offer.photo) : "") + "<h3>" + offer.title + "</h3><p>" + offer.text + "</p>" + offer.actions(thematic) + "</article>";
-};
-const section = (id, title, body, style = "") => '<section id="' + id + '" class="section ' + style + '"><div class="wrap"><h2>' + title + "</h2>" + body + "</div></section>";
-const grid = (keys, withImage = true, thematic = false) => '<div class="grid">' + keys.map(key => card(key, withImage, thematic)).join("") + "</div>";
-const hero = (kicker, title, copy, photo, action) => '<section class="hero" id="inicio" tabindex="-1"><div class="wrap split"><div class="hero-text">' + (kicker ? '<p class="kicker">' + kicker + "</p>" : "") + "<h1>" + title + "</h1><p>" + copy + "</p>" + action + "</div>" + image(...photo) + "</div></section>";
-const about = (withImage = true) => '<section class="section about soft" id="sobre"><div class="wrap ' + (withImage ? "duo" : "") + '">' + (withImage ? image(...photos.equipe) : "") + '<div class="copy"><h2>Rudnei e Gessica</h2><p>Criamos a Rud Viagens para ajudar você a planejar uma viagem que caiba no seu tempo e orçamento. Conhecemos de perto destinos como Chapada Diamantina, Jalapão e Lençóis Maranhenses.</p></div></div></section>';
-const services = () => section("servicos", "Serviços para a viagem", '<div class="services"><ul><li>Seguro viagem</li><li>Reserva de hotéis e pousadas</li><li>Aluguel de carros</li><li>Roteiros personalizados</li></ul></div>');
-const faq = () => section("duvidas", "Dúvidas frequentes", '<details><summary>Como recebo uma proposta?</summary><p>Conte para a Rud Viagens o destino, o período e o orçamento. A proposta apresenta roteiro, serviços e condições, com o planejamento incluído na contratação.</p></details><details><summary>Como sei o que está incluído?</summary><p>As inclusões e exclusões são confirmadas na proposta antes da contratação.</p></details><details><summary>Com quem falo se precisar de suporte?</summary><p>O contato é direto com Rudnei. A disponibilidade do atendimento é combinada antes do embarque.</p></details>');
-const general = () => section("contato", "Fale com a Rud Viagens", contact("geral", "", "", "button"), "contact");
-const footer = () => '<footer><div class="wrap"><strong>Rud Viagens</strong><span>Cadastur · Agência de Turismo · CNPJ 51.688.736/0001-35</span><a href="https://www.instagram.com/rud.viagens/">Instagram</a></div></footer>';
-const mast = () => '<header class="mast"><div class="wrap"><a class="brand" href="#inicio">' + image("logo-rud-instagram.jpg", "") + 'Rud Viagens</a><nav aria-label="Menu da home"><a href="#ofertas">Ofertas</a><a href="#sobre">A agência</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav></div></header>';
-const journeys = [
-  ["Quero escolher um destino", "Veja aventuras, roteiros e o catálogo.", "#aventuras"],
-  ["Quero comparar cruzeiros", "Comece por navios, cabines e tarifas.", "#cruzeiros"],
-  ["Quero organizar a passagem", "Escolha cotação ou orientação com pontos.", "#passagens"]
+  return `<article class="card" id="${key}" tabindex="-1">
+    ${withImage && offer.photo ? image(...offer.photo) : ""}
+    <${heading}>${offer.title}</${heading}>
+    <p>${offer.text}</p>
+    ${offer.action()}
+    ${offer.note ? `<small>${offer.note}</small>` : ""}
+  </article>`;
+}
+const section = (id, title, body) => `<section id="${id}" class="section">
+  <div class="wrap"><h2>${title}</h2>${body}</div>
+</section>`;
+const grid = (keys, withImage = true, heading = "h3") =>
+  `<div class="grid">${keys.map(key => card(key, withImage, heading)).join("")}</div>`;
+
+const mast = `<header class="mast"><div class="wrap">
+  <a class="brand" href="#inicio">${image("logo-rud-instagram.jpg", "")}Rud Viagens</a>
+  <nav aria-label="Menu da home">
+    <a href="#ofertas">Ofertas</a><a href="#sobre">A agência</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+  </nav>
+</div></header>`;
+const agency = `<section class="section about" id="sobre"><div class="wrap duo">
+  ${image(...photos.equipe)}
+  <div><h2>Rudnei e Gessica</h2>
+    <p>Da Chapada Diamantina ao Jalapão, a gente já voltou de muita viagem com dicas para dividir. Criamos a Rud Viagens para ajudar você a escolher o que vale conhecer no tempo que tem e dentro do seu orçamento.</p>
+  </div>
+</div></section>`;
+const services = section("servicos", "Também organizamos", `<ul>
+  <li>Seguro viagem</li><li>Hotéis e pousadas</li><li>Aluguel de carros</li><li>Roteiros personalizados</li>
+</ul>`);
+const faq = section("duvidas", "Antes de embarcar", `<div>
+  <details><summary>Como recebo uma proposta?</summary>
+    <p>Conte pelo WhatsApp para onde quer ir, o período e o orçamento. Você recebe o roteiro com os serviços e as condições. O planejamento está incluído na contratação.</p></details>
+  <details><summary>O que está incluído na viagem?</summary>
+    <p>A proposta confirma o que está incluído e o que fica por sua conta antes de você contratar.</p></details>
+  <details><summary>Com quem falo se precisar de suporte?</summary>
+    <p>Você fala diretamente com Rudnei pelo WhatsApp. A disponibilidade do atendimento é combinada antes do embarque.</p></details>
+</div>`);
+const general = () => `<section class="section contact" id="contato"><div class="wrap">
+  <div><h2>Vamos conversar?</h2><p>Conte sua ideia de viagem pelo WhatsApp.</p></div>
+  ${contact("geral", "", "", "button")}
+</div></section>`;
+const footer = `<footer><div class="wrap"><strong>Rud Viagens</strong>
+  <span>Cadastur · Agência de Turismo · CNPJ 51.688.736/0001-35</span>
+  <a href="https://www.instagram.com/rud.viagens/">Instagram</a>
+</div></footer>`;
+
+const destinations = [
+  { short: "Lençóis", name: "Lençóis <em>Maranhenses</em>", state: "Maranhão", slug: "lencois-maranhenses", photo: photos.lencois },
+  { short: "Vale do Pati", name: "Vale do <em>Pati</em>", state: "Bahia", slug: "vale-do-pati", photo: photos.pati },
+  { short: "Jalapão", name: "<em>Jalapão</em>", state: "Tocantins", slug: "jalapao", photo: photos.jalapao }
 ];
-const routes = () => '<div class="routes">' + journeys.map(([title, text, target]) => '<div class="route"><h3>' + title + '</h3><p>' + text + '</p>' + link(target, "Ver opções") + '</div>').join("") + "</div>";
+function showDestination(index) {
+  const destination = destinations[index];
+  const photo = preview.querySelector(".cover > img");
+  photo.src = root + "assets/" + destination.photo[0];
+  photo.alt = destination.photo[1];
+  preview.querySelector("#destination").innerHTML = `<p class="kicker">${destination.state} · Brasil</p>
+    <h1>${destination.name}</h1>
+    ${link(root + "roteiros/" + destination.slug + ".html", "Conhecer o roteiro", "button")}`;
+  preview.querySelectorAll(".gallery button").forEach((button, i) => {
+    button.setAttribute("aria-pressed", String(i === index));
+  });
+}
+function expedition() {
+  const gallery = destinations.map(item => `<button type="button">${image(item.photo[0], "")}${item.short}</button>`).join("");
+  const strip = Object.keys(offers).map(key => card(key, key !== "milhas")).join("");
+  return `<section class="cover">
+    ${image(...photos.lencois)}
+    <div class="wrap">
+      <div id="destination" aria-live="polite" aria-atomic="true"></div>
+      <div class="gallery" role="group" aria-label="Roteiros em destaque">${gallery}</div>
+    </div>
+  </section>`
+    + section("ofertas", "Outros caminhos para a sua viagem", `<div class="strip">${strip}</div>`)
+    + services + agency + faq;
+}
+function landAndSea() {
+  return `<section class="fork">
+    <h1>Por terra <em>ou pelo mar?</em></h1>
+    <div class="split-panel">
+      <a class="panel" href="#aventuras">${image(photos.pati[0], "")}<strong>Na trilha</strong><span>Ver aventuras ↓</span></a>
+      <a class="panel" href="#cruzeiros">${image(photos.cruzeiro[0], "")}<strong>A bordo</strong><span>Ver cruzeiros ↓</span></a>
+    </div>
+  </section>`
+    + section("ofertas", "Escolha a experiência", `<div class="duo">${card("aventuras", false)}${card("cruzeiros", false)}</div>`)
+    + section("embarque", "Prepare a partida", grid(["passagens", "milhas", "litoral"]))
+    + services + agency + faq;
+}
+function letters() {
+  return `<section id="sobre" class="letter"><div class="wrap duo">
+    <div>
+      <p class="kicker">Uma carta da Chapada Diamantina</p>
+      <h1>Que vista. <em>Queria você aqui.</em></h1>
+      <p class="copy">Somos Rudnei e Gessica. Conhecemos a Chapada de perto e adoramos dividir dicas de trilhas e paradas pelo caminho. Na Rud Viagens, a gente usa essa experiência para montar um roteiro no seu ritmo e dentro do seu orçamento.</p>
+      ${link(root + "roteiros/chapada-diamantina.html", "Conhecer a Chapada", "button")}
+    </div>
+    <div class="prints">
+      <figure>${image(...photos.equipe)}<figcaption>Chapada Diamantina, BA</figcaption></figure>
+      <figure>${image(...photos.pati)}<figcaption>Vale do Pati</figcaption></figure>
+    </div>
+  </div></section>`
+    + section("ofertas", "Ideias para levar na mala", grid(["aventuras", "cruzeiros", "passagens", "milhas", "litoral"]))
+    + services + faq;
+}
+function boarding() {
+  return `<section class="boarding"><div class="wrap">
+    <h1>Da ideia <em>ao embarque.</em></h1>
+    <div class="ticket">
+      <nav aria-label="Etapas da viagem">
+        <a href="#experiencia"><b>01</b> Escolher a experiência</a>
+        <a href="#voos"><b>02</b> Organizar o voo</a>
+        <a href="#condicoes"><b>03</b> Conferir a proposta</a>
+      </nav>
+      ${image(...photos.morro)}
+    </div>
+  </div></section>`
+    + section("ofertas", "Seu plano de viagem", `<div class="steps">
+      <section id="experiencia"><h3><b>01</b> Que tal começar pelo destino?</h3>
+        ${grid(["aventuras", "cruzeiros", "litoral"], false, "h4")}</section>
+      <section id="voos"><h3><b>02</b> Como você quer voar?</h3>
+        ${grid(["passagens", "milhas"], false, "h4")}</section>
+      <section id="condicoes"><h3><b>03</b> O que conferir antes de contratar?</h3>
+        <a class="action" href="#duvidas">Ver dúvidas sobre proposta e suporte</a></section>
+    </div>`)
+    + faq + services + agency;
+}
+function planner() {
+  const choices = [
+    ["aventuras", "Encontrar um destino"], ["cruzeiros", "Comparar cruzeiros"],
+    ["passagens", "Cotar um voo"], ["milhas", "Aproveitar meus pontos"]
+  ];
+  return `<section class="planner wrap duo">
+    <form id="planner">
+      <h1 id="plan-title">O que você quer resolver hoje?</h1>
+      <fieldset aria-labelledby="plan-title">
+        ${choices.map(([key, label], i) => `<label><input name="offer" type="radio" value="${key}" ${i === 0 ? "checked" : ""}>${label}</label>`).join("")}
+      </fieldset>
+      <button class="button" type="submit">Ver minha opção ↓</button>
+    </form>
+    <div class="mosaic">
+      ${image(...photos.jalapao)}${image(...photos.cruzeiro)}${image(...photos.lencois)}
+      <figure>${offers.aventuras.title}</figure>
+    </div>
+  </section>`
+    + section("ofertas", "O que a Rud pode organizar", grid(["passagens", "milhas", "cruzeiros", "aventuras", "litoral"], false))
+    + services + faq + agency;
+}
 const options = [
-  { key:"vitrine", name:"Vitrine de viagens", render: () =>
-      hero("Rud Viagens", "Que viagem você quer fazer?", "Escolha entre destinos de natureza, cruzeiros, passagens e consultoria de milhas.", photos.lencois, link("#ofertas", "Explorar ofertas", "button"))
-      + section("ofertas", "Encontre sua próxima viagem", grid(["aventuras","cruzeiros","milhas","passagens","litoral"]))
-      + about() + services() + faq() + general() },
-  { key:"guia", name:"Guia por intenção", render: () =>
-      hero("", "Por onde você quer começar?", "Escolha o que precisa resolver agora. Você pode explorar antes de pedir uma proposta.", photos.chapada, link("#escolher", "Escolher meu caminho", "button"))
-      + section("escolher", "O que você está planejando?", routes())
-      + section("ofertas", "Opções de viagem", grid(["aventuras","cruzeiros","passagens","milhas","litoral"], false, true))
-      + services() + about() + faq() + general() },
-  { key:"roteiros", name:"Destinos primeiro", render: () =>
-      hero("Aventuras e destinos", "Da chapada às dunas.", "Conheça lugares para fazer trilha, ver cachoeiras e mergulhar em lagoas.", photos.chapada, link(root + "destinos.html", "Abrir catálogo", "button"))
-      + section("ofertas","Escolha um destino", '<div class="duo">' + card("aventuras") + card("litoral") + "</div>")
-      + section("outras","Cruzeiros, passagens e milhas", grid(["cruzeiros","passagens","milhas"]))
-      + about() + services() + faq() + general() },
-  { key:"servicos", name:"Balcão de serviços", render: () =>
-      hero("", "Organize o que falta para viajar.", "Peça uma cotação, aproveite seus pontos ou escolha um roteiro.", photos.cruzeiro, link("#ofertas", "Ver serviços e ofertas", "button"))
-      + section("ofertas", "O que você precisa organizar?", grid(["passagens","milhas","cruzeiros"], false, true))
-      + services() + section("destinos","Ideias para o roteiro", '<div class="duo">' + card("aventuras") + card("litoral") + "</div>")
-      + about() + faq() + general() },
-  { key:"historia", name:"Quem cuida da viagem", render: () =>
-      hero("A agência", "Somos Rudnei e Gessica.", "Conhecemos de perto a Chapada Diamantina, o Jalapão e os Lençóis Maranhenses. Criamos a Rud Viagens para planejar viagens que caibam no seu tempo e orçamento.", photos.equipe, link("#ofertas", "Ver o que oferecemos", "button"))
-      + '<span id="sobre"></span>' + faq()
-      + section("ofertas", "O que podemos organizar", grid(["cruzeiros","aventuras","milhas","passagens","litoral"]))
-      + services() + general() }
+  { key: "expedicao", name: "Expedição", render: expedition },
+  { key: "terra-mar", name: "Terra e mar", render: landAndSea },
+  { key: "cartas", name: "Cartas de viagem", render: letters },
+  { key: "primeira-viagem", name: "Plano de voo", render: boarding },
+  { key: "mesa", name: "Planejamento", render: planner }
 ];
 const preview = document.querySelector("#preview");
 const menu = document.querySelector("#options");
+const picker = document.querySelector("#picker");
 function render(key, updateLocation) {
   const option = options.find(item => item.key === key) ?? options[0];
   preview.dataset.look = option.key;
-  preview.innerHTML = mast() + "<main>" + option.render() + "</main>" + footer();
+  preview.innerHTML = mast + '<main id="inicio" tabindex="-1">' + option.render() + general() + "</main>" + footer;
+  if (option.key === "expedicao") {
+    showDestination(0);
+    preview.querySelectorAll(".gallery button").forEach((button, index) => {
+      button.addEventListener("click", () => showDestination(index));
+    });
+  }
+  const form = preview.querySelector("#planner");
+  if (form) {
+    form.addEventListener("change", () => {
+      preview.querySelector(".mosaic figure").textContent = offers[form.elements.offer.value].title;
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const target = document.getElementById(form.elements.offer.value);
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    });
+  }
   menu.querySelectorAll("button").forEach(button => {
     button.setAttribute("aria-pressed", String(button.value === option.key));
   });
+  picker.value = option.key;
   if (updateLocation) {
     const url = new URL(location.href);
     url.searchParams.set("proposta", option.key);
     url.hash = "";
     history.replaceState(null, "", url);
+    window.scrollTo(0, 0);
   }
 }
-options.forEach(option => {
+options.forEach((option, index) => {
   const button = document.createElement("button");
-  button.textContent = option.name;
+  button.textContent = (index + 1) + ". " + option.name;
   button.type = "button";
   button.value = option.key;
   button.addEventListener("click", () => render(option.key, true));
   menu.append(button);
+  picker.add(new Option(button.textContent, option.key));
 });
+picker.addEventListener("change", () => render(picker.value, true));
 render(new URLSearchParams(location.search).get("proposta"), false);
 </script>
 </body>

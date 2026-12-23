@@ -40,13 +40,10 @@
 - **In Progress**: refined-mockups
 
 ## Runtime State
-- **Revision Count**: 0
+- **Revision Count**: 1
 
-- **Parked**: 2026-12-22T12:04:47Z
 
-- **Parked At Stage**: refined-mockups
 
-- **Parked By**: person
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
@@ -107,8 +104,10 @@
 - **Lifecycle Phase**: INCEPTION
 - **Current Stage**: refined-mockups
 - **Next Stage**: none
-- **Status**: Running
-- **Last Updated**: 2026-12-22T12:04:47Z
+- **Status**: Archived
+- **Last Updated**: 2026-12-23T12:02:16Z
+
+- **Archived From**: Running
 
 ## Session Resume Point
 - **Last Completed Stage**: approval-handoff

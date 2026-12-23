@@ -1,6 +1,8 @@
 # Interações das cinco propostas
 
-- O seletor exibe uma home por vez. A seleção fica marcada e grava o parâmetro `proposta` na URL. O foco permanece no botão acionado. Abrir a URL de novo recupera a seleção.
-- O cabeçalho aponta para Ofertas, A agência, Dúvidas e Contato. As ofertas usam os caminhos existentes do repositório. As dúvidas usam expandir e recolher nativos.
-- Todas as propostas oferecem WhatsApp geral em Contato e cotação temática em Passagens. Guia por intenção e Balcão de serviços têm também contato temático em Cruzeiros. O compositor do projeto fornece assunto e destino. Se o compositor ou o assunto estiver indisponível, o controle mostra texto sem link.
-- Grades passam de três para duas colunas e depois uma. Aberturas de duas colunas empilham em telas estreitas, na mesma ordem em que são lidas.
+- A barra fixa no topo exibe botões com estado pressionado ou um seletor nativo até 990 px. A troca volta ao início e grava a chave da opção em `?proposta=`. Recarregar recupera a proposta. Uma chave desconhecida abre Expedição.
+- **Ver home atual ↗** abre o `index.html` da raiz em nova aba. O visitante mantém a posição e as seleções na aba de comparação.
+- **Expedição** começa nos Lençóis. Cada miniatura muda foto, estado, título e destino de “Conhecer o roteiro”. A troca é manual e o título é anunciado em região dinâmica.
+- **Terra e mar** liga os painéis a Aventuras e Cruzeiros. **Cartas de viagem** abre o roteiro da Chapada e oferece no menu um retorno à apresentação do casal.
+- **Plano de voo** liga o cartão às três etapas. **Planejamento** começa em Aventuras, atualiza o mosaico ao marcar outra opção e move o foco ao bloco escolhido no envio, sem transmitir dados.
+- O menu leva a Ofertas, A agência, Dúvidas e Contato. As perguntas usam expansão nativa. O compositor da Rud fornece a conversa geral em Contato e a mensagem de cotação aérea em Passagens. Na ausência, erro ou indisponibilidade do compositor ou do assunto, aparece “Atendimento indisponível” sem link para o respectivo controle.
